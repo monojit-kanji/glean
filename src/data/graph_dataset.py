@@ -20,7 +20,8 @@ from torch.utils.data import Dataset
 class MultiplexGraphDataset(Dataset):
     def __init__(self, feature_dir: str | Path, ids: list[str], labels: dict[str, int],
                  layers: list[int] | None = None, token_scope: str = "all", drop_bos: bool = False,
-                 side: dict[str, list[float]] | None = None, nsr: dict[str, list[float]] | None = None):
+                 side: dict[str, list[float]] | None = None, nsr: dict[str, list[float]] | None = None,
+                 include_prompt_last: bool = False):
         self.dir = Path(feature_dir)
         self.side = side  # TrackLGD+ side features per id (standardised), or None
         self.nsr = nsr    # TrackLGD+ robust-detection inputs per TRAIN id (src.plus.nsr_data.nsr_table), or None
@@ -29,6 +30,7 @@ class MultiplexGraphDataset(Dataset):
         self.layers = layers
         self.token_scope = token_scope
         self.drop_bos = drop_bos
+        self.include_prompt_last = bool(include_prompt_last)   # E3 V8 (graph.include_prompt_last); default off
         missing = [i for i in self.ids if not (self.dir / f"{i}.pt").exists()]
         if missing:
             raise FileNotFoundError(f"{len(missing)} feature files missing in {self.dir} (first: {missing[0]}). "
@@ -40,7 +42,8 @@ class MultiplexGraphDataset(Dataset):
     def __getitem__(self, i):
         ex_id = self.ids[i]
         d = torch.load(self.dir / f"{ex_id}.pt", map_location="cpu", weights_only=True)
-        item = graph_item(d, ex_id, int(self.labels[ex_id]), self.layers, self.token_scope, self.drop_bos)
+        item = graph_item(d, ex_id, int(self.labels[ex_id]), self.layers, self.token_scope, self.drop_bos,
+                          **({"include_prompt_last": True} if self.include_prompt_last else {}))
         if self.side is not None:
             item["side"] = torch.tensor(self.side[ex_id], dtype=torch.float32)
         if self.nsr is not None:
@@ -49,8 +52,11 @@ class MultiplexGraphDataset(Dataset):
 
 
 def graph_item(d: dict, ex_id: str, label: int, layers=None, token_scope: str = "all",
-               drop_bos: bool = False) -> dict:
-    """One cache record (from disk or computed on the fly) -> one graph sample."""
+               drop_bos: bool = False, include_prompt_last: bool = False) -> dict:
+    """One cache record (from disk or computed on the fly) -> one graph sample.
+    include_prompt_last (E3 V8, docs/beat_plan.md §31; default False = unchanged): with token_scope=answer, also keep
+    the last prompt token P (the token before the answer; compact records store it) as a node for NON-empty answers.
+    P is not an answer token (answer_mask excludes it). Empty answers already have P as their single node."""
     h, idx, w, m = d["hidden"], d["nbr_idx"].long(), d["nbr_w"].float(), d["nbr_mask"].bool()
     if layers is not None:
         sel = torch.as_tensor(layers, dtype=torch.long)
@@ -62,6 +68,11 @@ def graph_item(d: dict, ex_id: str, label: int, layers=None, token_scope: str = 
     n_full = int(d["n_tokens"]) if off else n
     n_ans = int(n_full - int(d["answer_start"]))
     start = int(d["answer_start"]) - off if token_scope == "answer" else (1 if drop_bos else 0)
+    if include_prompt_last:
+        if token_scope != "answer":
+            raise ValueError("graph.include_prompt_last needs graph.token_scope=answer")
+        if n_ans > 0 and start > 0:
+            start -= 1          # E3 V8: P joins the node set (empty answers are handled below, as before)
     if token_scope == "answer" and n_ans == 0 and start > 0:
         # A16f (2026-11-19): an EMPTY answer has no answer token, and the answer-only graph would have 0 nodes
         # (NaN readout -> NaN loss). Keep the token before the answer (the last prompt token; compact records always

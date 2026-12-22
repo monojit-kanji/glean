@@ -1,0 +1,60 @@
+#!/bin/bash
+# =============================================================================
+# §31 E3 (docs/beat_plan.md §31, §31.1a): graph-component ablations of GLEAN, VALIDATION ONLY. NEW script.
+# One job = one arm (A = 5k, B = 1.2k) and a list of variants, in the given order. Per variant (python -m src.plus.e3):
+#   run <arm> <v> train      guard (only the variant's switch differs from mllm_g5k / mllm_g) + git-clean src/ configs/;
+#                            one src.train call per seed (seeds 0-4); per-seed record: commit, start/end, wall, peak GPU memory
+#   run <arm> <v> eval_val   src.evaluate --splits val (no test split is computed)
+#   diag <arm> <v>           val diagnostics at the best checkpoints (H(omega), epochs to best, parameters)
+# After v1 of arm A: `gate A` (V1 reproducibility rule); the job STOPS there if it does not PASS. Arm A v2..v8 refuse to
+# run unless the gate PASSED. `edges <arm>` (CPU) runs after v1. No sealed test is read. Finished seeds are skipped.
+#   qsub -v "ARM=A,VARIANTS=v1" run_e3.pbs
+#   qsub -v "ARM=A,VARIANTS=v2 v4 v6 v7" run_e3.pbs          (only after the user has seen the gate result)
+#   DRY=1 ARM=A VARIANTS="v1 v2" bash run_e3.pbs              (CPU: guards only)
+# =============================================================================
+#PBS -N tracklgd_e3
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+set -euo pipefail
+ARM="${ARM:?pass ARM (A|B)}"; VARIANTS="${VARIANTS:?pass VARIANTS, e.g. v1}"; DRY="${DRY:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+if [ "$DRY" = 1 ]; then
+  for v in $VARIANTS; do python -m src.plus.e3 guard "$ARM" "$v"; done
+  exit 0
+fi
+mkdir -p logs outputs_e3_20261223/_tmp
+TAG="e3_${ARM}_$(echo $VARIANTS | tr ' ' '-')_${PBS_JOBID:-local}"
+exec > "logs/${TAG}.out" 2> "logs/${TAG}.err"
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export TMPDIR="$PROJECT_DIR/outputs_e3_20261223/_tmp"     # never /tmp (user, 2026-12-23)
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): §31 arm=$ARM variants=[$VARIANTS] CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+echo "git HEAD $(git rev-parse HEAD); src/configs clean: $([ -z "$(git status --porcelain -- src configs)" ] && echo yes || echo NO)"
+nvidia-smi -L || true
+nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
+echo "access log lines at start: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+O="outputs_e3_20261223/arm${ARM}/mistral-7b-instruct/triviaqa"
+for v in $VARIANTS; do
+  echo "== [$v] train $(date +%T)"
+  python -m src.plus.e3 run "$ARM" "$v" train
+  if [ -s "$O/e3_$v/eval/triviaqa/summary_val.json" ]; then echo "e3_$v: eval_val already done"
+  else echo "== [$v] eval_val $(date +%T)"; python -m src.plus.e3 run "$ARM" "$v" eval_val; fi
+  echo "== [$v] diag $(date +%T)"
+  python -m src.plus.e3 diag "$ARM" "$v"
+  if [ "$v" = v1 ]; then
+    echo "== [edges] $(date +%T)"; python -m src.plus.e3 edges "$ARM"
+    echo "== [gate] $(date +%T)"
+    if ! python -m src.plus.e3 gate "$ARM"; then
+      echo "V1 reproducibility gate did NOT pass for arm $ARM: STOP (report to the user)"; exit 1
+    fi
+  fi
+done
+echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+echo "finished at $(date)"

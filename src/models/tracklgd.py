@@ -13,6 +13,14 @@ Pipeline (paper Sec. 3, Sec. 4.1 "Implementation Details"):
   5. two-layer MLP -> 2 logits
   Loss: CE + lambda * H(omega), H = -sum omega log(omega + eps)               Eqs. 9-10
 
+E3 ablation switches (docs/beat_plan.md §31; ALL default OFF = the model above, unchanged):
+  ablate_intra  (graph.ablate_intra)   drop the intra-layer attention edges; keep the inter-layer identity edges
+  ablate_inter  (graph.ablate_inter)   drop the inter-layer identity edges; keep the intra-layer attention edges
+  node_wise     (model.node_wise)      replace each GATv2 layer by NodeWiseLayer: z = GELU(Linear(x) + x) (no message passing)
+  gamma_fixed   (model.gamma_fixed)    gamma is a constant buffer (= gamma_init), not a learnable parameter
+  (lambda = 0 is train.entropy_lambda; uniform [mean || max] read-out is the existing model.use_la2=false;
+   the last-prompt-token node is graph.include_prompt_last in src/data/graph_dataset.py)
+
 Graphs use a dense padded neighbour layout instead of scatter ops: every node has exactly
 k intra-layer in-edges (masked where fewer exist) plus one inter-layer in-edge. This keeps
 the computation deterministic on GPU and needs no torch_geometric.
@@ -32,12 +40,15 @@ NEG_INF = -1e9
 class MultiplexGATv2Layer(nn.Module):
     def __init__(self, dim: int, heads: int = 4, edge_dim: int = 16, dropout: float = 0.1,
                  gamma_init: float = 1.0, negative_slope: float = 0.2, head_dim: int | None = None,
-                 head_reduce: str = "concat", share_weights: bool = False, residual: str = "linear"):
+                 head_reduce: str = "concat", share_weights: bool = False, residual: str = "linear",
+                 ablate_intra: bool = False, ablate_inter: bool = False, gamma_fixed: bool = False):
         """Architecture options (defaults = the original implementation):
         head_dim     channels per head (default dim // heads)
         head_reduce  concat (Eq. 5, heads*head_dim must equal dim) | mean (head_dim must equal dim)
         share_weights one matrix for W_src and W_dst (PyG GATv2Conv share_weights=True)
         residual     linear (W x_i, W in R^{d x d}, Eq. 5) | identity (x_i, no parameters)
+        E3 switches (default False = unchanged): ablate_intra / ablate_inter remove one edge type from the
+        attention softmax (its alpha is 0); gamma_fixed makes gamma a constant buffer instead of a parameter.
         """
         super().__init__()
         c = head_dim or dim // heads
@@ -54,7 +65,11 @@ class MultiplexGATv2Layer(nn.Module):
         self.edge_enc = nn.Linear(3, edge_dim)
         self.lin_edge = nn.Linear(edge_dim, heads * c, bias=False)
         self.att = nn.Parameter(torch.empty(1, 1, 1, 1, heads, self.c))
-        self.log_gamma = nn.Parameter(torch.tensor(float(gamma_init)).log())  # gamma > 0
+        if gamma_fixed:   # E3 V5: same value, not learnable (a buffer: not in parameters(), not updated)
+            self.register_buffer("log_gamma", torch.tensor(float(gamma_init)).log())
+        else:
+            self.log_gamma = nn.Parameter(torch.tensor(float(gamma_init)).log())  # gamma > 0
+        self.ablate_intra, self.ablate_inter = bool(ablate_intra), bool(ablate_inter)
         self.res = nn.Linear(dim, dim, bias=False) if residual == "linear" else nn.Identity()  # W x_i, Eq. 5
         self.bias = nn.Parameter(torch.zeros(dim))
         self.slope = negative_slope
@@ -90,7 +105,10 @@ class MultiplexGATv2Layer(nn.Module):
 
         # masks: intra from nbr_mask, inter exists for layers >= 1; only real nodes
         inter_mask = torch.zeros(B, L, N, 1, dtype=torch.bool, device=x.device)
-        inter_mask[:, 1:] = True
+        if not self.ablate_inter:
+            inter_mask[:, 1:] = True
+        if self.ablate_intra:     # E3 V2: no intra-layer edge enters the softmax
+            nbr_mask = torch.zeros_like(nbr_mask)
         valid = torch.cat([nbr_mask, inter_mask], dim=3) & node_mask[:, None, :, None]
         # partitioned softmax (Eq. 4): exp(s) on intra, gamma*exp(s) on inter edges
         part = torch.zeros(K + 1, device=x.device)
@@ -105,6 +123,21 @@ class MultiplexGATv2Layer(nn.Module):
         z = F.gelu(msg + self.res(x) + self.bias)
         z = z * node_mask[:, None, :, None].to(z.dtype)
         return (z, alpha) if return_attention else (z, None)
+
+
+class NodeWiseLayer(nn.Module):
+    """E3 V4 (model.node_wise): no message passing. z = GELU(Linear(x) + x), Linear d_gnn -> d_gnn with bias;
+    the same call signature as MultiplexGATv2Layer (the edges are accepted and ignored)."""
+
+    def __init__(self, dim: int):
+        super().__init__()
+        self.lin = nn.Linear(dim, dim)
+
+    def forward(self, x, nbr_idx, nbr_w, nbr_mask, node_mask, inter_weight: float = 1.0,
+                return_attention: bool = False):
+        z = F.gelu(self.lin(x) + x)
+        z = z * node_mask[:, None, :, None].to(z.dtype)
+        return (z, None) if return_attention else (z, None)
 
 
 class LA2(nn.Module):
@@ -131,7 +164,9 @@ class TrackLGD(nn.Module):
                  grad_checkpointing: bool = False, inter_layer_weight: float = 1.0,
                  head_dim: int | None = None, head_reduce: str = "concat", share_weights: bool = False,
                  residual: str = "linear", readout_scope: str = "all", n_side: int = 0,
-                 mean_rep: str = "none", mean_rep_layer: int | None = None, n_layers: int = 32):
+                 mean_rep: str = "none", mean_rep_layer: int | None = None, n_layers: int = 32,
+                 ablate_intra: bool = False, ablate_inter: bool = False, node_wise: bool = False,
+                 gamma_fixed: bool = False):
         """TrackLGD+ options (defaults = the reproduction):
         readout_scope  all (paper: LA2 + max pool over every node) | answer (message passing still
                        over all tokens; LA2 and max pool only over answer-token nodes)
@@ -142,6 +177,8 @@ class TrackLGD(nn.Module):
                        mix = softmax-weighted sum over all layers, weights learned on train
                        (scalar mix, Peters et al. 2018: no validation choice); layer = one fixed
                        1-indexed layer (mean_rep_layer). Projected LayerNorm -> Linear(d_model, d_gnn).
+        E3 switches (§31; default False = unchanged): ablate_intra, ablate_inter, gamma_fixed (passed to every
+        GATv2 layer) and node_wise (NodeWiseLayer instead of MultiplexGATv2Layer; refuses the other three).
         """
         super().__init__()
         assert readout_scope in ("all", "answer")
@@ -156,10 +193,17 @@ class TrackLGD(nn.Module):
             self.mean_proj = nn.Linear(d_model, d_gnn)
         self.norm = nn.LayerNorm(d_model)
         self.proj = nn.Linear(d_model, d_gnn)
-        self.convs = nn.ModuleList([MultiplexGATv2Layer(d_gnn, heads, edge_dim, dropout, gamma_init,
-                                                        head_dim=head_dim, head_reduce=head_reduce,
-                                                        share_weights=share_weights, residual=residual)
-                                    for _ in range(gnn_layers)])
+        if node_wise:
+            if ablate_intra or ablate_inter or gamma_fixed:
+                raise ValueError("model.node_wise has no edges or gamma: do not combine it with the other E3 switches")
+            self.convs = nn.ModuleList([NodeWiseLayer(d_gnn) for _ in range(gnn_layers)])
+        else:
+            self.convs = nn.ModuleList([MultiplexGATv2Layer(d_gnn, heads, edge_dim, dropout, gamma_init,
+                                                            head_dim=head_dim, head_reduce=head_reduce,
+                                                            share_weights=share_weights, residual=residual,
+                                                            ablate_intra=ablate_intra, ablate_inter=ablate_inter,
+                                                            gamma_fixed=gamma_fixed)
+                                        for _ in range(gnn_layers)])
         self.use_la2 = use_la2
         self.la2 = LA2(d_gnn, la2_hidden) if use_la2 else None
         n_rep = 3 if mean_rep != "none" else 2
@@ -180,7 +224,10 @@ class TrackLGD(nn.Module):
                    share_weights=m.get("share_weights", False), residual=m.get("residual", "linear"),
                    readout_scope=m.get("readout_scope", "all"), n_side=len(side_feature_names(m)),
                    mean_rep=m.get("mean_rep", "none"), mean_rep_layer=m.get("mean_rep_layer"),
-                   n_layers=len(cfg["graph"]["layers"] or []) or cfg["llm"]["num_layers"])
+                   n_layers=len(cfg["graph"]["layers"] or []) or cfg["llm"]["num_layers"],
+                   ablate_intra=bool(cfg["graph"].get("ablate_intra", False)),
+                   ablate_inter=bool(cfg["graph"].get("ablate_inter", False)),
+                   node_wise=bool(m.get("node_wise", False)), gamma_fixed=bool(m.get("gamma_fixed", False)))
 
     def param_counts(self) -> dict:
         """Trainable parameters, total and without LayerNorm + 4096->d_gnn projection (see

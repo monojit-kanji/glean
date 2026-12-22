@@ -171,6 +171,8 @@ graph:
   token_scope: all               # all (prompt + question + answer, as in the paper) | answer
   drop_bos: false
   inter_layer_weight: 1.0        # c = 1 (Sec. 3.1.2)
+  # E3 ablation switches (docs/beat_plan.md §31), NOT set here: absent = false = the published model. Set only by override:
+  #   graph.ablate_intra=true | graph.ablate_inter=true | graph.include_prompt_last=true (token_scope=answer only)
 
 # ---------------------------------------------------------------- probe
 model:
@@ -189,6 +191,8 @@ model:
   head_reduce: concat            # concat (Eq. 5) | mean (needs head_dim = d_gnn)
   share_weights: false           # one matrix for W_src and W_dst (PyG GATv2Conv share_weights)
   residual: linear               # linear (W x_i, Eq. 5) | identity
+  # E3 switches (§31), NOT set here (absent = false): model.node_wise=true (GELU(Linear(x)+x), no message passing),
+  #   model.gamma_fixed=true (gamma a constant buffer). V7 uniform [mean || max] read-out = the existing use_la2: false.
 
 # ---------------------------------------------------------------- training
 train:

@@ -128,10 +128,12 @@ def build_loaders(cfg: dict, dataset: str | None = None, seed: int = 0, shuffle_
         loaders["train_ids"] = list(split["train"])
     for part in tuple(parts) + (("oof",) if "oof" in split and "train" in parts else ()):
         ds = MultiplexGraphDataset(ddir / "features", split[part], labels, g["layers"], g["token_scope"],
-                                   g["drop_bos"], side=side, nsr=nsr_tab if part == "train" else None)
+                                   g["drop_bos"], side=side, nsr=nsr_tab if part == "train" else None,
+                                   include_prompt_last=bool(g.get("include_prompt_last", False)))
         if part == "train" and xtr:
             ds = ConcatDataset([ds, MultiplexGraphDataset(xdir / "features", xtr, labels, g["layers"],
-                                                          g["token_scope"], g["drop_bos"], side=side)])
+                                                          g["token_scope"], g["drop_bos"], side=side,
+                                                          include_prompt_last=bool(g.get("include_prompt_last", False)))])
         gen = torch.Generator().manual_seed(seed)
         sampler = None
         if part == "train" and shuffle_train and t.get("sampler", "none") == "length_balanced":

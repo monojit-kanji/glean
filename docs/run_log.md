@@ -1582,3 +1582,30 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   the user's confirmation). Nothing was deleted or moved; access log 245 lines (unchanged).
 - Also 2026-12-22: `git init` of the project (no commit yet; .gitignore per the user); registry draft §31/§31.1a/§32 in
   docs/registry_draft_2026-12-22_E3_E1.md (not yet in beat_plan.md); scratch_check.pbs written (CPU only, not submitted).
+
+2026-12-23 — Pre-registration commits, deletion, V1 rule (user's instructions)
+- Pre-registration commits (private repo github.com/monojit-kanji/glean, branch main): 5bbcd4b (2026-12-22 23:52 IST; the code snapshot
+  and ONE copy of §31/§31.1a/§32 in docs/beat_plan.md), afc79e0 (00:04) and 071beaf (00:06) each appended the same §31–§32 text again
+  (a repeated append: 3 copies in 071beaf); c9daf51 (2026-12-23 00:17 IST) removes the two duplicates (380 lines). The remaining copy, and
+  the copy in 5bbcd4b, are identical to docs/registry_draft_2026-12-22_E3_E1.md (checked with diff). No text changed; all four commits
+  precede any §31/§32 run. c9daf51 is the base of all following commits.
+- Deleted (user-approved): cache/llama2-13b-chat__cwse13b28_smoke (167 MB; 0 inbound symlinks, no results file; §28 smoke scratch).
+- **§31-A V1 reproducibility rule (fixed by the user 2026-12-23, BEFORE any V1 run or result):** continue to V2–V8 only if the V1 mean
+  val AUROC is within ±0.003 of mllm_g5k (0.85363) AND no seed differs from the same mllm_g5k seed by more than 0.005. Otherwise stop
+  and report to the user.
+- §31-A extraction disk override approved: features.min_free_disk_gb=5 for the §31-A extraction job only; submit only if /Data4 has
+  ≥ 21 GB free immediately before.
+- 2026-12-23 ~00:45 IST — §31 implementation prepared for the user's review (NOT committed; nothing run on a GPU; access log 245):
+  - Switches (all default OFF; absent from configs/default.yaml values, documented there as comments): graph.ablate_intra (V2),
+    graph.ablate_inter (V3), model.node_wise (V4), model.gamma_fixed (V5), graph.include_prompt_last (V8). V6 = the existing
+    train.entropy_lambda=0. **V7 = the existing model.use_la2=false** (omega = 1/(L·N) on every real (layer, node) pair, read-out
+    [mean ∥ max], LA2 parameters removed), instead of the new key `model.readout=meanmax` proposed in §31.2: same behaviour, no new code.
+  - V4 implementation: z = GELU(Linear(x) + x), Linear 256→256 with bias, identity residual (65,792 parameters vs the GATv2 layer's
+    201,537; totals 1,287,682 vs 1,423,427).
+  - Tests: scripts/test_e3.py 68/68 PASS (CPU; docs/e3_test_output_2026-12-23.txt): every switch OFF is bit-identical to the model of
+    c9daf51 (initial weights, graph_item on all 300 val records + 64 compact + 16 synthetic empty answers, eval forward fp32 / bf16, one
+    training step incl. gradients and AdamW update, the 10 mllm_g5k / mllm_g checkpoints).
+  - Re-extraction verifier dry run (src/plus/e3_verify.py on 60 §20 FULL records): pooled_last / pooled_mean recomputed bit-identical to
+    the stored arrays; signals max abs diff ≤ 1.8e-5 (GPU-computed originally, CPU now; descriptive only).
+  - Test temporary files are kept in outputs_e3_20261223/_test_tmp (never /tmp). Two temp folders that the first test run created in
+    /tmp (two copied source files, ~20 KB) were deleted the same minute.

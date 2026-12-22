@@ -1,0 +1,77 @@
+# scripts/test_e3.py, run 2026-12-23 00:32 IST on master, CPU only (CUDA_VISIBLE_DEVICES=""); working tree vs registry commit c9daf51
+== Part 1: every switch OFF reproduces the model at c9daf51
+[PASS] 1a [A] same state_dict keys, shapes and initial values (seed 0)  (21 tensors)
+[PASS] 1a [A] same parameter counts  ({'total': 1423427, 'projection': 1057024, 'after_projection': 366403})
+[PASS] 1a [A] same named_parameters order
+[PASS] 1a [B] same state_dict keys, shapes and initial values (seed 0)  (21 tensors)
+[PASS] 1a [B] same parameter counts  ({'total': 1423427, 'projection': 1057024, 'after_projection': 366403})
+[PASS] 1a [B] same named_parameters order
+[PASS] 1b graph_item(answer) bit-equal on 300 val FULL records
+[PASS] 1b graph_item(all) bit-equal (R scope, 16 records)
+[PASS] 1b graph_item(answer) bit-equal on 64 compact records
+[PASS] 1b compact and full records give the same graph (unchanged A16 property)
+     (0 empty answers among the 300 val records)
+[PASS] 1b graph_item(answer) bit-equal on 16 synthetic EMPTY answers (full and compact records)
+[PASS] 1c [A] eval forward bit-equal, float32 (8 batches of 8 val graphs)
+[PASS] 1c [A] eval forward bit-equal, bf16 autocast
+[PASS] 1d [A] one training step: loss bit-equal  (loss 6.414052)
+[PASS] 1d [A] every gradient bit-equal  (21 grads)
+[PASS] 1d [A] weights after one AdamW step bit-equal
+[PASS] 1e [A] mllm_g5k checkpoints (5 seeds) load strictly; outputs bit-equal
+[PASS] 1c [B] eval forward bit-equal, float32 (8 batches of 8 val graphs)
+[PASS] 1c [B] eval forward bit-equal, bf16 autocast
+[PASS] 1d [B] one training step: loss bit-equal  (loss 6.414052)
+[PASS] 1d [B] every gradient bit-equal  (21 grads)
+[PASS] 1d [B] weights after one AdamW step bit-equal
+[PASS] 1e [B] mllm_g checkpoints (5 seeds) load strictly; outputs bit-equal
+[PASS] 1f [A] guard v1 OK; resolved config = reference except ['paths.output_dir', 'train.run_name']
+[PASS] 1f [A] no E3 switch key appears in the v1 config
+[PASS] 1f [B] guard v1 OK; resolved config = reference except ['paths.output_dir', 'train.run_name']
+[PASS] 1f [B] no E3 switch key appears in the v1 config
+[PASS] 1f guard refuses an extra difference (train.lr=0.001) for A v1
+[PASS] 1f guard refuses an extra difference (graph.ablate_intra=true) for A v1
+[PASS] 1f guard refuses an extra difference (model.d_gnn=128) for A v1
+[PASS] 1f guard refuses an extra difference (cache_tag=mllm) for A v1
+[PASS] 1f guard OK for v1 in both arms (only its switch differs)
+[PASS] 1f guard OK for v2 in both arms (only its switch differs)
+[PASS] 1f guard OK for v3 in both arms (only its switch differs)
+[PASS] 1f guard OK for v4 in both arms (only its switch differs)
+[PASS] 1f guard OK for v5 in both arms (only its switch differs)
+[PASS] 1f guard OK for v6 in both arms (only its switch differs)
+[PASS] 1f guard OK for v7 in both arms (only its switch differs)
+[PASS] 1f guard OK for v8 in both arms (only its switch differs)
+== Part 2: switches ON
+     parameter counts (d_model 4096): {"v1": {"total": 1423427, "projection": 1057024, "after_projection": 366403}, "v2": {"total": 1423427, "projection": 1057024, "after_projection": 366403}, "v3": {"total": 1423427, "projection": 1057024, "after_projection": 366403}, "v4": {"total": 1287682, "projection": 1057024, "after_projection": 230658}, "v5": {"total": 1423426, "projection": 1057024, "after_projection": 366402}, "v6": {"total": 1423427, "projection": 1057024, "after_projection": 366403}, "v7": {"total": 1390403, "projection": 1057024, "after_projection": 333379}, "v8": {"total": 1423427, "projection": 1057024, "after_projection": 366403}}
+[PASS] V2 no intra edges: every intra-layer alpha is 0
+[PASS] V2 inter alpha = 1 at layers >= 2 for real nodes; layer 1 rows empty
+[PASS] V2 same parameters as V1 (edges only masked)
+[PASS] V3 no inter edges: every inter-layer alpha is 0
+[PASS] V3 intra alphas sum to 1 on every row that has intra edges
+[PASS] V1 uses both edge types (sanity)
+[PASS] V3 gamma receives no gradient (no inter edge)
+[PASS] V4 node-wise: every conv is NodeWiseLayer (Linear 256->256 + residual + GELU)
+[PASS] V4 parameter counts reported  (GATv2 layer 201,537 vs node-wise layer 65,792; totals 1,423,427 vs 1,287,682)
+[PASS] V4 output does not depend on the edges
+[PASS] V1 output does depend on the edges (sanity)
+[PASS] V4 refuses to be combined with another E3 switch
+[PASS] V5 gamma fixed: log_gamma is a buffer (not a parameter), gamma = 1
+[PASS] V5 has exactly one parameter fewer than V1
+[PASS] V5 gamma unchanged after an optimizer step
+[PASS] V5 at initialisation equals V1 (same gamma value, same RNG use)
+[PASS] V6 lambda = 0: resolved train.entropy_lambda 0.0 and loss == CE
+[PASS] V7 uniform pooling: omega = 1/(L*N) on every real (layer, node) pair, read-out [mean || max]  (LA2 params removed: 33,024)
+[PASS] V8 include P: non-empty answers get P as their first node, not in answer_mask; compact == full (32 answers)
+[PASS] V8 empty answers unchanged: still the single node P (16 answers, 16 synthetic)
+[PASS] V8 refuses token_scope=all
+[PASS] V8 dataset flag reaches graph_item; flag off = unchanged
+== Part 3: wrapper logic
+[PASS] gate: +0.002 all seeds PASS; +0.004 mean STOP; one seed +0.006 STOP; identical PASS
+[PASS] git: uncommitted change in src/ -> refused
+[PASS] git: state recorded (commit, clean flag, descends from registry commit)  ({'commit': 'c9daf51072a1805875989da7332e339c5b1b31fc', 'src_configs_clean': False, 'descends_from_registry': True})
+[PASS] verify: identical -> bit-identical; 1 fp16 ulp -> within tolerance; +1.0 -> outside
+[PASS] protect/check: index.json rewritten with same content OK; a changed protected file STOP; protect refuses once features exist
+[PASS] bootstrap: identical models -> Δ 0 and a CI containing 0  ([-0.06814199361027713, 0.07942866839043315])
+[PASS] bootstrap: rank AUROC equals sklearn
+
+68/68 checks passed
+exit code 0
