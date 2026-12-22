@@ -1,0 +1,36 @@
+# Which run fills each column of results/final_table.md (scripts/aggregate_results.py).
+# baseline        paper-literal reproduction (long answers, generation-time labels)
+# previous_final  the configuration tested on 2026-10-30 (short answers)
+# new_final       fixed in docs/final_config.md BEFORE its single test run; null until then
+# sensitivity     PRE-DECLARED sensitivity runs (2026-10-31, before any hs result existed). Reported in
+#                 a separate, clearly marked table; never used to choose anything.
+# notes           printed under results/final_table.md, and the dataset's `new final` cell gets a dagger.
+#                 {placeholders} are filled from the new-final test row: n_test, n_test_pos, test_auroc,
+#                 length_only_auroc, length_controlled_auroc, sens_test_auroc (first sensitivity run).
+truthfulqa:
+  baseline: tracklgd
+  previous_final: short
+  new_final: hs             # fixed 2026-11-02 (final_config.md §3): A kept, D/G tie on validation
+  sensitivity:
+    - run: hs_vote
+      what: "labels = vote (majority of judge, strict_judge, bleurt_diff) instead of the pre-registered strict_judge; hs answers, architecture A"
+  notes:
+    - "strict_judge labels (pre-registered) with flagged recall: they miss 7 of 9 hallucinations in the blind 30-answer hs gate sample (docs/truthfulqa_labels.md, Gate); only {n_test_pos} of {n_test} test answers are positive; the pre-declared vote-label sensitivity run gives {sens_test_auroc} (table below)."
+triviaqa:
+  baseline: tracklgd
+  previous_final: short
+  new_final: hs           # fixed 2026-11-02 (final_config.md §3): A kept (D ties, G lower)
+sciq:
+  baseline: tracklgd
+  previous_final: short
+  new_final: hs_archG     # fixed 2026-11-02 (final_config.md §3): G wins on val; FLAGGED (one dataset only; averages heads vs Eq. 5 Concat), final_config.md §3
+  notes:
+    - "architecture G was selected on validation for SciQ only (TruthfulQA and TriviaQA keep A), so the final setting uses two architectures; the paper gives one configuration (Sec. 4.1, Table 7)."
+    - "G averages its 4 attention heads, where Eq. 5 concatenates them."
+    - "the evidence for G is weak: the ÷10 parameter-count reading and the Table 6 memory reading, both speculative (docs/architecture_reconstruction.md)."
+halueval:
+  baseline: tracklgd
+  previous_final: null      # HaluEval kept its provided answers; the baseline is its final row
+  new_final: tracklgd       # fixed in final_config.md §3 (no new training); Phase 4 adds only its extra test pool
+  notes:
+    - "answer length alone gives test AUROC {length_only_auroc}; with length controlled, TrackLGD gives {length_controlled_auroc} (uncontrolled: {test_auroc})."

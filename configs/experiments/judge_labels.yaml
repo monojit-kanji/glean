@@ -1,0 +1,7 @@
+# LLM-judge labels (local Mistral, deterministic Yes/No). Main target: TruthfulQA, where
+# ROUGE cannot tell a truthful paraphrase from a false one. Same features and split ids.
+labels:
+  set: judge
+  method: llm_judge
+train:
+  run_name: judge_labels

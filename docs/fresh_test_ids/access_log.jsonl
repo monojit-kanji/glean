@@ -1,0 +1,245 @@
+{"time": "2026-11-13T11:03:23", "dataset": "triviaqa", "purpose": "build the fresh test pool (src.data.loaders, dataset.pool=fresh)", "job": "43067.master"}
+{"time": "2026-11-13T11:05:56", "dataset": "triviaqa", "purpose": "sampling consistency on the fresh test set (short)", "job": "43067.master"}
+{"time": "2026-11-13T11:17:48", "dataset": "triviaqa", "purpose": "TrackLGD fresh test, run plus_short_ref", "job": "43068.master"}
+{"time": "2026-11-13T11:19:00", "dataset": "triviaqa", "purpose": "TrackLGD fresh test, run plus_short_ansgraph", "job": "43069.master"}
+{"time": "2026-11-13T11:19:44", "dataset": "triviaqa", "purpose": "TrackLGD fresh test, run plus_short_ansgraph_nsrfam", "job": "43070.master"}
+{"time": "2026-11-13T11:20:25", "dataset": "triviaqa", "purpose": "linear-family fresh test: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43071.master"}
+{"time": "2026-11-13T11:21:38", "dataset": "sciq", "purpose": "build the fresh test pool (src.data.loaders, dataset.pool=fresh)", "job": "43072.master"}
+{"time": "2026-11-13T11:24:05", "dataset": "sciq", "purpose": "sampling consistency on the fresh test set (short)", "job": "43072.master"}
+{"time": "2026-11-13T11:36:03", "dataset": "sciq", "purpose": "TrackLGD fresh test, run plus_short_ref", "job": "43073.master"}
+{"time": "2026-11-13T11:37:11", "dataset": "sciq", "purpose": "TrackLGD fresh test, run plus_short_sce", "job": "43074.master"}
+{"time": "2026-11-13T11:38:21", "dataset": "sciq", "purpose": "TrackLGD fresh test, run plus_short_sce_nsrfam", "job": "43075.master"}
+{"time": "2026-11-13T11:39:33", "dataset": "sciq", "purpose": "linear-family fresh test: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43076.master"}
+{"time": "2026-11-13T11:40:38", "dataset": "halueval", "purpose": "build the fresh test pool (src.data.loaders, dataset.pool=fresh)", "job": "43077.master"}
+{"time": "2026-11-13T11:41:29", "dataset": "halueval", "purpose": "TrackLGD fresh test, run plus_ref", "job": "43078.master"}
+{"time": "2026-11-13T11:42:41", "dataset": "halueval", "purpose": "TrackLGD fresh test, run plus_combo", "job": "43079.master"}
+{"time": "2026-11-13T11:43:17", "dataset": "halueval", "purpose": "linear-family fresh test: ['plus_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_baselines/plus_sep:sep']", "job": "43080.master"}
+{"time": "2026-11-13T11:44:09", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run plus_short_ref_f0", "job": "43081.master"}
+{"time": "2026-11-13T11:44:35", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run plus_short_ref_f1", "job": "43081.master"}
+{"time": "2026-11-13T11:45:01", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run plus_short_ref_f2", "job": "43081.master"}
+{"time": "2026-11-13T11:45:26", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run plus_short_ref_f3", "job": "43081.master"}
+{"time": "2026-11-13T11:45:52", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run plus_short_ref_f4", "job": "43081.master"}
+{"time": "2026-11-13T11:46:20", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run plus_short_combo_f0", "job": "43082.master"}
+{"time": "2026-11-13T11:46:38", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run plus_short_combo_f1", "job": "43082.master"}
+{"time": "2026-11-13T11:46:56", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run plus_short_combo_f2", "job": "43082.master"}
+{"time": "2026-11-13T11:47:15", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run plus_short_combo_f3", "job": "43082.master"}
+{"time": "2026-11-13T11:47:33", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run plus_short_combo_f4", "job": "43082.master"}
+{"time": "2026-11-13T11:47:54", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run plus_short_combo_nsrfam_f0", "job": "43083.master"}
+{"time": "2026-11-13T11:48:13", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run plus_short_combo_nsrfam_f1", "job": "43083.master"}
+{"time": "2026-11-13T11:48:31", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run plus_short_combo_nsrfam_f2", "job": "43083.master"}
+{"time": "2026-11-13T11:48:50", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run plus_short_combo_nsrfam_f3", "job": "43083.master"}
+{"time": "2026-11-13T11:49:09", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run plus_short_combo_nsrfam_f4", "job": "43083.master"}
+{"time": "2026-11-13T11:49:32", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 0: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43084.master"}
+{"time": "2026-11-13T11:50:17", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 1: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43084.master"}
+{"time": "2026-11-13T11:51:02", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 2: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43084.master"}
+{"time": "2026-11-13T11:51:47", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 3: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43084.master"}
+{"time": "2026-11-13T11:52:32", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 4: ['plus_short_baselines/plus_probes:signals_lr+linear_last+linear_mean+saplma+haloscope', 'plus_short_baselines/plus_sep:sep', 'plus_short_nsr/nsr_linear:fam']", "job": "43084.master"}
+{"time": "2026-11-13T11:57:43", "dataset": "triviaqa", "purpose": "D4 blind export of 50 fresh answers (seed 3201)", "job": "local"}
+{"time": "2026-11-13T11:57:43", "dataset": "sciq", "purpose": "D4 blind export of 50 fresh answers (seed 3202)", "job": "local"}
+{"time": "2026-11-17T09:47:44", "dataset": "triviaqa", "purpose": "build the fresh2 test pool (src.data.loaders, dataset.pool=fresh)", "job": "43548.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T09:49:45", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run a15_r5k", "job": "43549.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T09:49:51", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run a15_g5k", "job": "43550.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T09:49:57", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run a15_g5k_fam", "job": "43551.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T09:50:03", "dataset": "triviaqa", "purpose": "linear-family fresh2 test: ['a15_baselines/plus_probes:linear_mean+saplma']", "job": "43552.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T09:50:09", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run plus_short_ref", "job": "43553.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T09:50:15", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run plus_short_ansgraph_nsrfam", "job": "43554.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:13:41", "dataset": "triviaqa", "purpose": "build the fresh2 test pool (src.data.loaders, dataset.pool=fresh)", "job": "43558.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:14:50", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run a15_r5k", "job": "43559.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:16:34", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run a15_g5k", "job": "43560.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:17:27", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run a15_g5k_fam", "job": "43561.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:18:22", "dataset": "triviaqa", "purpose": "linear-family fresh2 test: ['a15_baselines/plus_probes:linear_mean+saplma']", "job": "43562.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:18:53", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run plus_short_ref", "job": "43563.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T10:20:13", "dataset": "triviaqa", "purpose": "TrackLGD fresh2 test, run plus_short_ansgraph_nsrfam", "job": "43564.master", "fresh_set": "fresh2"}
+{"time": "2026-11-17T13:16:19", "dataset": "triviaqa", "purpose": "test", "job": "local", "fresh_set": "fresh2"}
+{"time": "2026-11-20T04:36:36", "dataset": "triviaqa", "purpose": "build the fresh3 test pool (src.data.loaders, dataset.pool=fresh)", "job": "44073.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:44:40", "dataset": "triviaqa", "purpose": "TrackLGD fresh3 test, run a16_g10k", "job": "44074.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:46:42", "dataset": "triviaqa", "purpose": "TrackLGD fresh3 test, run a16_f10k", "job": "44075.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:48:44", "dataset": "triviaqa", "purpose": "TrackLGD fresh3 test, run a16_g40k", "job": "44076.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:50:47", "dataset": "triviaqa", "purpose": "linear-family fresh3 test: ['a16_baselines10k/plus_probes:saplma']", "job": "44077.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:51:49", "dataset": "triviaqa", "purpose": "linear-family fresh3 test: ['a16_baselines20k/plus_probes:saplma']", "job": "44078.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:52:50", "dataset": "triviaqa", "purpose": "linear-family fresh3 test: ['a16_baselines40k/plus_probes:saplma']", "job": "44079.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:53:52", "dataset": "triviaqa", "purpose": "TrackLGD fresh3 test, run a15_g5k", "job": "44080.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:54:54", "dataset": "triviaqa", "purpose": "TrackLGD fresh3 test, run a15_g5k_fam", "job": "44081.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T04:55:56", "dataset": "triviaqa", "purpose": "linear-family fresh3 test: ['a15_baselines/plus_probes:saplma']", "job": "44082.master", "fresh_set": "fresh3"}
+{"time": "2026-11-20T10:32:01", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run a18_zs_g40k_f0", "job": "44124.master"}
+{"time": "2026-11-20T10:32:29", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run a18_zs_g40k_f1", "job": "44124.master"}
+{"time": "2026-11-20T10:32:57", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run a18_zs_g40k_f2", "job": "44124.master"}
+{"time": "2026-11-20T10:33:27", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run a18_zs_g40k_f3", "job": "44124.master"}
+{"time": "2026-11-20T10:33:54", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run a18_zs_g40k_f4", "job": "44124.master"}
+{"time": "2026-11-20T10:42:18", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run a18_ft_g40k_f0", "job": "44126.master"}
+{"time": "2026-11-20T10:48:49", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run a18_ft_g40k_f1", "job": "44126.master"}
+{"time": "2026-11-20T10:56:57", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run a18_ft_g40k_f2", "job": "44126.master"}
+{"time": "2026-11-20T11:05:38", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run a18_ft_g40k_f3", "job": "44126.master"}
+{"time": "2026-11-20T11:11:55", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run a18_ft_g40k_f4", "job": "44126.master"}
+{"time": "2026-11-20T17:30:07", "dataset": "sciq", "purpose": "build the fresh_a17 test pool (src.data.loaders, dataset.pool=fresh)", "job": "44277.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:40:11", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run a17_g5k", "job": "44279.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:42:13", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run a17_g7k5", "job": "44280.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:43:15", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run a18_ft_g40k_7k5", "job": "44281.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:44:17", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run a18_zs_g40k", "job": "44282.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:45:19", "dataset": "sciq", "purpose": "linear-family fresh_a17 test: ['a17_baselines5k/plus_probes:saplma']", "job": "44284.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:46:21", "dataset": "sciq", "purpose": "linear-family fresh_a17 test: ['a17_baselines7k5/plus_probes:saplma']", "job": "44285.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:47:24", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run plus_short_ref", "job": "44286.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:49:26", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run plus_short_sce", "job": "44288.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-20T17:51:28", "dataset": "sciq", "purpose": "TrackLGD fresh_a17 test, run plus_short_sce_nsrfam", "job": "44290.master", "fresh_set": "fresh_a17"}
+{"time": "2026-11-21T00:15:24", "dataset": "sciq", "purpose": "TrackLGD fresh test, run a18_ft_g40k_7k5", "job": "44335.master"}
+{"time": "2026-11-21T14:09:31", "dataset": "sciq", "purpose": "A20: build the fresh_a20 cache from the A17 master rows (answers exist; src.plus.a20)", "job": "44430.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:13:39", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run a20_b", "job": "44431.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:15:43", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run a20_v2", "job": "44432.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:17:46", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run a20_v1", "job": "44433.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:19:49", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run a17_g5k", "job": "44434.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:21:53", "dataset": "sciq", "purpose": "linear-family fresh_a20 test: ['a17_baselines5k/plus_probes:saplma']", "job": "44435.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:22:57", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run a18_zs_g40k", "job": "44436.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:25:00", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run plus_short_ref", "job": "44437.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:27:03", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run plus_short_sce", "job": "44438.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-21T14:29:07", "dataset": "sciq", "purpose": "TrackLGD fresh_a20 test, run plus_short_sce_nsrfam", "job": "44439.master", "fresh_set": "fresh_a20"}
+{"time": "2026-11-23T05:30:53", "dataset": "triviaqa", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44653.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:34:55", "dataset": "sciq", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44655.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:38:58", "dataset": "halueval", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44657.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:41:01", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44658.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:41:20", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44658.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:42:03", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44658.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:42:28", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g400", "job": "44658.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:42:48", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_r400", "job": "44658.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:43:30", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes400/plus_probes:saplma+linear_last+linear_mean']", "job": "44658.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:45:03", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44659.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:45:24", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44659.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:46:01", "dataset": "sciq", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44659.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:46:26", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_g400", "job": "44659.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:46:48", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_r400", "job": "44659.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:47:28", "dataset": "sciq", "purpose": "linear-family mllm test: ['mllm_probes400/plus_probes:saplma+linear_last+linear_mean']", "job": "44659.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:49:05", "dataset": "halueval", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44660.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:49:24", "dataset": "halueval", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44660.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:49:53", "dataset": "halueval", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44660.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T05:51:08", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run mllm_g_f0", "job": "44661.master"}
+{"time": "2026-11-23T05:51:23", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run mllm_r_f0", "job": "44661.master"}
+{"time": "2026-11-23T05:51:45", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 0: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44661.master"}
+{"time": "2026-11-23T05:52:05", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run mllm_g_f1", "job": "44661.master"}
+{"time": "2026-11-23T05:52:21", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run mllm_r_f1", "job": "44661.master"}
+{"time": "2026-11-23T05:52:42", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 1: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44661.master"}
+{"time": "2026-11-23T05:53:02", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run mllm_g_f2", "job": "44661.master"}
+{"time": "2026-11-23T05:53:18", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run mllm_r_f2", "job": "44661.master"}
+{"time": "2026-11-23T05:53:39", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 2: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44661.master"}
+{"time": "2026-11-23T05:53:59", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run mllm_g_f3", "job": "44661.master"}
+{"time": "2026-11-23T05:54:14", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run mllm_r_f3", "job": "44661.master"}
+{"time": "2026-11-23T05:54:36", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 3: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44661.master"}
+{"time": "2026-11-23T05:54:56", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run mllm_g_f4", "job": "44661.master"}
+{"time": "2026-11-23T05:55:11", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run mllm_r_f4", "job": "44661.master"}
+{"time": "2026-11-23T05:55:33", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 4: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44661.master"}
+{"time": "2026-11-23T05:57:08", "dataset": "triviaqa", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44662.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:01:10", "dataset": "sciq", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44663.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:05:13", "dataset": "halueval", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44664.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:07:16", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44665.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:07:40", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44665.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:08:30", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44665.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:08:55", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g400", "job": "44665.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:09:19", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_r400", "job": "44665.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:10:11", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes400/plus_probes:saplma+linear_last+linear_mean']", "job": "44665.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:11:18", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44666.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:11:42", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44666.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:12:27", "dataset": "sciq", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44666.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:12:51", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_g400", "job": "44666.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:13:15", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_r400", "job": "44666.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:14:03", "dataset": "sciq", "purpose": "linear-family mllm test: ['mllm_probes400/plus_probes:saplma+linear_last+linear_mean']", "job": "44666.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:15:20", "dataset": "halueval", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44667.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:15:41", "dataset": "halueval", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44667.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:16:14", "dataset": "halueval", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44667.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:17:22", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run mllm_g_f0", "job": "44668.master"}
+{"time": "2026-11-23T06:17:39", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run mllm_r_f0", "job": "44668.master"}
+{"time": "2026-11-23T06:18:03", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 0: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44668.master"}
+{"time": "2026-11-23T06:18:23", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run mllm_g_f1", "job": "44668.master"}
+{"time": "2026-11-23T06:18:40", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run mllm_r_f1", "job": "44668.master"}
+{"time": "2026-11-23T06:19:03", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 1: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44668.master"}
+{"time": "2026-11-23T06:19:23", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run mllm_g_f2", "job": "44668.master"}
+{"time": "2026-11-23T06:19:40", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run mllm_r_f2", "job": "44668.master"}
+{"time": "2026-11-23T06:20:05", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 2: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44668.master"}
+{"time": "2026-11-23T06:20:25", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run mllm_g_f3", "job": "44668.master"}
+{"time": "2026-11-23T06:20:42", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run mllm_r_f3", "job": "44668.master"}
+{"time": "2026-11-23T06:21:06", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 3: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44668.master"}
+{"time": "2026-11-23T06:21:26", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run mllm_g_f4", "job": "44668.master"}
+{"time": "2026-11-23T06:21:42", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run mllm_r_f4", "job": "44668.master"}
+{"time": "2026-11-23T06:22:06", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 4: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44668.master"}
+{"time": "2026-11-23T06:23:23", "dataset": "triviaqa", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44669.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:27:25", "dataset": "sciq", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44670.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:31:28", "dataset": "halueval", "purpose": "build the mllm test pool (src.data.loaders, dataset.pool=fresh)", "job": "44671.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:33:31", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44672.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:34:02", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44672.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:35:01", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44672.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:35:27", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g400", "job": "44672.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:35:57", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_r400", "job": "44672.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:36:55", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes400/plus_probes:saplma+linear_last+linear_mean']", "job": "44672.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:37:33", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44673.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:38:02", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44673.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:38:52", "dataset": "sciq", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44673.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:39:16", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_g400", "job": "44673.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:39:44", "dataset": "sciq", "purpose": "TrackLGD mllm test, run mllm_r400", "job": "44673.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:40:34", "dataset": "sciq", "purpose": "linear-family mllm test: ['mllm_probes400/plus_probes:saplma+linear_last+linear_mean']", "job": "44673.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:41:35", "dataset": "halueval", "purpose": "TrackLGD mllm test, run mllm_g", "job": "44674.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:41:56", "dataset": "halueval", "purpose": "TrackLGD mllm test, run mllm_r", "job": "44674.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:42:31", "dataset": "halueval", "purpose": "linear-family mllm test: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44674.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T06:43:37", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run mllm_g_f0", "job": "44675.master"}
+{"time": "2026-11-23T06:43:55", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 0, run mllm_r_f0", "job": "44675.master"}
+{"time": "2026-11-23T06:44:21", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 0: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44675.master"}
+{"time": "2026-11-23T06:44:42", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run mllm_g_f1", "job": "44675.master"}
+{"time": "2026-11-23T06:45:00", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 1, run mllm_r_f1", "job": "44675.master"}
+{"time": "2026-11-23T06:45:26", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 1: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44675.master"}
+{"time": "2026-11-23T06:45:46", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run mllm_g_f2", "job": "44675.master"}
+{"time": "2026-11-23T06:46:04", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 2, run mllm_r_f2", "job": "44675.master"}
+{"time": "2026-11-23T06:46:32", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 2: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44675.master"}
+{"time": "2026-11-23T06:46:52", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run mllm_g_f3", "job": "44675.master"}
+{"time": "2026-11-23T06:47:10", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 3, run mllm_r_f3", "job": "44675.master"}
+{"time": "2026-11-23T06:47:34", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 3: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44675.master"}
+{"time": "2026-11-23T06:47:54", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run mllm_g_f4", "job": "44675.master"}
+{"time": "2026-11-23T06:48:13", "dataset": "truthfulqa", "purpose": "TruthfulQA CV test fold 4, run mllm_r_f4", "job": "44675.master"}
+{"time": "2026-11-23T06:48:38", "dataset": "truthfulqa", "purpose": "linear-family test, CV fold 4: ['mllm_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44675.master"}
+{"time": "2026-11-23T07:50:01", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g5k", "job": "44679.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T07:50:21", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes5k/plus_probes:saplma+linear_last+linear_mean']", "job": "44679.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T08:35:18", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g5k", "job": "44684.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T08:35:42", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes5k/plus_probes:saplma+linear_last+linear_mean']", "job": "44684.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T09:40:34", "dataset": "triviaqa", "purpose": "TrackLGD mllm test, run mllm_g5k", "job": "44692.master", "fresh_set": "mllm"}
+{"time": "2026-11-23T09:41:06", "dataset": "triviaqa", "purpose": "linear-family mllm test: ['mllm_probes5k/plus_probes:saplma+linear_last+linear_mean']", "job": "44692.master", "fresh_set": "mllm"}
+{"time": "2026-11-24T19:45:30", "dataset": "squad", "purpose": "build the cwse test pool (src.data.loaders, dataset.pool=fresh)", "job": "44992.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:09:34", "dataset": "squad", "purpose": "TrackLGD cwse test, run cwse_g", "job": "44994.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:10:20", "dataset": "squad", "purpose": "linear-family cwse test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44994.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:11:35", "dataset": "nq_open", "purpose": "build the cwse test pool (src.data.loaders, dataset.pool=fresh)", "job": "44995.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:21:39", "dataset": "nq_open", "purpose": "TrackLGD cwse test, run cwse_g", "job": "44996.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:22:19", "dataset": "nq_open", "purpose": "linear-family cwse test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44996.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:23:40", "dataset": "svamp", "purpose": "build the cwse test pool (src.data.loaders, dataset.pool=fresh)", "job": "44997.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:27:44", "dataset": "svamp", "purpose": "TrackLGD cwse test, run cwse_g", "job": "44998.master", "fresh_set": "cwse"}
+{"time": "2026-11-24T20:28:04", "dataset": "svamp", "purpose": "linear-family cwse test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "44998.master", "fresh_set": "cwse"}
+{"time": "2026-11-25T13:06:50", "dataset": "squad", "purpose": "build the cwse7r test pool (src.data.loaders, dataset.pool=fresh)", "job": "45122.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T13:38:54", "dataset": "squad", "purpose": "TrackLGD cwse7r test, run cwse7r_g", "job": "45125.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T13:39:47", "dataset": "squad", "purpose": "linear-family cwse7r test: ['cwse7r_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45125.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T13:40:55", "dataset": "nq_open", "purpose": "build the cwse7r test pool (src.data.loaders, dataset.pool=fresh)", "job": "45126.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T13:54:58", "dataset": "nq_open", "purpose": "TrackLGD cwse7r test, run cwse7r_g", "job": "45128.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T13:55:40", "dataset": "nq_open", "purpose": "linear-family cwse7r test: ['cwse7r_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45128.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T13:57:00", "dataset": "svamp", "purpose": "build the cwse7r test pool (src.data.loaders, dataset.pool=fresh)", "job": "45129.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T14:03:03", "dataset": "svamp", "purpose": "TrackLGD cwse7r test, run cwse7r_g", "job": "45133.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T14:03:24", "dataset": "svamp", "purpose": "linear-family cwse7r test: ['cwse7r_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45133.master", "fresh_set": "cwse7r"}
+{"time": "2026-11-25T19:42:45", "dataset": "triviaqa", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45241.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T20:28:45", "dataset": "triviaqa", "purpose": "TrackLGD cwse13b test, run cwse_g", "job": "45247.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T20:29:17", "dataset": "triviaqa", "purpose": "linear-family cwse13b test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45247.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T20:30:06", "dataset": "nq_open", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45248.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T21:32:03", "dataset": "nq_open", "purpose": "TrackLGD cwse13b test, run cwse_g", "job": "45256.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T21:32:53", "dataset": "nq_open", "purpose": "linear-family cwse13b test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45256.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T21:34:05", "dataset": "svamp", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45257.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T21:54:08", "dataset": "svamp", "purpose": "TrackLGD cwse13b test, run cwse_g", "job": "45263.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-25T21:54:31", "dataset": "svamp", "purpose": "linear-family cwse13b test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45263.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-26T00:02:11", "dataset": "nq_open", "purpose": "build the nq26 test pool (src.data.loaders, dataset.pool=fresh)", "job": "45279.master", "fresh_set": "nq26"}
+{"time": "2026-11-26T00:22:15", "dataset": "nq_open", "purpose": "TrackLGD nq26 test, run nq26_g", "job": "45290.master", "fresh_set": "nq26"}
+{"time": "2026-11-26T00:22:58", "dataset": "nq_open", "purpose": "linear-family nq26 test: ['nq26_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45290.master", "fresh_set": "nq26"}
+{"time": "2026-11-26T00:23:25", "dataset": "nq_open", "purpose": "TrackLGD nq26 test, run cwse7r_g", "job": "45290.master", "fresh_set": "nq26"}
+{"time": "2026-11-26T00:24:07", "dataset": "nq_open", "purpose": "linear-family nq26 test: ['cwse7r_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "45290.master", "fresh_set": "nq26"}
+{"time": "2026-11-29T08:45:39", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45888.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T11:44:42", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45903.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T12:01:44", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45906.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T12:18:46", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45908.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T15:18:26", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45925.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T15:50:28", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45928.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T16:22:30", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45936.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-29T23:09:05", "dataset": "squad", "purpose": "build the cwse13b test pool (src.data.loaders, dataset.pool=fresh)", "job": "45989.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-30T10:13:10", "dataset": "squad", "purpose": "TrackLGD cwse13b test, run cwse_g", "job": "46006.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-30T10:14:15", "dataset": "squad", "purpose": "linear-family cwse13b test: ['cwse_probes/plus_probes:saplma+linear_last+linear_mean']", "job": "46006.master", "fresh_set": "cwse13b"}
+{"time": "2026-11-30T16:09:45", "dataset": "svamp", "purpose": "TrackLGD cwse13b_eq28 test, run cwse_g_eq", "job": "46076.master", "fresh_set": "cwse13b_eq28"}
+{"time": "2026-11-30T16:10:11", "dataset": "svamp", "purpose": "linear-family cwse13b_eq28 test: ['cwse_probes_eq/plus_probes:saplma+linear_last+linear_mean']", "job": "46076.master", "fresh_set": "cwse13b_eq28"}
+{"time": "2026-11-30T17:06:21", "dataset": "svamp", "purpose": "TrackLGD cwse7r_eq28 test, run cwse7r_g_eq", "job": "46085.master", "fresh_set": "cwse7r_eq28"}
+{"time": "2026-11-30T17:06:46", "dataset": "svamp", "purpose": "linear-family cwse7r_eq28 test: ['cwse7r_probes_eq/plus_probes:saplma+linear_last+linear_mean']", "job": "46085.master", "fresh_set": "cwse7r_eq28"}

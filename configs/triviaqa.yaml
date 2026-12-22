@@ -1,0 +1,15 @@
+# TriviaQA rc dev (web + wikipedia), deduplicated by question text (9,961 unique),
+# then 1,000 sampled with a fixed seed.
+dataset:
+  name: triviaqa
+  files:
+    - "Trivia dataset/trivia rc/qa/web-dev.json"
+    - "Trivia dataset/trivia rc/qa/wikipedia-dev.json"
+  n_samples: 1000
+generation:
+  label_method: match_or_rouge
+# The baseline TriviaQA run needed batch 8 x 2 accumulation (effective batch 16, as in the
+# paper) after an out-of-memory error; keep it for every TriviaQA experiment so runs compare.
+train:
+  batch_size: 8
+  grad_accum_steps: 2

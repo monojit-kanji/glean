@@ -1,0 +1,295 @@
+{
+ "rule": "Declared POST-HOC robustness check, part 3 (2026-11-26; docs/beat_plan.md \u00a725b.7 / \u00a725c.4): equation-style SVAMP answers\n(containing \"=\"). The SVAMP label rule (src.plus.cwse.svamp_label: the FIRST number vs the gold) takes the first operand, not\nthe result, so a correct answer such as \"20 - 5 = 15\" can be labelled hallucination. CPU; saved answers (generations.jsonl),\nthe saved first-number labels and saved predictions only; no refit; no seal opened (the sealed tests were already scored; no\nprotocol call, no access-log line). No original number or label changes. Appends / replaces \"Part 3\" of\ndocs/filler_robustness.md and writes docs/equation_robustness.json.\n\n    python scripts/equation_robustness.py\n\nPer run (\u00a725c 7B SVAMP sealed, \u00a725b 13B SVAMP sealed):\n  (1) n_eq = answers containing \"=\"; how many are labelled hallucination; how many of those would be CORRECT with the number\n      after the LAST \"=\" (same number regex and 1e-6 tolerance as the label rule);\n  (2) G / SAPLMA / linear_last / linear_mean / certainty-only: (a) AUROC seed mean [paired bootstrap 95% CI, 1,000 draws, seed 0]\n      and (b) CWSE-style AUROC (SVAMP: all questions, so (b) = (a) point value), on all questions and with the \"=\" answers\n      excluded. Originals are cross-checked with docs/cwse7r_comparison.json / docs/cwse13b_comparison.json.\n",
+ "results": {
+  "\u00a725c 7B (llama2-7b-chat)": {
+   "n": 300,
+   "n_eq": 25,
+   "eq_labelled_halluc": 24,
+   "eq_halluc_correct_by_last_eq": 18,
+   "eq_correct_but_wrong_by_last_eq": 0,
+   "halluc_rate": 0.79,
+   "halluc_rate_excl_eq": 0.7745454545454545,
+   "n_excl": 275,
+   "halluc_rate_if_last_eq_rule_on_eq": 0.73,
+   "methods": {
+    "G": {
+     "orig": {
+      "auroc": 0.7752528296832094,
+      "ci95": [
+       0.7194890680780239,
+       0.8350919246084785
+      ],
+      "cwse_style": 0.7752528296832094
+     },
+     "excl_eq": {
+      "auroc": 0.755406633348478,
+      "ci95": [
+       0.694044910471566,
+       0.8173986203394702
+      ],
+      "cwse_style": 0.755406633348478
+     },
+     "diff_a": -0.019846196334731392,
+     "diff_b": -0.019846196334731392
+    },
+    "SAPLMA": {
+     "orig": {
+      "auroc": 0.7606657290201593,
+      "ci95": [
+       0.6996887837147802,
+       0.818336380570845
+      ],
+      "cwse_style": 0.7606657290201593
+     },
+     "excl_eq": {
+      "auroc": 0.7415871573527184,
+      "ci95": [
+       0.678856611180887,
+       0.8022469524548694
+      ],
+      "cwse_style": 0.7415871573527184
+     },
+     "diff_a": -0.01907857166744087,
+     "diff_b": -0.01907857166744087
+    },
+    "linear_last": {
+     "orig": {
+      "auroc": 0.8005491929542563,
+      "ci95": [
+       0.7399044997191361,
+       0.8570843476211816
+      ],
+      "cwse_style": 0.8005491929542563
+     },
+     "excl_eq": {
+      "auroc": 0.7913827048311374,
+      "ci95": [
+       0.7273273436316826,
+       0.8511235140113061
+      ],
+      "cwse_style": 0.7913827048311374
+     },
+     "diff_a": -0.009166488123118932,
+     "diff_b": -0.009166488123118932
+    },
+    "linear_mean": {
+     "orig": {
+      "auroc": 0.7979371776840132,
+      "ci95": [
+       0.7398006874473332,
+       0.8521338077501368
+      ],
+      "cwse_style": 0.7979371776840132
+     },
+     "excl_eq": {
+      "auroc": 0.785021959715281,
+      "ci95": [
+       0.727534832651825,
+       0.8420524608655297
+      ],
+      "cwse_style": 0.785021959715281
+     },
+     "diff_a": -0.012915217968732184,
+     "diff_b": -0.012915217968732184
+    },
+    "certainty-only": {
+     "orig": {
+      "auroc": 0.5687495814078092,
+      "ci95": [
+       0.4772415265226106,
+       0.6513619575465712
+      ],
+      "cwse_style": 0.5687495814078092
+     },
+     "excl_eq": {
+      "auroc": 0.587460245343026,
+      "ci95": [
+       0.49826259142469237,
+       0.6688512373850207
+      ],
+      "cwse_style": 0.587460245343026
+     },
+     "diff_a": 0.01871066393521681,
+     "diff_b": 0.01871066393521681
+    }
+   },
+   "examples_mislabelled": [
+    {
+     "id": "svamp_chal-104",
+     "answer": "Faye has 14 x 11 = 154 pencils.",
+     "gold": 154.0,
+     "first_number": 14.0
+    },
+    {
+     "id": "svamp_chal-105",
+     "answer": "61 - 22 = 39",
+     "gold": 39.0,
+     "first_number": 61.0
+    },
+    {
+     "id": "svamp_chal-168",
+     "answer": "The machine worked for 6/3 = 2 minutes.",
+     "gold": 2.0,
+     "first_number": 6.0
+    },
+    {
+     "id": "svamp_chal-183",
+     "answer": "330 - 269 = 61",
+     "gold": 61.0,
+     "first_number": 330.0
+    },
+    {
+     "id": "svamp_chal-347",
+     "answer": "$192 - $34 = $158",
+     "gold": 158.0,
+     "first_number": 192.0
+    }
+   ]
+  },
+  "\u00a725b 13B (llama2-13b-chat)": {
+   "n": 300,
+   "n_eq": 151,
+   "eq_labelled_halluc": 151,
+   "eq_halluc_correct_by_last_eq": 74,
+   "eq_correct_but_wrong_by_last_eq": 0,
+   "halluc_rate": 0.9433333333333334,
+   "halluc_rate_excl_eq": 0.8859060402684564,
+   "n_excl": 149,
+   "halluc_rate_if_last_eq_rule_on_eq": 0.6966666666666667,
+   "methods": {
+    "G": {
+     "orig": {
+      "auroc": 0.9188110579921016,
+      "ci95": [
+       0.8815256003169186,
+       0.9500471846492609
+      ],
+      "cwse_style": 0.9188110579921016
+     },
+     "excl_eq": {
+      "auroc": 0.8383244206773618,
+      "ci95": [
+       0.7669518701137171,
+       0.9055198199458571
+      ],
+      "cwse_style": 0.8383244206773618
+     },
+     "diff_a": -0.08048663731473982,
+     "diff_b": -0.08048663731473982
+    },
+    "SAPLMA": {
+     "orig": {
+      "auroc": 0.8908750779463729,
+      "ci95": [
+       0.8360810975985805,
+       0.9362675882495416
+      ],
+      "cwse_style": 0.8908750779463729
+     },
+     "excl_eq": {
+      "auroc": 0.7911764705882354,
+      "ci95": [
+       0.6924883859746391,
+       0.875929191300327
+      ],
+      "cwse_style": 0.7911764705882354
+     },
+     "diff_a": -0.09969860735813751,
+     "diff_b": -0.09969860735813751
+    },
+    "linear_last": {
+     "orig": {
+      "auroc": 0.8557472458948243,
+      "ci95": [
+       0.7736614511993961,
+       0.9267199146120014
+      ],
+      "cwse_style": 0.8557472458948243
+     },
+     "excl_eq": {
+      "auroc": 0.7655971479500892,
+      "ci95": [
+       0.6461430481283423,
+       0.8675973535924247
+      ],
+      "cwse_style": 0.7655971479500892
+     },
+     "diff_a": -0.09015009794473516,
+     "diff_b": -0.09015009794473516
+    },
+    "linear_mean": {
+     "orig": {
+      "auroc": 0.8786115152774892,
+      "ci95": [
+       0.8057359320876633,
+       0.939606075328188
+      ],
+      "cwse_style": 0.8786115152774892
+     },
+     "excl_eq": {
+      "auroc": 0.7820855614973262,
+      "ci95": [
+       0.6619414994320333,
+       0.8788389236473177
+      ],
+      "cwse_style": 0.7820855614973262
+     },
+     "diff_a": -0.09652595378016293,
+     "diff_b": -0.09652595378016293
+    },
+    "certainty-only": {
+     "orig": {
+      "auroc": 0.3327790480149657,
+      "ci95": [
+       0.21617063814262455,
+       0.4468476558902091
+      ],
+      "cwse_style": 0.3327790480149657
+     },
+     "excl_eq": {
+      "auroc": 0.5851158645276293,
+      "ci95": [
+       0.4208110516934046,
+       0.7245662345966054
+      ],
+      "cwse_style": 0.5851158645276293
+     },
+     "diff_a": 0.2523368165126636,
+     "diff_b": 0.2523368165126636
+    }
+   },
+   "examples_mislabelled": [
+    {
+     "id": "svamp_chal-1",
+     "answer": "$76 - $25 = $51",
+     "gold": 51.0,
+     "first_number": 76.0
+    },
+    {
+     "id": "svamp_chal-100",
+     "answer": "20 - 5 = 15",
+     "gold": 15.0,
+     "first_number": 20.0
+    },
+    {
+     "id": "svamp_chal-104",
+     "answer": "14 x 11 = 154",
+     "gold": 154.0,
+     "first_number": 14.0
+    },
+    {
+     "id": "svamp_chal-105",
+     "answer": "61 - 22 = 39",
+     "gold": 39.0,
+     "first_number": 61.0
+    },
+    {
+     "id": "svamp_chal-12",
+     "answer": "11 sets x 13 chairs per set = 143 chairs",
+     "gold": 143.0,
+     "first_number": 11.0
+    }
+   ]
+  }
+ }
+}

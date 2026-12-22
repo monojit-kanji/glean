@@ -1,0 +1,13 @@
+# SciQ as 4-option multiple choice (docs/sciq_format.md, alternative b). Answers only:
+#   qsub -v DATASET=sciq,EXP=sciq_mc,STAGES="prepare generate" run_experiment.pbs
+cache_tag: sciq_mc
+dataset:
+  sciq_format: mc
+  split:
+    reuse_default_split: true
+generation:
+  chat_prompt: "Answer the multiple-choice question with the letter of the correct option.\nQ: {question}"
+  max_new_tokens: 16
+  label_method: mc_match
+train:
+  run_name: sciq_mc

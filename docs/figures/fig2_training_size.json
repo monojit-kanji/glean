@@ -1,0 +1,731 @@
+{
+ "rules": "Figure 2 (manuscript): TriviaQA sealed-test AUROC vs training size, GLEAN (G) and SAPLMA, one panel per LLM.\nCPU; reads ONLY saved sealed-test predictions / summaries (refits and re-scores nothing; opens no seal).\n\n    conda run -n tracklgd python scripts/fig2_training_size.py compute   # -> docs/figures/fig2_training_size.json (+ table)\n    python3 scripts/fig2_training_size.py plot                          # (any Python with matplotlib) -> .pdf / .png\n\nTwo test sets, never joined into one curve:\n  (A) \u00a720/\u00a722 multi-LLM sealed test, 500 TriviaQA questions (cache <LLM>__mllm_sealed): 400 / 1,200 / 5,000 training\n      questions (runs mllm_g400 / mllm_g / mllm_g5k; mllm_probes400 / mllm_probes / mllm_probes5k, SAPLMA column).\n      Statistics exactly as scripts/final_tables_mllm.py / final_tables_mllm5k.py: every method aligned to G (1.2k)'s question\n      order, ONE set of 1,000 bootstrap draws per LLM (final_tables_mllm.draws, default_rng(0)), AUROC = seed mean (5 seeds),\n      95% CI = 2.5 / 97.5 % quantiles of the seed-mean AUROC over the draws (the same draws for every method: paired).\n  (B) Mistral-7B only: the separate A16 \"fresh3\" sealed test, 1,000 questions (A15/A16 short-answer setup): G 5k (a15_g5k),\n      10k, 40k; SAPLMA 5k (a15_baselines), 10k, 20k, 40k. Statistics exactly as scripts/final_tables_a16.py (tables(): aligned to\n      G40k, 1,000 draws default_rng(0)). G20k has NO fresh3 score (docs/final_config_a16.json: excluded, \"A16g: time; trained\n      afterwards for validation only\"), so it is not plotted and is not computed here.\nEvery recomputed value is checked against the stored result files (docs/final_results_mllm.json, final_results_mllm5k.json,\nfinal_results_a16.json) and against the manuscript values below; mismatches are printed, never hidden.\n",
+ "rows": [
+  {
+   "llm": "Qwen2-7B",
+   "preset": "qwen2-7b-instruct",
+   "method": "GLEAN",
+   "size": 400,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8070538949275363,
+   "ci95": [
+    0.7688932743825607,
+    0.8420192595370025
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8070538949275363,
+   "stored_ci95": [
+    0.7688932743825607,
+    0.8420192595370025
+   ],
+   "matches_stored": true,
+   "manuscript": 0.807,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Qwen2-7B",
+   "preset": "qwen2-7b-instruct",
+   "method": "SAPLMA",
+   "size": 400,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8364421583850931,
+   "ci95": [
+    0.7991535546933282,
+    0.8685867655200945
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes400/plus_probes/mllm/test_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes400/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8364421583850931,
+   "stored_ci95": [
+    0.7991535546933282,
+    0.8685867655200945
+   ],
+   "matches_stored": true,
+   "manuscript": 0.836,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Qwen2-7B",
+   "preset": "qwen2-7b-instruct",
+   "method": "GLEAN",
+   "size": 1200,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8578157349896479,
+   "ci95": [
+    0.8227604674718598,
+    0.8868384263150038
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8578157349896479,
+   "stored_ci95": [
+    0.8227604674718598,
+    0.8868384263150038
+   ],
+   "matches_stored": true,
+   "manuscript": 0.858,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Qwen2-7B",
+   "preset": "qwen2-7b-instruct",
+   "method": "SAPLMA",
+   "size": 1200,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8437111801242236,
+   "ci95": [
+    0.8093245250187251,
+    0.8721801770128016
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes/plus_probes/mllm/test_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8437111801242236,
+   "stored_ci95": [
+    0.8093245250187251,
+    0.8721801770128016
+   ],
+   "matches_stored": true,
+   "manuscript": 0.844,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Qwen2-7B",
+   "preset": "qwen2-7b-instruct",
+   "method": "GLEAN",
+   "size": 5000,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8898987448240167,
+   "ci95": [
+    0.8592471454843171,
+    0.9159269679544533
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm5k.json",
+   "stored_auroc": 0.8898987448240167,
+   "stored_ci95": [
+    0.8592471454843171,
+    0.9159269679544533
+   ],
+   "matches_stored": true,
+   "manuscript": 0.89,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Qwen2-7B",
+   "preset": "qwen2-7b-instruct",
+   "method": "SAPLMA",
+   "size": 5000,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.870985377846791,
+   "ci95": [
+    0.8379577152036612,
+    0.8976113619102435
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes5k/plus_probes/mllm/test_predictions.csv",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes5k/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm5k.json",
+   "stored_auroc": 0.870985377846791,
+   "stored_ci95": [
+    0.8379577152036612,
+    0.8976113619102435
+   ],
+   "matches_stored": true,
+   "manuscript": 0.871,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Llama-2-7B",
+   "preset": "llama2-7b-chat",
+   "method": "GLEAN",
+   "size": 400,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8091192384083282,
+   "ci95": [
+    0.7704718891398136,
+    0.8462149830392586
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8091192384083282,
+   "stored_ci95": [
+    0.7704718891398136,
+    0.8462149830392586
+   ],
+   "matches_stored": true,
+   "manuscript": 0.809,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Llama-2-7B",
+   "preset": "llama2-7b-chat",
+   "method": "SAPLMA",
+   "size": 400,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8084720224642148,
+   "ci95": [
+    0.7719354405785351,
+    0.8427281675091071
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes400/plus_probes/mllm/test_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes400/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8084720224642148,
+   "stored_ci95": [
+    0.7719354405785351,
+    0.8427281675091071
+   ],
+   "matches_stored": true,
+   "manuscript": 0.809,
+   "matches_manuscript": false
+  },
+  {
+   "llm": "Llama-2-7B",
+   "preset": "llama2-7b-chat",
+   "method": "GLEAN",
+   "size": 1200,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.841658105609205,
+   "ci95": [
+    0.8052750194651411,
+    0.8743727573073645
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.841658105609205,
+   "stored_ci95": [
+    0.8052750194651411,
+    0.8743727573073645
+   ],
+   "matches_stored": true,
+   "manuscript": 0.842,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Llama-2-7B",
+   "preset": "llama2-7b-chat",
+   "method": "SAPLMA",
+   "size": 1200,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8356345455790699,
+   "ci95": [
+    0.8018382823088513,
+    0.8646703741132037
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes/plus_probes/mllm/test_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8356345455790699,
+   "stored_ci95": [
+    0.8018382823088513,
+    0.8646703741132037
+   ],
+   "matches_stored": true,
+   "manuscript": 0.836,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Llama-2-7B",
+   "preset": "llama2-7b-chat",
+   "method": "GLEAN",
+   "size": 5000,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8826775563317583,
+   "ci95": [
+    0.8502968750804113,
+    0.9092518199389711
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm5k.json",
+   "stored_auroc": 0.8826775563317583,
+   "stored_ci95": [
+    0.8502968750804113,
+    0.9092518199389711
+   ],
+   "matches_stored": true,
+   "manuscript": 0.883,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Llama-2-7B",
+   "preset": "llama2-7b-chat",
+   "method": "SAPLMA",
+   "size": 5000,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8590747209095267,
+   "ci95": [
+    0.8249358984323395,
+    0.8875757340371409
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes5k/plus_probes/mllm/test_predictions.csv",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes5k/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm5k.json",
+   "stored_auroc": 0.8590747209095267,
+   "stored_ci95": [
+    0.8249358984323395,
+    0.8875757340371409
+   ],
+   "matches_stored": true,
+   "manuscript": 0.859,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "GLEAN",
+   "size": 400,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8362676597051598,
+   "ci95": [
+    0.8008666230266422,
+    0.8701674717568856
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8362676597051598,
+   "stored_ci95": [
+    0.8008666230266422,
+    0.8701674717568856
+   ],
+   "matches_stored": true,
+   "manuscript": 0.836,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 400,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8332693488943488,
+   "ci95": [
+    0.797102514810735,
+    0.8685528419741293
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes400/plus_probes/mllm/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes400/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8332693488943488,
+   "stored_ci95": [
+    0.797102514810735,
+    0.8685528419741293
+   ],
+   "matches_stored": true,
+   "manuscript": 0.833,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "GLEAN",
+   "size": 1200,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8625460687960688,
+   "ci95": [
+    0.8271876460827978,
+    0.8941918966658181
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8625460687960688,
+   "stored_ci95": [
+    0.8271876460827978,
+    0.8941918966658181
+   ],
+   "matches_stored": true,
+   "manuscript": 0.863,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 1200,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8420780866093367,
+   "ci95": [
+    0.807681211313809,
+    0.8742552343326571
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes/plus_probes/mllm/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm.json",
+   "stored_auroc": 0.8420780866093367,
+   "stored_ci95": [
+    0.807681211313809,
+    0.8742552343326571
+   ],
+   "matches_stored": true,
+   "manuscript": 0.842,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "GLEAN",
+   "size": 5000,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8942375614250615,
+   "ci95": [
+    0.8653284297094911,
+    0.920593706646861
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed0_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed1_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed2_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed3_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/seed4_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k/eval/triviaqa_mllm/summary.json"
+   ],
+   "stored_file": "docs/final_results_mllm5k.json",
+   "stored_auroc": 0.8942375614250615,
+   "stored_ci95": [
+    0.8653284297094911,
+    0.920593706646861
+   ],
+   "matches_stored": true,
+   "manuscript": 0.894,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 5000,
+   "test": "multi500",
+   "n_test": 500,
+   "auroc": 0.8742974508599509,
+   "ci95": [
+    0.843245831065262,
+    0.9036720127136748
+   ],
+   "draws_sha16": "7e913852cb378c2c",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes5k/plus_probes/mllm/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes5k/plus_probes/mllm/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_mllm5k.json",
+   "stored_auroc": 0.8742974508599509,
+   "stored_ci95": [
+    0.843245831065262,
+    0.9036720127136748
+   ],
+   "matches_stored": true,
+   "manuscript": 0.874,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "GLEAN",
+   "size": 5000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.8870634191176471,
+   "ci95": [
+    0.8656990207159294,
+    0.9059046423297467
+   ],
+   "run": "a15_g5k",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa_fresh3/seed0_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa_fresh3/seed1_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa_fresh3/seed2_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa_fresh3/seed3_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa_fresh3/seed4_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa_fresh3/summary.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.8870634191176471,
+   "stored_ci95": [
+    0.8656990207159294,
+    0.9059046423297467
+   ],
+   "matches_stored": true,
+   "manuscript": 0.887,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "GLEAN",
+   "size": 10000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.8952895220588235,
+   "ci95": [
+    0.8728820300604551,
+    0.91592636909459
+   ],
+   "run": "a16_g10k",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa_fresh3/seed0_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa_fresh3/seed1_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa_fresh3/seed2_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa_fresh3/seed3_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa_fresh3/seed4_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa_fresh3/summary.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.8952895220588235,
+   "stored_ci95": [
+    0.8728820300604551,
+    0.91592636909459
+   ],
+   "matches_stored": true,
+   "manuscript": null,
+   "matches_manuscript": null
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "GLEAN",
+   "size": 40000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.9140197610294116,
+   "ci95": [
+    0.8953452149082861,
+    0.9315161586779973
+   ],
+   "run": "a16_g40k",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa_fresh3/seed0_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa_fresh3/seed1_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa_fresh3/seed2_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa_fresh3/seed3_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa_fresh3/seed4_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa_fresh3/summary.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.9140197610294116,
+   "stored_ci95": [
+    0.8953452149082861,
+    0.9315161586779973
+   ],
+   "matches_stored": true,
+   "manuscript": 0.914,
+   "matches_manuscript": true
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 5000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.8686810661764707,
+   "ci95": [
+    0.8450684042776824,
+    0.8899777505086451
+   ],
+   "run": "a15_baselines",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a15_baselines/plus_probes/fresh3/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a15_baselines/plus_probes/fresh3/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.8686810661764707,
+   "stored_ci95": [
+    0.8450684042776824,
+    0.8899777505086451
+   ],
+   "matches_stored": true,
+   "manuscript": null,
+   "matches_manuscript": null
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 10000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.8718244485294118,
+   "ci95": [
+    0.847845921408451,
+    0.8947885108177253
+   ],
+   "run": "a16_baselines10k",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines10k/plus_probes/fresh3/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines10k/plus_probes/fresh3/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.8718244485294118,
+   "stored_ci95": [
+    0.847845921408451,
+    0.8947885108177253
+   ],
+   "matches_stored": true,
+   "manuscript": null,
+   "matches_manuscript": null
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 20000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.8829319852941178,
+   "ci95": [
+    0.8597249253097489,
+    0.9048772080083523
+   ],
+   "run": "a16_baselines20k",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines20k/plus_probes/fresh3/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines20k/plus_probes/fresh3/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.8829319852941178,
+   "stored_ci95": [
+    0.8597249253097489,
+    0.9048772080083523
+   ],
+   "matches_stored": true,
+   "manuscript": null,
+   "matches_manuscript": null
+  },
+  {
+   "llm": "Mistral-7B",
+   "preset": "mistral-7b-instruct",
+   "method": "SAPLMA",
+   "size": 40000,
+   "test": "fresh3",
+   "n_test": 1000,
+   "auroc": 0.8871829044117648,
+   "ci95": [
+    0.8652924599879651,
+    0.9082548060018697
+   ],
+   "run": "a16_baselines40k",
+   "files": [
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines40k/plus_probes/fresh3/test_predictions.csv",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines40k/plus_probes/fresh3/summary_test.json"
+   ],
+   "stored_file": "docs/final_results_a16.json",
+   "stored_auroc": 0.8871829044117648,
+   "stored_ci95": [
+    0.8652924599879651,
+    0.9082548060018697
+   ],
+   "matches_stored": true,
+   "manuscript": null,
+   "matches_manuscript": null
+  }
+ ],
+ "issues": [
+  "('Llama-2-7B', 'SAPLMA', 400, 'multi500'): plotted 0.8085 (rounds to 0.808) vs manuscript 0.809"
+ ]
+}

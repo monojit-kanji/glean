@@ -1,0 +1,13 @@
+{
+ "note": "\u00a725b: sha256 of the \u00a725 7B files at 2026-11-24 21:2x, before any \u00a725b code ran on real data; test_cwse13b checks them",
+ "files": {
+  "configs/experiments/cwse.yaml": "64ebd5a42cb2a9245fc1e887a5f945484f8763e9006f8d7b67f62189e407167a",
+  "src/plus/cwse.py": "bc655be2c73e7bcb76d66810baafd9fd0c4a43013aea7dbe9b38e0baac1129fa",
+  "run_cwse.pbs": "d305273eafa62c75b3e8f665c53fc3b70f0a0bfdec8eb8c7411ec7b63af6a2d5",
+  "scripts/cwse_waiter.sh": "9847b7b44d7c96e7f379600b8b6dbff459908ef7e0eada922d23504bb963290e",
+  "scripts/cwse_table.py": "5f3b41fd4816256c99b7087ad9f351620e94b85ef1925a124f66b7075948b840",
+  "scripts/test_cwse.py": "9985d2f76e8f279a074448a043057db96c7dbca0ec083719190df5319bc71bef",
+  "docs/cwse_comparison.json": "c85496b1a4590d4c48c8d72035b7cab8fc2db9a56d5fb84f0fed71eeb418c81f",
+  "docs/cwse_comparison.md": "5cd979775055232822eb7908f9a287b7990bdcdb286b69027c152bb35f855be9"
+ }
+}

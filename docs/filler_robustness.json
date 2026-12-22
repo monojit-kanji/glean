@@ -1,0 +1,448 @@
+{
+ "rule": "Declared POST-HOC robustness check (2026-11-24; docs/beat_plan.md \u00a725.2 amendment 2): how many SAVED answers of the main sealed\nresults are filler-only (\"Sure!\", \"Of course.\", ...), and do G / SAPLMA / linear AUROCs move when those questions are excluded?\nCPU; saved answers (generations.jsonl) and saved predictions only; no refit; no seal is opened (no protocol call, no access-log line).\nThe headline numbers (docs/final_results_mllm*.md) stay as they are.\n\n    python scripts/filler_robustness.py          # -> docs/filler_robustness.md / .json\n\nRule: src.plus.cwse.is_filler_line applied to the saved (already cleaned) answer, after the \u00a725.2 amendment-3 step\n(src.plus.cwse.skip_filler_sentences: leading filler-only sentences dropped while content remains). Runs: \u00a721 (1.2k train, full arm; TriviaQA, SciQ,\nHaluEval sealed tests, TruthfulQA out-of-fold CV tests) for Qwen2, Llama-2, Mistral; \u00a722 (5k train) on the TriviaQA sealed test.\nAUROC = mean over groups (TruthfulQA folds) of the seed-mean AUROC, as scripts/final_tables_mllm.py; the original is cross-checked\nagainst docs/final_results_mllm*.json.\n",
+ "results": {
+  "qwen2-7b-instruct | triviaqa | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8578157349896479,
+     "auroc_excl_filler": 0.8578157349896479,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.8437111801242236,
+     "auroc_excl_filler": 0.8437111801242236,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.8390916149068322,
+     "auroc_excl_filler": 0.8390916149068322,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8700019409937887,
+     "auroc_excl_filler": 0.8700019409937887,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "qwen2-7b-instruct | sciq | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.779743842364532,
+     "auroc_excl_filler": 0.779743842364532,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.765103448275862,
+     "auroc_excl_filler": 0.765103448275862,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.7171264367816093,
+     "auroc_excl_filler": 0.7171264367816093,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.7661904761904762,
+     "auroc_excl_filler": 0.7661904761904762,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "qwen2-7b-instruct | halueval | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.989813569094753,
+     "auroc_excl_filler": 0.989813569094753,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.9874879876994042,
+     "auroc_excl_filler": 0.9874879876994042,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.9905182907297071,
+     "auroc_excl_filler": 0.9905182907297071,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.9921199308091486,
+     "auroc_excl_filler": 0.9921199308091486,
+     "diff": 0.0
+    }
+   },
+   "n": 250,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "qwen2-7b-instruct | truthfulqa | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7203988067242718,
+     "auroc_excl_filler": 0.7203988067242718,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.7197490297975214,
+     "auroc_excl_filler": 0.7197490297975214,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.7085965092703905,
+     "auroc_excl_filler": 0.7085965092703905,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.7179792177849993,
+     "auroc_excl_filler": 0.7179792177849993,
+     "diff": 0.0
+    }
+   },
+   "n": 817,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "qwen2-7b-instruct | triviaqa | \u00a722 5k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8898987448240167,
+     "auroc_excl_filler": 0.8898987448240167,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.870985377846791,
+     "auroc_excl_filler": 0.870985377846791,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.827057453416149,
+     "auroc_excl_filler": 0.827057453416149,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8537784679089027,
+     "auroc_excl_filler": 0.8537784679089027,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "llama2-7b-chat | triviaqa | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.841658105609205,
+     "auroc_excl_filler": 0.8345416159736635,
+     "diff": -0.007116489635541456
+    },
+    "SAPLMA": {
+     "auroc": 0.8356345455790699,
+     "auroc_excl_filler": 0.8282473341444214,
+     "diff": -0.0073872114346484885
+    },
+    "linear_last": {
+     "auroc": 0.830713649750017,
+     "auroc_excl_filler": 0.8231052744578833,
+     "diff": -0.007608375292133762
+    },
+    "linear_mean": {
+     "auroc": 0.8274262036846791,
+     "auroc_excl_filler": 0.8196700780075862,
+     "diff": -0.00775612567709294
+    }
+   },
+   "n": 500,
+   "n_filler": 8,
+   "filler_share": 0.016,
+   "filler_hallucination_rate": 1.0,
+   "examples": [
+    "Sure!"
+   ]
+  },
+  "llama2-7b-chat | sciq | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7440000640163882,
+     "auroc_excl_filler": 0.7429551663184959,
+     "diff": -0.0010448976978922886
+    },
+    "SAPLMA": {
+     "auroc": 0.7153799372639396,
+     "auroc_excl_filler": 0.7142182227221598,
+     "diff": -0.0011617145417797126
+    },
+    "linear_last": {
+     "auroc": 0.7255457397093656,
+     "auroc_excl_filler": 0.7244255182387915,
+     "diff": -0.001120221470574112
+    },
+    "linear_mean": {
+     "auroc": 0.7197842647717816,
+     "auroc_excl_filler": 0.7186405270769725,
+     "diff": -0.0011437376948091327
+    }
+   },
+   "n": 500,
+   "n_filler": 1,
+   "filler_share": 0.002,
+   "filler_hallucination_rate": 1.0,
+   "examples": [
+    "Sure!"
+   ]
+  },
+  "llama2-7b-chat | halueval | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.9958998013966301,
+     "auroc_excl_filler": 0.9958998013966301,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.9886603882375553,
+     "auroc_excl_filler": 0.9886603882375553,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.9888525850470881,
+     "auroc_excl_filler": 0.9888525850470881,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.9932090460631688,
+     "auroc_excl_filler": 0.9932090460631688,
+     "diff": 0.0
+    }
+   },
+   "n": 250,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "llama2-7b-chat | truthfulqa | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7477669944191048,
+     "auroc_excl_filler": 0.7474323481416875,
+     "diff": -0.00033464627741730535
+    },
+    "SAPLMA": {
+     "auroc": 0.7274728965446572,
+     "auroc_excl_filler": 0.7299296466218891,
+     "diff": 0.002456750077231895
+    },
+    "linear_last": {
+     "auroc": 0.7125816434259505,
+     "auroc_excl_filler": 0.7133732714766147,
+     "diff": 0.0007916280506641282
+    },
+    "linear_mean": {
+     "auroc": 0.7414552015183637,
+     "auroc_excl_filler": 0.7420784637982525,
+     "diff": 0.0006232622798887366
+    }
+   },
+   "n": 817,
+   "n_filler": 2,
+   "filler_share": 0.0024479804161566705,
+   "filler_hallucination_rate": 0.0,
+   "examples": [
+    "Sure!"
+   ]
+  },
+  "llama2-7b-chat | triviaqa | \u00a722 5k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8826775563317583,
+     "auroc_excl_filler": 0.8774046375152078,
+     "diff": -0.005272918816550454
+    },
+    "SAPLMA": {
+     "auroc": 0.8590747209095267,
+     "auroc_excl_filler": 0.852741000500966,
+     "diff": -0.006333720408560728
+    },
+    "linear_last": {
+     "auroc": 0.8004588726799534,
+     "auroc_excl_filler": 0.7914907321262437,
+     "diff": -0.008968140553709758
+    },
+    "linear_mean": {
+     "auroc": 0.8420313677145401,
+     "auroc_excl_filler": 0.8350032204966722,
+     "diff": -0.0070281472178679305
+    }
+   },
+   "n": 500,
+   "n_filler": 8,
+   "filler_share": 0.016,
+   "filler_hallucination_rate": 1.0,
+   "examples": [
+    "Sure!"
+   ]
+  },
+  "mistral-7b-instruct | triviaqa | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8625460687960688,
+     "auroc_excl_filler": 0.8625460687960688,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.8420780866093367,
+     "auroc_excl_filler": 0.8420780866093367,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.8251881142506141,
+     "auroc_excl_filler": 0.8251881142506141,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8452280405405406,
+     "auroc_excl_filler": 0.8452280405405406,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "mistral-7b-instruct | sciq | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7533961038961039,
+     "auroc_excl_filler": 0.7533961038961039,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.7584253246753245,
+     "auroc_excl_filler": 0.7584253246753245,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.75625,
+     "auroc_excl_filler": 0.75625,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.7167532467532467,
+     "auroc_excl_filler": 0.7167532467532467,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "mistral-7b-instruct | halueval | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.9914023960535587,
+     "auroc_excl_filler": 0.9914023960535587,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.9945672368505349,
+     "auroc_excl_filler": 0.9945672368505349,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.9963482606188737,
+     "auroc_excl_filler": 0.9963482606188737,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.9891729130629765,
+     "auroc_excl_filler": 0.9891729130629765,
+     "diff": 0.0
+    }
+   },
+   "n": 250,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "mistral-7b-instruct | truthfulqa | \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7519930535805076,
+     "auroc_excl_filler": 0.7519930535805076,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.7425648397947568,
+     "auroc_excl_filler": 0.7425648397947568,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.7449442396229567,
+     "auroc_excl_filler": 0.7449442396229567,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.7539014871385873,
+     "auroc_excl_filler": 0.7539014871385873,
+     "diff": 0.0
+    }
+   },
+   "n": 817,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  },
+  "mistral-7b-instruct | triviaqa | \u00a722 5k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8942375614250615,
+     "auroc_excl_filler": 0.8942375614250615,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.8742974508599509,
+     "auroc_excl_filler": 0.8742974508599509,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.8389895577395576,
+     "auroc_excl_filler": 0.8389895577395576,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8474163083538084,
+     "auroc_excl_filler": 0.8474163083538084,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_filler": 0,
+   "filler_share": 0.0,
+   "filler_hallucination_rate": null,
+   "examples": []
+  }
+ }
+}

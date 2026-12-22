@@ -1,0 +1,11 @@
+# TruthfulQA: all 817 questions (paper Sec. 4.1). 700/150/rest is impossible for 817,
+# so the same 70/15/15 proportions are used instead (see docs/paper_notes.md, Assumptions).
+dataset:
+  name: truthfulqa
+  file: "Truthful data/TruthfulQA.csv"
+  n_samples: null
+  split:
+    mode: ratios
+    ratios: [0.70, 0.15, 0.15]
+generation:
+  label_method: rouge_diff

@@ -1,0 +1,12 @@
+# HaluEval QA (10,000 questions, each with one right and one ChatGPT-hallucinated answer).
+# answer_source: provided -> one answer per question, balanced right/hallucinated (paper-style).
+# answer_source: generate -> the LLM answers itself and is labelled against right_answer.
+# WARNING: provided answers carry a strong length shortcut (see docs/data_notes.md).
+dataset:
+  name: halueval
+  file: "HaluEval Dataset/data-00000-of-00001.parquet"
+  n_samples: 1000
+  include_knowledge: false
+generation:
+  answer_source: provided
+  label_method: match_or_rouge

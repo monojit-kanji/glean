@@ -1,0 +1,50 @@
+#!/bin/bash
+# =============================================================================
+# §22 5k-train TriviaQA arm: scoring ONCE on the §20 TriviaQA sealed test (docs/beat_plan.md §22.4). A NEW script
+# (run_experiment.pbs and run_mllm_final.pbs were not edited while the MLLM waiters ran); same queue, fixed MIG slice
+# (pbs_gpu_policy.sh), conda env and offline HF as run_experiment.pbs. Every python step runs through src.plus.mllm5k
+# (in-process registration; it refuses any sealed scoring other than mllm_g5k / mllm_probes5k, and before §21 finished).
+#   LLM (preset), STAGES=score:
+#     G5k (src.evaluate --fresh, graph.token_scope=answer, reading the FULL sealed records of cache/<LLM>__mllm_sealed/triviaqa)
+#     and SAPLMA / linear_last / linear_mean 5k (src.plus.fresh_linear). A configuration whose output exists is skipped.
+#   qsub -v "LLM=qwen2-7b-instruct,STAGES=score" run_mllm5k.pbs
+# =============================================================================
+#PBS -N tracklgd_mllm5k
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+set -euo pipefail
+LLM="${LLM:?pass LLM (preset)}"
+STAGES="${STAGES:?pass STAGES (score)}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+CFG=configs/experiments/mllm.yaml
+mkdir -p logs
+exec > "logs/mllm5k_${LLM}_${PBS_JOBID:-local}.out" 2> "logs/mllm5k_${LLM}_${PBS_JOBID:-local}.err"
+
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): llm=$LLM stages=[$STAGES] CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+nvidia-smi -L || true
+
+W=(python -m src.plus.mllm5k run)
+B=(--dataset triviaqa --config "$CFG" --override llm.preset="$LLM" cache_tag=mllm5k dataset.fresh_set=mllm)
+O="outputs/$LLM/triviaqa"
+
+for st in $STAGES; do
+  echo "== [$st] $(date +%T)"
+  case "$st" in
+    score)
+      if [ -e "$O/mllm_g5k/eval/triviaqa_mllm/summary.json" ]; then echo "mllm_g5k: already scored"
+      else "${W[@]}" src.evaluate "${B[@]}" train.run_name=mllm_g5k graph.token_scope=answer --fresh; fi
+      if [ -e "$O/mllm_probes5k/plus_probes/mllm/summary_test.json" ]; then echo "mllm_probes5k: already scored"
+      else "${W[@]}" src.plus.fresh_linear "${B[@]}" --spec mllm_probes5k/plus_probes:saplma+linear_last+linear_mean; fi ;;
+    *) echo "unknown stage $st" >&2; exit 2 ;;
+  esac
+done
+echo "finished at $(date)"

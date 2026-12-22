@@ -1,0 +1,20 @@
+# §22 disk plan (2026-11-22 22:50 IST): candidate deletions for scripts/mllm5k_waiter.sh. NOT RUN; the user runs them.
+# Same kind of files as docs/delete_lists/mllm_final_space.txt (whose t40k_add block the user already deleted): TRAINING feature
+# files of the finished Mistral A16 TriviaQA data-scaling experiment (master cache cache/mistral-7b-instruct__short_a16/triviaqa,
+# compact features). Both lists were re-checked at 22:45: every file present (10,000 + 10,000).
+# Kept: the A16 validation block (2,000 files, 8.4 GB), every view's real pooled_last.npy / signals.json (SAPLMA, Part B), every
+# checkpoint (G40k: A18 / A20 / FT7k5 initialisation), every prediction file and every final table.
+# Why safe: these files were read only to TRAIN G10k / G20k (and G40k) (finished 2026-11-19); evaluation never reads training
+# features (patch 01); the A16 views symlink them for training only; nothing in mllm_waiter.sh, mllm_final_waiter.sh or
+# mllm5k_waiter.sh reads the A16 cache; no test reads the real A16 cache.
+#
+# Budget (GB): free now 165. mllm_waiter.sh still needs ~0 (Llama-2 training only). mllm_final_waiter.sh needs ~120-125
+# (Mistral §20 features ~65-70 as Llama-2's measured 65; sealed features Qwen2 ~15, Llama-2 ~18, Mistral ~19, pooled ~2),
+# leaving ~40. This waiter needs ~41 (Qwen2 ~7, Llama-2 ~13, Mistral ~21: compact features + pooled + the merged 5k view) and
+# its feature gates ask 18 / 26 / 34 GB free before each LLM's job, i.e. ~55-60 GB free when it starts. Shortfall ~15-20 GB.
+#
+# NEEDED: block t20k_add, 10,000 files, 43.1 GB (leaves ~40 GB at the end)
+xargs -d '\n' rm -f -- < "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/delete_lists/a16_master_t20k_add_features.txt"
+#
+# OPTIONAL (more headroom; same reasoning): block t10k, 10,000 files, 42.5 GB
+# xargs -d '\n' rm -f -- < "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/delete_lists/a16_master_t10k_features.txt"

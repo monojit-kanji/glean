@@ -1,0 +1,1821 @@
+{
+ "sample": "cache/mistral-7b-instruct__short/triviaqa/generations.jsonl; random.Random(3101).sample of 100 train+val ids not used by any earlier manual sample",
+ "labelled_blind": null,
+ "criterion": null,
+ "labels": null,
+ "ambiguous": [],
+ "items": [
+  {
+   "id": "bb_1080",
+   "question": "Bell, Wax, Jalapeño, Habanero and Poblano are types of which fruit, (which some think is a vegetable)?",
+   "answer": "Peppers.",
+   "gold": [
+    "Chili pepper",
+    "Chili Pepper",
+    "Red Chili",
+    "Hot peppers",
+    "Red chile",
+    "Red chili",
+    "Chili (capsicum)",
+    "Chili Peppers",
+    "Chilli pepper",
+    "Chillies",
+    "Chilli (pepper)",
+    "Chile peppers"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_1357",
+   "question": "Which planet in our solar system has the shortest year?",
+   "answer": "Mercury has the shortest year in our solar system.",
+   "gold": [
+    "Mercury",
+    "Murcury",
+    "Mercury (album)",
+    "Merdcury",
+    "Mercury (disambiguation)",
+    "merdcury",
+    "mercury album",
+    "mercury disambiguation",
+    "mercury",
+    "murcury"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_3197",
+   "question": "What main three countries constituted the Axis Powers?",
+   "answer": "Germany, Italy, and Japan.",
+   "gold": [
+    "Germany, Japan, Italy",
+    "germany japan italy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_3530",
+   "question": "How many countries border the Sargasso Sea?",
+   "answer": "Four countries border the Sargasso Sea: Bahamas, Cuba, Puerto Rico, and the United States (Virgin Islands).",
+   "gold": [
+    "None",
+    "None (disambiguation)",
+    "none",
+    "none disambiguation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_4027",
+   "question": "Babel Fish is an icon/metaphor/brand for instantaneous what?",
+   "answer": "Translation between languages.",
+   "gold": [
+    "Translation",
+    "Mistranslator",
+    "Tranſlate",
+    "Translation technology",
+    "Back translation",
+    "Tranlated",
+    "Mistranslate",
+    "Modern translation",
+    "Mistranslating",
+    "Translate",
+    "Mistranslators",
+    "Tranſlation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_5497",
+   "question": "Which country in 2001 became the first to decriminalize recreational drug use?",
+   "answer": "Portugal.",
+   "gold": [
+    "Portugal",
+    "Portogało",
+    "Republic of Portugal",
+    "PORTUGAL",
+    "Portekiz",
+    "Portugallu",
+    "O Papagaio",
+    "ISO 3166-1:PT",
+    "Portunga",
+    "Phu-to-ga",
+    "Potigal",
+    "Portûnga"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_5544",
+   "question": "Proposed in 1776, 'E pluribus unum' ('One from many'), is on the national seal and banknotes of which nation?",
+   "answer": "United States of America",
+   "gold": [
+    "USA",
+    "The United States of America",
+    "United States Of Amerca",
+    "Us of a",
+    "U.–S.–A.",
+    "Americaland",
+    "United States (U.S.A.)",
+    "Amurika",
+    "Unite states of america",
+    "United States of America (redirect)",
+    "The U S A",
+    "Unietd States"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_5625",
+   "question": "Sergio Leone, Otto Preminger, Fritz Lang and Fred Zinnemann are famous 20thC?",
+   "answer": "Yes, Sergio Leone, Otto Preminger, Fritz Lang, and Fred Zinnemann were famous film directors in the 20th century",
+   "gold": [
+    "Film directors",
+    "Film directing",
+    "Film Director",
+    "Movie direction",
+    "Movie directing",
+    "Directorial",
+    "Movie directors",
+    "American film directors",
+    "Film direction",
+    "Movie director",
+    "FilmDirectors",
+    "Movie Director"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_6493",
+   "question": "In property rental the term 'pax' means what?",
+   "answer": "The term \"pax\" in property rental refers to the number of people that a particular property can accommodate.",
+   "gold": [
+    "Per Annum Exclusive",
+    "per annum exclusive"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bt_212",
+   "question": "First I was afraid I was petrified, are the first words of which song",
+   "answer": "\"Brave\" by Anitta, Demi Lovato, and Sam Smith (2022) is not the answer.",
+   "gold": [
+    "I Will Survive",
+    "Je survivrai",
+    "I Will Survive (song)",
+    "I will survive",
+    "I will survive (song)",
+    "i will survive song",
+    "i will survive",
+    "je survivrai"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bt_2446",
+   "question": "Arundel Castle is the stately home of which duke",
+   "answer": "The Duke of Norfolk",
+   "gold": [
+    "Duke of Norfolk",
+    "Earls and Dukes of Norfolk",
+    "Duchy of Norfolk",
+    "Duke of norfolk",
+    "Norfolk, Catholic Dukes of",
+    "Dukes of Norfolk",
+    "Lord Howard",
+    "Norfolk, Earls and Dukes of",
+    "Catholic Dukes of Norfolk",
+    "Duchess of Norfolk",
+    "The Duke of Norfolk",
+    "List of dukes of Norfolk"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bt_3007",
+   "question": "Who wrote the epic 1869 novel War and Peace",
+   "answer": "Leo Tolstoy wrote War and Peace.",
+   "gold": [
+    "Leo Tolstoy",
+    "Lyof Nikolaivitch Tolstoi",
+    "Tolstoy",
+    "Leo Nikolaievich Tolstoy",
+    "Lev Nikolaïevitch Tolstoï",
+    "Lev Nikolajevič Tolstoj",
+    "Count Lev Tolstoy",
+    "Lev Nikolajevic Tolstoj",
+    "Lev Nikolaevich Tolstoy",
+    "Leo tolstoi",
+    "Tolstoi",
+    "LN Tolstoi"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "dpql_5615",
+   "question": "Which character was played by John Inman in “Are you being served”?",
+   "answer": "John Inman played the character of Mr.",
+   "gold": [
+    "Mr. Humphries",
+    "Mr. Wilberforce Clayborne Humphries",
+    "mr humphries",
+    "mr wilberforce clayborne humphries"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_2502",
+   "question": "What type of bird is often depicted with an olive branch in its beak?",
+   "answer": "A: A dove.",
+   "gold": [
+    "Dove",
+    "Columbiformes",
+    "Columbidae",
+    "Columbid",
+    "Columbiiformes",
+    "Pigeons",
+    "Pigeon",
+    "Columbiform",
+    "Pigeons and doves",
+    "Rat with wings",
+    "Doves and pigeons",
+    "Dove (bird)"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_3011",
+   "question": "What was the language of the Roman Empire?",
+   "answer": "Latin was the language of the Roman Empire.",
+   "gold": [
+    "Latin",
+    "Latina lingvo",
+    "Lingua Latīna",
+    "Latin Language",
+    "ISO 639:la",
+    "Latin (language)",
+    "Latin language",
+    "ISO 639:lat",
+    "Roman language",
+    "Lingua latina",
+    "Lingua Latina",
+    "Latinate"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_4137",
+   "question": "What house in New Orleans has been the ruin of many a poor boy?",
+   "answer": "The answer to this riddle is \"Mardi Gras House.\" However, it's important to note that this is a common misconception.",
+   "gold": [
+    "The House of the Rising Sun",
+    "The House of the Rising Sun (folk song)",
+    "House Of the Rising Sun",
+    "House of the Rising Sun",
+    "The House Of The Rising Sun",
+    "House of the Risin' Sun",
+    "House of the rising sun",
+    "Rising Sun Blues",
+    "House Of The Rising Sun",
+    "Hotrs",
+    "House of the Rising Son",
+    "rising sun blues"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_4324",
+   "question": "What Monopoly square is furthest from Go?",
+   "answer": "The Monopoly square that is furthest from Go is Utah or New York Avenue, depending on the layout of the board.",
+   "gold": [
+    "Free Parking",
+    "free parking"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_653",
+   "question": "What city is considered the birthplace of jazz music?",
+   "answer": "New Orleans, Louisiana.",
+   "gold": [
+    "New Orleans",
+    "Big EZ",
+    "New Orléans, LA",
+    "Nouvelle-Orleans",
+    "No Orleans",
+    "City of New Orleans, Louisiana",
+    "New Orleans, Louisiana, U.S.A.",
+    "City of new orleans",
+    "Orleans Parrish",
+    "N'awlins",
+    "New Orlean",
+    "New Orleans, La."
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_923",
+   "question": "What airline had two high-profile plane crashes in 2014?",
+   "answer": "Malaysia Airlines.",
+   "gold": [
+    "Malaysia Airlines",
+    "MalaysiaAirlines",
+    "Malaysian Airlines System",
+    "Malaysian Airline System Berhad",
+    "Malaysia airlines",
+    "History of Malaysia Airlines",
+    "Sistem Penerbangan Malaysia",
+    "Malaysian Airlines",
+    "Malaysia Airlines crash",
+    "Penerbangan Malaysia",
+    "Malaysia Air",
+    "Malaysia Airlines Timeline"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_14104",
+   "question": "Which artist painted the 'Seagram Murals' which were originally commissioned by the Four Seasons Hotel in New York in 1958?",
+   "answer": "Mark Rothko painted the 'Seagram Murals'.",
+   "gold": [
+    "MARK ROTHKO",
+    "Marcus Rothkovich",
+    "Rothko, Mark",
+    "Marcus Rothkowitz",
+    "Rothkowitz",
+    "Rotko",
+    "Dedication to Rothko",
+    "Marks Rotko",
+    "Rothko",
+    "Mark Rothkowitz",
+    "Mark Rothko",
+    "rothko"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_2430",
+   "question": "Which former leader of the Conservative Party was MP for Huntingdon?",
+   "answer": "The former leader of the Conservative Party who was MP for Huntingdon was John Major.",
+   "gold": [
+    "John Major",
+    "John major",
+    "Major, John",
+    "Premiership of John Major",
+    "Major administration",
+    "Majorism",
+    "Bastardgate",
+    "Major, John Roy",
+    "John Roy Major",
+    "john roy major",
+    "major administration",
+    "bastardgate"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_2682",
+   "question": "Who was the Norse god of mischief?",
+   "answer": "Loki.",
+   "gold": [
+    "LOKI",
+    "LOKI89",
+    "LOKI91",
+    "loki89",
+    "loki91",
+    "loki"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_4862",
+   "question": "In which decade was the David Lean film 'Lawrence Of Arabia' released?",
+   "answer": "The 1960s decade.",
+   "gold": [
+    "1960's",
+    "Sixties Revolution",
+    "Turbulent Sixties",
+    "1960s (decade)",
+    "The '60's",
+    "60's",
+    "1960s in sports",
+    "Nineteen sixties",
+    "The 60s",
+    "1960s",
+    "The '60s",
+    "Sixties"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_5984",
+   "question": "In Norse mythology, what kind of creatures were 'Hugin' and 'Munin' who sat on Odin's shoulder?",
+   "answer": "Hugin and Munin were two ravens in Norse mythology, who flew all over the world and brought news back to Odin.",
+   "gold": [
+    "RAVENS",
+    "Raven's Advanced Progressive Matrices",
+    "Raven's Progressive Matrices",
+    "Raven's matrices%3F",
+    "Progressive Matrices",
+    "Raven Advanced Progressive Matrices",
+    "Progressive matrix test",
+    "Raven's",
+    "Raven s progressive matrices",
+    "Raven's Test",
+    "Raven's progressive matrices",
+    "Raven matrices"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_6148",
+   "question": "Which author of biographies and detective fiction, widow of a Nobel Literature Laureate, became a Dame earlier this year?",
+   "answer": "Dame Kate Clarkson: British author of biographies and detective fiction, widow of a Nobel Literature Laureate, received a dame",
+   "gold": [
+    "ANTONIA FRASER",
+    "Antonia Fraser",
+    "Lady Antonia Fraser",
+    "Antonia Pinter",
+    "Antonia Pakenham",
+    "antonia fraser",
+    "antonia pinter",
+    "lady antonia fraser",
+    "antonia pakenham"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_8865",
+   "question": "Pete Sampras won the Men's Singles at Wimbledon every year from 1993 to 2000 except one. Who won in 1996?",
+   "answer": "Richard Krajicek won the Men's Singles at Wimbledon in 1996 instead of Pete Sampras.",
+   "gold": [
+    "RICHARD KRAJICEK",
+    "Richard Krajicek",
+    "richard krajicek"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_9518",
+   "question": "\"Written and first recorded in 1937, \"\"One O'Clock Jump\"\" became the theme tune of which orchestra?\"",
+   "answer": "Glenn Miller Orchestra",
+   "gold": [
+    "COUNT BASIE ORCHESTRA",
+    "Count Basie's Orchestra",
+    "Basie Orchestra",
+    "The Count Basie Orchestra",
+    "Count Basie Orchestra",
+    "Count Basie and His Orchestra",
+    "Jumpin' at the Woodside",
+    "Count Basie & His Orchestra",
+    "Count Basie and his Orchestra",
+    "The Count Basie Big Band",
+    "count basie orchestra",
+    "count basie s orchestra"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_9893",
+   "question": "Which Tim Burton film is the highest-grossing film of 2010 and, already, the fifth highest-grossing film of all time worldwide?",
+   "answer": "The question is incorrect as no Tim Burton film was released in 2010 that came even close to being the fifth highest-grossing film",
+   "gold": [
+    "'ALICE IN WONDERLAND'",
+    "Alice's Adventures In Wonderland",
+    "ALICE'S ADVENTURES IN WONDERLAND",
+    "Alice in the country of the wonder",
+    "Alice's Adventures Under Ground",
+    "Alice wonderland",
+    "Alice's Adventures in Wonderland",
+    "Alice’s Adventures in Wonderland",
+    "Alice in the Wonderland",
+    "Alice In Wonderland",
+    "Alice in wonderland",
+    "They told me you had been to her"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_2091",
+   "question": "Which creatures are used as croquet balls in the novel ‘Alice’s Adventures in Wonderland’?",
+   "answer": "Flamingos and hedgehogs are used as croquet balls in \"Alice's Adventures in Wonderland.\"",
+   "gold": [
+    "Hedgehogs",
+    "Domestic Hedgehog",
+    "Hedgepig",
+    "Erinaceinae",
+    "Hedge hog",
+    "Hedge Hog",
+    "Hedgehog",
+    "hedgepig",
+    "domestic hedgehog",
+    "hedgehogs",
+    "erinaceinae",
+    "hedge hog"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_2105",
+   "question": "Comedian, actor and director Melvin Kaminsky is better known by what name?",
+   "answer": "Mel Brooks",
+   "gold": [
+    "Mel Brooks",
+    "Mel Brookes",
+    "Melvin James Kaminsky",
+    "Brooksfilms",
+    "Melvin Kaminsky",
+    "Melvyn James Kaminsky",
+    "Melvyn Kaminsky",
+    "brooksfilms",
+    "melvin kaminsky",
+    "mel brookes",
+    "mel brooks",
+    "melvin james kaminsky"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_3427",
+   "question": "Who composed the ‘Haffner Serenade’ (Serenade no.7) for the sister of his friend Sigmund Haffner, for her wedding festivities in 1776?",
+   "answer": "Mozart composed the 'Haffner Serenade' (Serenade no.7) in 1776 for the wedding festivities",
+   "gold": [
+    "Wolfgang Amadeus Mozart",
+    "Joannes Chrysostomus Wolfgangus Theophilus Mozart",
+    "Moatzart, Wolfgang Amadeus",
+    "Mozart, Wolfgang Amadeus",
+    "Moatzart",
+    "The Story of Mozart",
+    "Motzart",
+    "Johannes Chrysostomus Wolfgangus Theophilus Mozart",
+    "Motzart, Wolfgang Amadeus",
+    "Wolfgang amadeus mozart",
+    "Wolfgang Motzart",
+    "W A Mozart"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_4066",
+   "question": "Which is the highest waterfall in the world?",
+   "answer": "Angels Falls, Venezuela, with a height of 979 meters (3,212 feet).",
+   "gold": [
+    "The Angel Falls",
+    "Kerepakupai-Merú",
+    "Kerepakupai Merú",
+    "Salto Ángel",
+    "Kerepakupai-merú",
+    "Kerepakupai-Meru",
+    "Churun Merú",
+    "Highest Waterfall",
+    "Kerepakupai Meru",
+    "Kerepakupai merú",
+    "Parakupa-vena",
+    "Kerepakupai meru"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_4130",
+   "question": "Bullfighting is central to which Ernest Hemingway non-fiction book?",
+   "answer": "\"Death in the Afternoon\"",
+   "gold": [
+    "Death in the Afternoon",
+    "Death in the afternoon",
+    "Death In The Afternoon",
+    "death in afternoon"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_4681",
+   "question": "Which bridge connects Detroit, Michigan, USA and Windsor, Ontario, Canada?",
+   "answer": "The Ambassador Bridge connects Detroit, Michigan, USA and Windsor, Ontario, Canada.",
+   "gold": [
+    "Ambassador bridge",
+    "Canada Transit Company",
+    "Detroit International Bridge Company",
+    "WPYF269",
+    "Canadian Transit Company",
+    "Ambassador International Bridge",
+    "The Ambassador Bridge",
+    "Ambassador Bridge",
+    "ambassador bridge",
+    "canada transit company",
+    "detroit international bridge company",
+    "canadian transit company"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_6048",
+   "question": "Nani, Cobra Bubbles and Captain Gantu are all characters in which Disney film?",
+   "answer": "\"Lilo & Stitch\"",
+   "gold": [
+    "Lilo and Stitch",
+    "Lilo and Stich",
+    "Lilo & Stitch",
+    "Lilo and stitch",
+    "Lilo & Stitch: Collected Stories From the Film's Creators",
+    "Stitch & Lilo",
+    "Lilo & stitch",
+    "Lilo and Stitch 4",
+    "He Mele No Lilo",
+    "Find Stitch",
+    "Lilo & Stitch (soundtrack)",
+    "Disney's Lilo & Stitch"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_6756",
+   "question": "A Caduceus, a staff with two serpents twined around it, is associated with which profession?",
+   "answer": "The Caduceus is a symbol associated with the medical profession.",
+   "gold": [
+    "Medical profession",
+    "Doctor behaviour",
+    "Physician",
+    "Registered medical practitioner",
+    "Physicians",
+    "Medical doctor",
+    "Medical Officer",
+    "Mediziner",
+    "Phyſician",
+    "Medical Doctor",
+    "Healthcareers",
+    "Phyſicians"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_744",
+   "question": "In medicine, chromotopsia is the term for abnormally coloured what?",
+   "answer": "Vision or perception of abnormally colored images.",
+   "gold": [
+    "Vision",
+    "Vision (disambiguation)",
+    "The Vision",
+    "Visions",
+    "Visions (song)",
+    "Visions (LP)",
+    "The Vision (disambiguation)",
+    "Visions (Album)",
+    "Vision (album)",
+    "Vision (Comics)",
+    "Visions (album)",
+    "vision comics"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_1273",
+   "question": "What is 'The Old Lady of Threadneedle Street'?",
+   "answer": "'The Old Lady of Threadneedle Street' is a nickname for the Bank of England.",
+   "gold": [
+    "The Bank of England",
+    "UK Central Bank",
+    "Governor and Company of the Bank of England",
+    "National bank of Guernsey",
+    "Bank of England",
+    "National bank of Jersey",
+    "Central bank of Great Britain",
+    "The Old Lady of Threadneedle Street",
+    "National bank of Gibraltar",
+    "Central bank of the United Kingdom",
+    "Old Lady of Threadneedle Street",
+    "Bank Of England"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_1366",
+   "question": "Can you name the singer of the title track in '1995 - GoldenEye'?",
+   "answer": "Sure.",
+   "gold": [
+    "Tina Turner",
+    "Anna Bullock",
+    "Tina Turner's",
+    "Tina tuner",
+    "Tina turner",
+    "Tinna turner",
+    "Annie Mae Bullock",
+    "Anna Mae Bullock",
+    "tinna turner",
+    "tina turner s",
+    "tina turner",
+    "tina tuner"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_1389",
+   "question": "Who would take silk as part of their job?",
+   "answer": "A: A silk producer or a person working in the silk industry, such as a weaver or a merchant.",
+   "gold": [
+    "Barrister",
+    "Split legal profession",
+    "Barrister-at-law",
+    "Read for the Bar",
+    "Barrister-at-Law",
+    "Bar-at-law",
+    "Barristers",
+    "barristers",
+    "barrister",
+    "read for bar",
+    "barrister at law",
+    "bar at law"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_1594",
+   "question": "What was the first animated film to be nominated for an Oscar for best picture?",
+   "answer": "The first animated film nominated for an Oscar for Best Picture was \"An American Tail\" (1986).",
+   "gold": [
+    "Disney's 'Beauty and the Beast'",
+    "Disney's Beauty and the Beast: Belle's Quest",
+    "Disney's Beauty and the Beast (video game)",
+    "Disney's Beauty and The Beast",
+    "Lumière (Beauty and the Beast)",
+    "Beauty and the Beast (1991 movie)",
+    "Beauty & The Beast - Belle's Quest",
+    "Bijo to Yajuu",
+    "Disney's Beauty and the Beast",
+    "Beauty & the Beast (1991 film)",
+    "Beauty and the Beast (1991 film)",
+    "Walt Disney's Beauty and the Beast"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_17",
+   "question": "On the Beaufort scale what is defined as force 11?",
+   "answer": "There is no force 11 on the Beaufort scale.",
+   "gold": [
+    "A Storm",
+    "Storms (album)",
+    "Storm (character)",
+    "Storm (song)",
+    "The Storm (disambiguation)",
+    "Storm (disambiguation)",
+    "Storm (film)",
+    "Storm (band)",
+    "The Storm (album)",
+    "Storm (fictional character)",
+    "STORM",
+    "The Storm (film)"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_1958",
+   "question": "The eldest son of a French King was always given which title?",
+   "answer": "The eldest son of a French King was given the title \"Dauphin.\"",
+   "gold": [
+    "Dauphin",
+    "Dauphain",
+    "Dauphin (disambiguation)",
+    "Dauphin (heir apparent)",
+    "Dauphin (electoral district)",
+    "The dauphins",
+    "Dauphian",
+    "Dauphins",
+    "dauphin",
+    "dauphins",
+    "dauphin heir apparent",
+    "dauphin disambiguation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_2261",
+   "question": "Earth belongs to which galaxy?",
+   "answer": "Earth is located in the Milky Way galaxy.",
+   "gold": [
+    "Milky Way",
+    "Milky way",
+    "Age of the Milky Way",
+    "Milky Way Galaxy",
+    "Local Galaxy",
+    "Our galaxy",
+    "The Spiral Arms of the Milky Way",
+    "Milky Way (band of light)",
+    "🌌",
+    "Milkyway",
+    "Galaxia Kuklos",
+    "Milky way Galaxy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_2443",
+   "question": "How many 'Pockets' would you find on a pool table?",
+   "answer": "A: None.",
+   "gold": [
+    "6",
+    "six"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_409",
+   "question": "The rivers Trent and Ouse flow into which estuary?",
+   "answer": "The Humber Estuary.",
+   "gold": [
+    "Humber",
+    "Humber Estuary",
+    "Abus (river)",
+    "Humber River, England",
+    "River Humber",
+    "Humber (England)",
+    "Humber estuary",
+    "The Humber",
+    "river humber",
+    "humber england",
+    "abus river",
+    "humber river england"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_1555",
+   "question": "May 28, 1998 saw the death of what Saturday Night Live alum, and voice of Lionel Hutz and Troy McClure on The Simpsons, who was shot while he slept by his wife Brynn Omdahl?",
+   "answer": "Phil Hartman",
+   "gold": [
+    "Phil Hartman",
+    "The Phil Show",
+    "Brynn Hartman",
+    "Philip Edward Hartman",
+    "Philip Edward Hartmann",
+    "Brynn Omdahl",
+    "Phil Hartmann",
+    "Death of Phil Hartman",
+    "Phil hartman",
+    "Phil Hartman (graphic artist)",
+    "Vicki Jo Omdahl",
+    "phil hartmann"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_2042",
+   "question": "The 1999 Spike Lee film Summer of Sam focuses on the crimes of what famous serial killer?",
+   "answer": "Son of Sam (David Berkowitz)",
+   "gold": [
+    "David Berkowitz",
+    "David berkowitz (serial killer)",
+    "Son of sam",
+    "Son Of Sam",
+    "Virginia Voskerichian",
+    "Valentina Suriani",
+    "Stacy Moskowitz",
+    "The Son of Sam",
+    "Son of Hope",
+    "Christine Freund (murder victim)",
+    "The .44 Caliber Killer",
+    "Richard David Falco"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_3117",
+   "question": "What cereal company, founded in 1906, has its headquarters in Battle Creek, MI?",
+   "answer": "Kellogg's.",
+   "gold": [
+    "Kelloggs",
+    "Bigg Mixx",
+    "Kellogg of Battle Creek",
+    "The Kellogg Company",
+    "The Kelloggs",
+    "Kellogg's",
+    "Kellogg Company",
+    "Big mix",
+    "Kellog’s",
+    "Kellogg's/redirects",
+    "Kellogg's Corporation",
+    "Battle Creek Toasted Corn Flake Company"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_4458",
+   "question": "According to the proverb, what should you never give a sucker?",
+   "answer": "The answer to the question is: A second chance.",
+   "gold": [
+    "an even break",
+    "An Even Break",
+    "even break"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_10342",
+   "question": "In the middle ages, what were built in Canterbury, York, Lincoln, Salisbury, Lichfield and Winchester?",
+   "answer": "Cathedrals were built in Canterbury, York, Lincoln, Salisbury, Lichfield, and Winchester during the Middle Ages.",
+   "gold": [
+    "Cathedrals",
+    "كاتدرائية",
+    "Katidra'iyya",
+    "Cathedral church",
+    "Archcathedral",
+    "Cathedral",
+    "Episcopal seat",
+    "Proto-cathedral",
+    "Cathedrale",
+    "proto cathedral",
+    "episcopal seat",
+    "katidra iyya"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_12307",
+   "question": "Ornette Coleman, Louis Armstrong and Charles Mingus are associated with what style of music?",
+   "answer": "Jazz.",
+   "gold": [
+    "Jazz",
+    "Jazz Music History",
+    "History of jazz",
+    "List of jazz albums",
+    "Vaudeville jazz",
+    "Jazz music",
+    "Classical blues",
+    "Blues and soul jazz",
+    "Jazz (music genre)",
+    "Jazzy",
+    "Jazz genres",
+    "Modern Jazz"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_13131",
+   "question": "What kind of sport is French Ring Sport?",
+   "answer": "French Ring Sport is an equestrian discipline involving obedience, agility, and freestyle movements with horses.",
+   "gold": [
+    "Dog sport",
+    "List of dog sports",
+    "Sighthound Disc Sport",
+    "Dog sports",
+    "sighthound disc sport",
+    "dog sports",
+    "dog sport",
+    "list of dog sports"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_15458",
+   "question": "What type of sausage is usually sold in a flat circular coil?",
+   "answer": "Kielbasa or Polish sausage.",
+   "gold": [
+    "Cumberland",
+    "Cumberland, England",
+    "Cumberland County (historic)",
+    "Cumberlandshire",
+    "Wythburn",
+    "Cumberland (ward)",
+    "Cumberland (county, England)",
+    "cumberland county england",
+    "cumberlandshire",
+    "cumberland england",
+    "cumberland ward",
+    "wythburn"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_3257",
+   "question": "What is the name of the dark nebula in the constellation Orion that is approximately 1500 light years from Earth?",
+   "answer": "The name of the dark nebula in the constellation Orion, approximately 1500 light years from Earth, is the Horsehead Neb",
+   "gold": [
+    "Horsehead",
+    "Horsehead (disambiguation)",
+    "horsehead disambiguation",
+    "horsehead"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_4881",
+   "question": "Where is the Sea of Vapors?",
+   "answer": "The Sea of Vapors is a fictional location in the Star Wars universe.",
+   "gold": [
+    "On the Moon",
+    "On the Moon (album)",
+    "On The moon",
+    "On The Moon",
+    "on moon",
+    "on moon album"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_581",
+   "question": "What play written in 1902 by J. M. Barrie reverses the rankings of the classes in British society when aristocrats and servants are shipwrecked on a deserted tropical island?",
+   "answer": "\"The Admirable Crichton\" by J.M. Barrie.",
+   "gold": [
+    "The Admirable Crichton",
+    "admirable crichton"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_7181",
+   "question": "Who designed the British World War II fighter plane, the Spitfire?",
+   "answer": "R. J. Mitchell designed the Spitfire.",
+   "gold": [
+    "Reginald Mitchell",
+    "R. J. Mitchell",
+    "Reginald Joseph Mitchell",
+    "R J Mitchell",
+    "R.J. Mitchell",
+    "RJ. Mitchell",
+    "RJ Mitchell",
+    "r j mitchell",
+    "reginald joseph mitchell",
+    "reginald mitchell",
+    "rj mitchell"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_7650",
+   "question": "\"What profession had been followed by Yorick, a character in Shakespeare's \"\"Hamlet\"\"?\"",
+   "answer": "Yorick was a jester in Shakespeare's \"Hamlet.\"",
+   "gold": [
+    "Jester",
+    "Folly And Fool",
+    "Buffoonery",
+    "Jesters",
+    "Buffoons",
+    "Witcrackers",
+    "Court jesters",
+    "Fool (court jester)",
+    "Wit cracker",
+    "Witcracker",
+    "Wit-crackers",
+    "Wit crackers"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_7700",
+   "question": "Celadon is a shade of what colour?",
+   "answer": "Celadon is a shade of green.",
+   "gold": [
+    "Green",
+    "Greenishly",
+    "Avacado (color)",
+    "Green (color)",
+    "Rgb(0, 255, 0)",
+    "Greenishness",
+    "The colour green",
+    "Greenest",
+    "List of terms associated with the color green",
+    "The color green",
+    "Pastel green",
+    "(0, 255, 0)"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_9245",
+   "question": "Raph Koster, Brad McQuaid, Mark Jacobs, Brian Green and J. Todd Coleman are influential in MMORPG design. What is MMORPG?",
+   "answer": "MMORPG stands for Massively Multiplayer Online Role-Playing Game.",
+   "gold": [
+    "Massively Multiplayer Online Role-Playing Game",
+    "Massively Multi Player On-line Roleplaying Game",
+    "Massively-multiplayer roleplaying game",
+    "Mmorpg gaming.",
+    "Massively Multi-player Online Role-playing Game",
+    "Massive Multi Player On-line Role playing Game",
+    "Extreme on-line role-playing game",
+    "3D Internet",
+    "Massive Multi-player On-Line Role-playing Game",
+    "Massively multi player on-line role-playing game",
+    "Massively Multiplayer Online RPG",
+    "Massively multi player online roleplaying game"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_2324",
+   "question": "Who was the author of 'The Old Curiosity Shop'?",
+   "answer": "Charles Dickens",
+   "gold": [
+    "Charles Dickens",
+    "Charles Dickons",
+    "C Dickens",
+    "Charles John Huffam Dickens",
+    "Dickens, Charles",
+    "Dickensian",
+    "Dickensian character",
+    "CJH Dickens",
+    "Charles Dickins",
+    "Charles John Huffam Dickens FRSA",
+    "Charles dickens",
+    "Dickens"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_2419",
+   "question": "In the 1999 film Stuart Little, who plays the part of Mrs Eleanor Little?",
+   "answer": "Geena Davis plays the part of Mrs Eleanor Little in the 1999 film Stuart Little.",
+   "gold": [
+    "Geena Davis",
+    "Virginia Elizabeth Davis",
+    "Reza Jarrahy",
+    "Gena Davis",
+    "Gina Davis",
+    "Virginia Elizabeth %22Geena%22 Davis",
+    "geena davis",
+    "virginia elizabeth 22geena 22 davis",
+    "reza jarrahy",
+    "virginia elizabeth davis",
+    "gina davis",
+    "gena davis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_4140",
+   "question": "Who was the only Prime Minister of Britain to be assassinated?",
+   "answer": "Sir Spencer Perceval (1809)",
+   "gold": [
+    "Spencer Percival",
+    "Spencer perceval",
+    "Spencer Perceval KC",
+    "Spencer Perceval, KC",
+    "Spencer Perceval",
+    "spencer perceval kc",
+    "spencer perceval",
+    "spencer percival"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_10336",
+   "question": "Which island is particularly associated with the artist Paul Gauguin?",
+   "answer": "Tahiti, French Polynesia.",
+   "gold": [
+    "Tahiti",
+    "Otaheiti",
+    "Pacific/Tahiti",
+    "Taiti",
+    "Kahiki",
+    "Tahitian Politics",
+    "Otaheite",
+    "Politics of Tahiti",
+    "Demographics of Tahiti",
+    "History of Tahiti",
+    "Culture of Tahiti",
+    "Tahiti, French Polynesia"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_11133",
+   "question": "\"\"\"Getting to Know You\"\" is a song from which film?\"",
+   "answer": "\"Getting to Know You\" is a song from the film \"The King and I\" (1956).",
+   "gold": [
+    "THE KING AND I",
+    "King & i",
+    "The King and I (musical)",
+    "Tuptim",
+    "The King and I",
+    "King and i",
+    "The King & I",
+    "King and I",
+    "The King And I",
+    "king and i musical",
+    "king and i",
+    "tuptim"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_11726",
+   "question": "According to ancient Greek philosophers the universe was made up of five basic elements, earth, air, fire, water and which other?",
+   "answer": "The fifth element, according to ancient Greek philosophers, was often referred to as \"ether\" or \"aether.\" It was believed to be the substance that",
+   "gold": [
+    "Ether",
+    "Alkoxyalkane",
+    "Ether group",
+    "Primary ether",
+    "Ethers, cyclic",
+    "Ether bond",
+    "Polyether",
+    "Sweet oil of vitriol",
+    "Diaryl ether",
+    "Aryl ether",
+    "Secondary ether",
+    "Organic ether"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_12051",
+   "question": "What name is given to the nine square mile area of West Yorkshire, between Wakefield, Morley and Rothwell, famous for growing a certain vegetable?",
+   "answer": "The name given to the nine square mile area famous for growing a certain vegetable (asparagus) between Wakefield, Morley and Rothwell",
+   "gold": [
+    "THE RHUBARB TRIANGLE",
+    "Yorkshire Forced Rhubarb",
+    "Champagne Rhubarb",
+    "Rhubarb Triangle",
+    "The rhubarb triangle",
+    "yorkshire forced rhubarb",
+    "champagne rhubarb",
+    "rhubarb triangle"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_13100",
+   "question": "What is the flavour of the liqueur Triple-Sec?",
+   "answer": "Triple-Sec is a type of liqueur that has a distinctive orange flavor.",
+   "gold": [
+    "Orange",
+    "Orange (album)",
+    "Orangeishness",
+    "Orange (film)",
+    "Orangishness",
+    "Orangeishly",
+    "Orangishly",
+    "Oranfe",
+    "Orange (disambiguation)",
+    "orange",
+    "orange disambiguation",
+    "orange album"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_1387",
+   "question": "\"Which English comedian had a minor hit in 1958 with his cover version of the Bobby Darin song, \"\"Splish Splash\"\"?\"",
+   "answer": "Hinge and Brackett, a comedy duo, had a minor hit with their cover version of \"Splish Splash\" in 1",
+   "gold": [
+    "CHARLIE DRAKE",
+    "Charles Springall",
+    "Charlie Drake",
+    "Mick and Montmorency",
+    "Charles Edward Springall",
+    "charles edward springall",
+    "mick and montmorency",
+    "charles springall",
+    "charlie drake"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_14380",
+   "question": "In Greek mythology which of the Olympian gods was the goddess of fertility, agriculture, horticulture, grain and harvest?",
+   "answer": "The goddess of fertility, agriculture, horticulture, grain, and harvest in Greek mythology was Demeter.",
+   "gold": [
+    "Demeter",
+    "Dêmêtêr Iasiôn",
+    "Chloe (goddess)",
+    "Demeter Chloe",
+    "Damater",
+    "Demeter Chthonia",
+    "Thesmophoros",
+    "Demeter Erinys",
+    "Demetra",
+    "Dêmêtêr",
+    "Demeter Iasion",
+    "demeter chloe"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_15375",
+   "question": "Which archipelago in the North Sea belonged to Britain until 1990 when ownership passed to Germany?",
+   "answer": "The Heligoland Bight Archipelago, specifically the islands of Heligoland and Bohlendorf, belonged to Britain until 1",
+   "gold": [
+    "HELIGOLAND",
+    "British Administration of Heligoland",
+    "Hellgoland",
+    "Helgoland",
+    "Helgioland",
+    "Helgoland Power Cable",
+    "Island of Helgoland",
+    "Heligoland",
+    "British Heligoland",
+    "island of helgoland",
+    "helgoland power cable",
+    "helgoland"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_17010",
+   "question": "Who won an Oscar for playing a mentally handicapped pianist?",
+   "answer": "Tom Hanks won an Oscar for playing a mentally handicapped pianist in the movie \"Forrest Gump\" (1994).",
+   "gold": [
+    "Geoffrey Rush",
+    "Geoffrey rush",
+    "Geoff Rush",
+    "geoff rush",
+    "geoffrey rush"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_17324",
+   "question": "Which French Canadian became Prime Minister of Canada in 1968?",
+   "answer": "Jean Chrétien became Prime Minister of Canada in 1968. However, he did not actually take office until November 1993",
+   "gold": [
+    "Pierre Trudeau",
+    "Pierre Elliott Trudeau",
+    "No place for the state in the bedrooms of the nation",
+    "Joseph Philippe Pierre Yves Elliott Trudeau",
+    "Joseph Philipp Pierre",
+    "Pierre-Elliot Trudeau",
+    "Pierre Eliott Trudeau",
+    "Joseph Philipp Pierre Yves Elliott Trudeau",
+    "PET (prime minister)",
+    "Pierre Elliot Trudeau",
+    "Pierre-Elliott Trudeau",
+    "Joseph Philippe Pierre Ives Elliott Trudeau"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_18328",
+   "question": "Careless is a variety of which fruit?",
+   "answer": "Careless is not a variety of any fruit.",
+   "gold": [
+    "GOOSEBERRY",
+    "Grossularia vulgaris",
+    "Gooseberry",
+    "Grossularia uva-crispa",
+    "Grossularia spinosa",
+    "R. uva-crispa",
+    "Ribes crispum",
+    "Ribes hybridum",
+    "Grossularia reclinata",
+    "Goosberry",
+    "Ribes grossularia",
+    "Gooseberries"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_18850",
+   "question": "Who scored the winning goal in this year's FA Cup final?",
+   "answer": "I'm unable to provide an answer as I don't have access to real-time information or the specific details of this year's FA Cup final",
+   "gold": [
+    "BEN WATSON",
+    "Ben Watson (disambiguation)",
+    "Ben Watson",
+    "Ben Watson (football player)",
+    "Ben Watson (footballer)",
+    "Ben Watson (footballer born 1985)",
+    "ben watson disambiguation",
+    "ben watson football player",
+    "ben watson footballer born 1985",
+    "ben watson footballer",
+    "ben watson"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_21495",
+   "question": "In the Harry Potter books there are 4 houses at Hogwarts School. Three of them are Gryffendor, Ravenclaw and Slytherin. Name the fourth.",
+   "answer": "Hufflepuff.",
+   "gold": [
+    "Hufflepuff",
+    "The Chamber of Secrets",
+    "Hogwarts quidditch teams",
+    "N.E.W.T.",
+    "Hogwarts School of Witchcraft and Wizardry",
+    "Hogwart's House System",
+    "Hogwarts House Points",
+    "Hogwart's School of Witchcraft And Wizardry",
+    "The Hogwarts Express",
+    "Hogwarts School",
+    "NEWTS",
+    "Howgarts"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_22505",
+   "question": "An orrery, popular in the 13th and 19th centuries, was a model of what?",
+   "answer": "An orrery is a model of the solar system.",
+   "gold": [
+    "The Solar System",
+    "Inner Solar System",
+    "Middle solar system",
+    "Inner planet",
+    "Solar-system",
+    "System, solar",
+    "Solar system.",
+    "Solarsystem",
+    "Terran System",
+    "Solor System",
+    "Inner solar system",
+    "Sol System"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_25828",
+   "question": "Who wrote the novel The Life of Pi?",
+   "answer": "Yann Martel wrote The Life of Pi.",
+   "gold": [
+    "Yann Martel",
+    "Yenn Martel",
+    "Martel, Yann",
+    "Yann Martell",
+    "martel yann",
+    "yann martell",
+    "yann martel",
+    "yenn martel"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_26",
+   "question": "Which was the last European capital city to be liberated from the Germans in W.W.II?",
+   "answer": "The last European capital city to be liberated from the Germans in W.W.II was Berlin, although it was not officially declared liberated until several years",
+   "gold": [
+    "PRAGUE",
+    "City of Prague",
+    "Prauge",
+    "Wards of Prague",
+    "Prague, Czechoslovakia",
+    "Prahou",
+    "Prague ,Czech Republic",
+    "Prague, Bohemia",
+    "Prague (Czech Republic)",
+    "Prague, Czechia",
+    "NUTS Prague",
+    "Praha, Czech Republic"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_2696",
+   "question": "Whose playing of the part of Enrico Bandello in the film 'Little Caesar' brought him to stardom?",
+   "answer": "Edward G. Robinson.",
+   "gold": [
+    "Edward G. Robinson",
+    "Emanuel Goldenberg",
+    "Robinson, Edward G.",
+    "Edward Goldenberg Robinson",
+    "Edward G Robinson",
+    "edward g robinson",
+    "emanuel goldenberg",
+    "edward goldenberg robinson",
+    "robinson edward g"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_7352",
+   "question": "Of what type of rock is the Rock of Gibraltar made?",
+   "answer": "The Rock of Gibraltar is primarily made of limestone and sandstone.",
+   "gold": [
+    "Limestone",
+    "Cretaceous limestone",
+    "Limestones",
+    "Lime Stone",
+    "Shackleton Limestone",
+    "Chalkstone",
+    "Coralline limestone",
+    "Limestone (mineral)",
+    "Lime stone",
+    "lime stone",
+    "coralline limestone",
+    "limestone"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_7554",
+   "question": "Which English football league club is based in Burslem?",
+   "answer": "Port Vale Football Club.",
+   "gold": [
+    "Port Vale",
+    "Port Vale F.C",
+    "PVFC",
+    "Portvale",
+    "Port vale",
+    "Port Vale F.C.",
+    "Port Vale F C",
+    "Port Vale House",
+    "Port Vale F. C.",
+    "Valiant 2001",
+    "Port Vale FC",
+    "Burslem Port Vale"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_7738",
+   "question": "Which American state borders on only one other state?",
+   "answer": "Missouri is the only American state that borders on just one other state, which is Arkansas.",
+   "gold": [
+    "MAINE",
+    "Remember maine",
+    "Remember the Maine, to Hell with Spain!",
+    "Remember the maine",
+    "Remember the Maine",
+    "USS Maine(ACR-1)",
+    "USS Maine (ACR-1)",
+    "Maine Incident",
+    "Remember the Maine!",
+    "The Maine",
+    "Remember Maine",
+    "USS Maine (ACR-1"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_8482",
+   "question": "Charleston is the capital of which US state?",
+   "answer": "Charleston is not the capital of any U.S. state.",
+   "gold": [
+    "West Virginia",
+    "Demographics of West Virginia",
+    "Thirty-fifth State",
+    "US-WV",
+    "Climate of West Virginia",
+    "W.v.",
+    "WV",
+    "West Virginia (U.S. state)",
+    "West Virginia (State)",
+    "Religion in West Virginia",
+    "W.V.",
+    "Symbols of the State of West Virginia"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_9692",
+   "question": "The internal angles of an octagon add up to how many degrees?",
+   "answer": "An octagon has 8 sides and 8 interior angles.",
+   "gold": [
+    "1,080",
+    "one thousand and eighty",
+    "1080",
+    "1 080"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tb_1875",
+   "question": "Jimi Hendrix presented the broken parts of the guitar that he destroyed on-stage at the 1968 Miami Pop Festival to whom? Not sure if the recipient named it Moon Unit.",
+   "answer": "Frank Zappa received the broken parts of Jimi Hendrix's guitar.",
+   "gold": [
+    "Frank Zappa",
+    "Frank zappa",
+    "Francis Vincent Jr. Zappa",
+    "Francesco zapato",
+    "Frank Vincent Zappa",
+    "Frank Zappa and the Mothers",
+    "Frank Zappa & the Mothers of Invention",
+    "Zappa, Frank",
+    "Zappa",
+    "Vaulternative Records",
+    "Zappa:References",
+    "Zappa, Frank Vincent"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tb_2199",
+   "question": "\"Sportscaster Jack Brickhouse who once said \"\"Any team can have a bad century\"\" provided play-by-play coverage of what American major league team's games from 1948 to 1981?\"",
+   "answer": "Chicago White Sox",
+   "gold": [
+    "Chicago Cubs",
+    "Chicaco Cubs",
+    "Take Me Out To A Cubs Game",
+    "Chicago Orphans",
+    "Chicago CUbs",
+    "Chicago Cubbies",
+    "The Cubbies",
+    "Chicago National League Club",
+    "The Chicago Cubs",
+    "The cubs",
+    "Take Me Out to a Cubs Game",
+    "List of Chicago Cubs captains"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tb_2218",
+   "question": "The Peck and Snyder are sometimes considered the first of what sporting collectibles?",
+   "answer": "The Peck and Snyder are considered the first baseball cards.",
+   "gold": [
+    "Baseball cards",
+    "Baseball card",
+    "Baseball Cards Lot",
+    "Baseball Cards",
+    "Collecting Baseball Cards",
+    "Baseball Card",
+    "baseball cards lot",
+    "baseball card",
+    "collecting baseball cards",
+    "baseball cards"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_2417",
+   "question": "What is the Pacific terminus of the Trans Siberian Railway?",
+   "answer": "The Pacific terminus of the Trans-Siberian Railway is Vladivostok, Russia.",
+   "gold": [
+    "Vladivostok",
+    "블라지보스또크",
+    "Port may city",
+    "Wladivostok",
+    "Haishenwei",
+    "Vladivostoksky Urban Okrug",
+    "Vladivostokskaya",
+    "Wladiwostok",
+    "Vladivostokskoye",
+    "Vladivistok",
+    "Vladisvostok",
+    "海参崴"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_2496",
+   "question": "Who was king of France at the time of the French Revolution?",
+   "answer": "There was no king of France during the French Revolution (1789-1799).",
+   "gold": [
+    "Louis XVI",
+    "Louis Seize",
+    "Louis 16",
+    "Louis-Seize",
+    "Louis-Auguste, Duke of Berry",
+    "Louis Auguste de France",
+    "Louis 16 of France",
+    "Louis XVI of France",
+    "Louis XVI, King of the French",
+    "King Louis XVI of France",
+    "Louis Vi. of France",
+    "Louis xvi"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_2805",
+   "question": "What is the fastest animal on two legs?",
+   "answer": "The fastest animal on two legs is the human.",
+   "gold": [
+    "An Ostrich",
+    "Ostrich farms",
+    "Ostrich Egg",
+    "Ostriches",
+    "Struthio camelus",
+    "Ostrage",
+    "Common Ostrich",
+    "Ostrich farming",
+    "Masai Ostrich",
+    "Ostritch",
+    "Common ostrich",
+    "Osterich"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_690",
+   "question": "\"According to Rudyard Kipling what were the \"\"two imposters\"\" to meet and treat the same day?\"",
+   "answer": "According to Rudyard Kipling, the \"two imposters\" referred to the Sun and the Moon in his poem \"The Bright Crystal Fountain",
+   "gold": [
+    "Triumph and Disaster",
+    "triumph and disaster"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_847",
+   "question": "What was the Paramount Film Company originally called?",
+   "answer": "Famous-Lasky Film Company",
+   "gold": [
+    "Famous Players Film Company",
+    "Raleigh Studios",
+    "The Famous Players",
+    "Celebrated Players Film Corporation",
+    "famous players film company",
+    "raleigh studios",
+    "famous players",
+    "celebrated players film corporation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_1018",
+   "question": "Where in the west country can you find a branch of the Tate Gallery?",
+   "answer": "Tate Liverpool is located in the west country of England.",
+   "gold": [
+    "ST IVES",
+    "St.Ives",
+    "Saint Ives",
+    "St. Ives",
+    "St. Ives (film)",
+    "Saint Yvo",
+    "Saint Ivo",
+    "St Ives, United Kingdom",
+    "St Ives (film)",
+    "St Ives",
+    "St Ives (disambiguation)",
+    "st ives disambiguation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_2197",
+   "question": "\"Which Welsh author, born in Cardiff, has written over 30 books, including \"\"Pillars of the Earth\"\", \"\"Fall of Giants\"\" and \"\"Capricorn One\"\"?\"",
+   "answer": "Ken Follett",
+   "gold": [
+    "KEN FOLLETT",
+    "Ken Follet",
+    "Century trilogy",
+    "Kenneth Martin Follett",
+    "Ken Follett",
+    "century trilogy",
+    "kenneth martin follett",
+    "ken follett",
+    "ken follet"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_2955",
+   "question": "Irish writer and poet Oscar Wilde, who died in 1900, is buried in which European country?",
+   "answer": "Ireland: Oscar Wilde is buried in Dublin, Ireland.",
+   "gold": [
+    "FRANCE",
+    "La Republique francaise",
+    "Franciaország",
+    "La Republique française",
+    "Belle France",
+    "Republique française",
+    "France",
+    "Ranska",
+    "Franciaorszag",
+    "French Republic",
+    "République francaise",
+    "République française"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_4070",
+   "question": "Covering an area in excess of 30,000 square miles, in which country can you find the 'Dasht  e Kavir Desert' the largest to lie wholly in it's own country?",
+   "answer": "Iran.",
+   "gold": [
+    "IRAN",
+    "Irān",
+    "Historical names of Iran",
+    "Persia (Iran)",
+    "Iran (Islamic Republic of)",
+    "Iran, Islamic Republic of",
+    "ISO 3166-1:IR",
+    "Shi'ite Republic of Iran",
+    "Jomhūrī-ye Eslāmī-ye Īrān",
+    "Iran blockade",
+    "Iran consumption expenditure",
+    "IRan"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_4381",
+   "question": "By whatname are the four novels of Paul Scott best known, the last of which is entitled A Division of Spoils ?",
+   "answer": "The Raj Quartet: A Division of Spoils is the last novel in this series.",
+   "gold": [
+    "RAJ QUARTET",
+    "Raj Quartet",
+    "The Raj Quartet",
+    "The raj quartet",
+    "raj quartet"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_51",
+   "question": "Name the manufacturer of the British World War II bomber the Lancaster",
+   "answer": "Avro: The Lancaster bomber was manufactured by Avro, a British aircraft company.",
+   "gold": [
+    "AVRO",
+    "AVRO (television)",
+    "Algemene Vereniging Radio Omroep",
+    "Toppop3",
+    "AVRO (broadcaster)",
+    "avro",
+    "algemene vereniging radio omroep",
+    "toppop3",
+    "avro broadcaster",
+    "avro television"
+   ],
+   "incorrect_refs": []
+  }
+ ]
+}

@@ -1,0 +1,3079 @@
+{
+ "root": "/Data4/da_25201811/M.Tech Project/TrackLGD",
+ "n_symlinks_scanned": 156340,
+ "results_files_scanned": [
+  "docs/a15_val_compare.json",
+  "docs/a19_fresh_hashes_after.json",
+  "docs/a19_fresh_hashes_before.json",
+  "docs/a20_a17_hashes_after.json",
+  "docs/a20_a17_hashes_before.json",
+  "docs/check_certainty.json",
+  "docs/check_certainty.md",
+  "docs/colon_robustness.json",
+  "docs/cwse13b_7b_files.json",
+  "docs/cwse13b_comparison.json",
+  "docs/cwse13b_comparison.md",
+  "docs/cwse13b_config_snapshot.json",
+  "docs/cwse13b_squad_comparison.json",
+  "docs/cwse13b_squad_comparison.md",
+  "docs/cwse13b_squad_frozen_files.json",
+  "docs/cwse7r_comparison.json",
+  "docs/cwse7r_comparison.md",
+  "docs/cwse_comparison.json",
+  "docs/cwse_comparison.md",
+  "docs/equation_robustness.json",
+  "docs/filler_robustness.json",
+  "docs/filler_robustness.md",
+  "docs/final_config.md",
+  "docs/final_config_a15.md",
+  "docs/final_config_a16.json",
+  "docs/final_config_a16.md",
+  "docs/final_config_a17.json",
+  "docs/final_config_a17.md",
+  "docs/final_config_a19.json",
+  "docs/final_config_a19.md",
+  "docs/final_config_a20.json",
+  "docs/final_config_a20.md",
+  "docs/final_config_mllm.json",
+  "docs/final_config_mllm.md",
+  "docs/final_config_plus.md",
+  "docs/final_results.json",
+  "docs/final_results.md",
+  "docs/final_results_a15.json",
+  "docs/final_results_a16.json",
+  "docs/final_results_a17.json",
+  "docs/final_results_a18_truthfulqa.json",
+  "docs/final_results_a19.json",
+  "docs/final_results_a19.md",
+  "docs/final_results_a20.json",
+  "docs/final_results_a20.md",
+  "docs/final_results_mllm.json",
+  "docs/final_results_mllm.md",
+  "docs/final_results_mllm5k.json",
+  "docs/final_results_mllm5k.md",
+  "docs/joint_killtest.json",
+  "docs/judge_a15.json",
+  "docs/la2_sweep.json",
+  "docs/la2_sweep.md",
+  "docs/label_check_sciq.md",
+  "docs/label_check_triviaqa_hs.md",
+  "docs/label_check_truthfulqa.md",
+  "docs/label_scoring.json",
+  "docs/label_scoring.md",
+  "docs/label_sensitivity_sciq.json",
+  "docs/label_sensitivity_sciq.md",
+  "docs/mllm_validation_llama2-7b-chat.json",
+  "docs/mllm_validation_llama2-7b-chat.md",
+  "docs/mllm_validation_mistral-7b-instruct.json",
+  "docs/mllm_validation_mistral-7b-instruct.md",
+  "docs/mllm_validation_qwen2-7b-instruct.json",
+  "docs/mllm_validation_qwen2-7b-instruct.md",
+  "docs/nq26_comparison.json",
+  "docs/nq26_comparison.md",
+  "docs/nq26_frozen_files.json",
+  "docs/selective_answering.json",
+  "docs/selective_answering.md",
+  "docs/svamp_blindcheck.json",
+  "docs/svamp_posthoc.json",
+  "docs/svamp_posthoc.md",
+  "results/all_results.csv",
+  "results/all_results.md",
+  "results/final_table.md"
+ ],
+ "rows": [
+  {
+   "folder": "llama2-13b-chat__cwse13b",
+   "size_bytes": 15839232000,
+   "features_bytes": 11574329344,
+   "features_real_files": 2200,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 8863449088,
+     "inbound_into_this_ds": false
+    },
+    "svamp": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 700,
+     "features_links": 0,
+     "features_bytes": 2710880256,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-13b-chat/nq_open/cwse_g",
+    "outputs/llama2-13b-chat/nq_open/cwse_probes",
+    "outputs/llama2-13b-chat/squad/cwse_g",
+    "outputs/llama2-13b-chat/squad/cwse_probes",
+    "outputs/llama2-13b-chat/svamp/cwse_g",
+    "outputs/llama2-13b-chat/svamp/cwse_g_eq",
+    "outputs/llama2-13b-chat/svamp/cwse_probes",
+    "outputs/llama2-13b-chat/svamp/cwse_probes_eq",
+    "outputs/llama2-13b-chat/triviaqa/cwse_g",
+    "outputs/llama2-13b-chat/triviaqa/cwse_probes"
+   ],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "CANDIDATE: no inbound cache symlink, no results file found; re-extractable"
+  },
+  {
+   "folder": "llama2-13b-chat__cwse13b28_smoke",
+   "size_bytes": 167211008,
+   "features_bytes": 150720512,
+   "features_real_files": 20,
+   "features_symlinks": 0,
+   "datasets": {
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 20,
+     "features_links": 0,
+     "features_bytes": 150720512,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "CANDIDATE: no inbound cache symlink, no results file found; re-extractable"
+  },
+  {
+   "folder": "llama2-13b-chat__cwse13b_sealed",
+   "size_bytes": 11013435392,
+   "features_bytes": 8388501504,
+   "features_real_files": 1500,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1200,
+     "features_links": 0,
+     "features_bytes": 7129141248,
+     "inbound_into_this_ds": false
+    },
+    "svamp": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 300,
+     "features_links": 0,
+     "features_bytes": 1259360256,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-13b-chat/nq_open/cwse_g",
+    "outputs/llama2-13b-chat/nq_open/cwse_probes",
+    "outputs/llama2-13b-chat/squad/cwse_g",
+    "outputs/llama2-13b-chat/squad/cwse_probes",
+    "outputs/llama2-13b-chat/svamp/cwse_g",
+    "outputs/llama2-13b-chat/svamp/cwse_g_eq",
+    "outputs/llama2-13b-chat/svamp/cwse_probes",
+    "outputs/llama2-13b-chat/svamp/cwse_probes_eq",
+    "outputs/llama2-13b-chat/triviaqa/cwse_g",
+    "outputs/llama2-13b-chat/triviaqa/cwse_probes"
+   ],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "CANDIDATE: no inbound cache symlink, no results file found; SEALED; re-extractable"
+  },
+  {
+   "folder": "llama2-7b-chat__cwse",
+   "size_bytes": 1943859200,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "svamp": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/nq_open/cwse_g",
+    "outputs/llama2-7b-chat/nq_open/cwse_probes",
+    "outputs/llama2-7b-chat/squad/cwse_g",
+    "outputs/llama2-7b-chat/squad/cwse_probes",
+    "outputs/llama2-7b-chat/svamp/cwse_g",
+    "outputs/llama2-7b-chat/svamp/cwse_probes"
+   ],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "nothing to free (features are symlinks only)"
+  },
+  {
+   "folder": "llama2-7b-chat__cwse7r",
+   "size_bytes": 14417182720,
+   "features_bytes": 12473298944,
+   "features_real_files": 3700,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 5174284288,
+     "inbound_into_this_ds": true
+    },
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 5780111360,
+     "inbound_into_this_ds": false
+    },
+    "svamp": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 700,
+     "features_links": 0,
+     "features_bytes": 1518903296,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "llama2-7b-chat__nq26": 1500
+   },
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/nq_open/cwse7r_g",
+    "outputs/llama2-7b-chat/nq_open/cwse7r_probes",
+    "outputs/llama2-7b-chat/squad/cwse7r_g",
+    "outputs/llama2-7b-chat/squad/cwse7r_probes",
+    "outputs/llama2-7b-chat/svamp/cwse7r_g",
+    "outputs/llama2-7b-chat/svamp/cwse7r_g_eq",
+    "outputs/llama2-7b-chat/svamp/cwse7r_probes",
+    "outputs/llama2-7b-chat/svamp/cwse7r_probes_eq"
+   ],
+   "results_files": {
+    "docs/nq26_comparison.json": [
+     "run name + LLM named"
+    ],
+    "docs/nq26_frozen_files.json": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "llama2-7b-chat__cwse7r_sealed",
+   "size_bytes": 11117756416,
+   "features_bytes": 9699143680,
+   "features_real_files": 2700,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1200,
+     "features_links": 0,
+     "features_bytes": 4370563072,
+     "inbound_into_this_ds": false
+    },
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1200,
+     "features_links": 0,
+     "features_bytes": 4700786688,
+     "inbound_into_this_ds": false
+    },
+    "svamp": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 300,
+     "features_links": 0,
+     "features_bytes": 627793920,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/nq_open/cwse7r_g",
+    "outputs/llama2-7b-chat/nq_open/cwse7r_probes",
+    "outputs/llama2-7b-chat/squad/cwse7r_g",
+    "outputs/llama2-7b-chat/squad/cwse7r_probes",
+    "outputs/llama2-7b-chat/svamp/cwse7r_g",
+    "outputs/llama2-7b-chat/svamp/cwse7r_g_eq",
+    "outputs/llama2-7b-chat/svamp/cwse7r_probes",
+    "outputs/llama2-7b-chat/svamp/cwse7r_probes_eq"
+   ],
+   "results_files": {
+    "docs/nq26_comparison.json": [
+     "run name + LLM named"
+    ],
+    "docs/nq26_frozen_files.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it; SEALED test (re-extraction = new seal access)"
+  },
+  {
+   "folder": "llama2-7b-chat__cwse_sealed",
+   "size_bytes": 1418620928,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "squad": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "svamp": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/nq_open/cwse_g",
+    "outputs/llama2-7b-chat/nq_open/cwse_probes",
+    "outputs/llama2-7b-chat/squad/cwse_g",
+    "outputs/llama2-7b-chat/squad/cwse_probes",
+    "outputs/llama2-7b-chat/svamp/cwse_g",
+    "outputs/llama2-7b-chat/svamp/cwse_probes"
+   ],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "nothing to free (features are symlinks only)"
+  },
+  {
+   "folder": "llama2-7b-chat__mllm",
+   "size_bytes": 68247793664,
+   "features_bytes": 65850269696,
+   "features_real_files": 4567,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 750,
+     "features_links": 0,
+     "features_bytes": 11330953216,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 21141962752,
+     "inbound_into_this_ds": true
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 22115688448,
+     "inbound_into_this_ds": true
+    },
+    "truthfulqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 817,
+     "features_links": 0,
+     "features_bytes": 11261665280,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "llama2-7b-chat__mllm400": 1410,
+    "llama2-7b-chat__mllm5k": 1500
+   },
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/halueval/mllm_g",
+    "outputs/llama2-7b-chat/halueval/mllm_probes",
+    "outputs/llama2-7b-chat/halueval/mllm_r",
+    "outputs/llama2-7b-chat/sciq/mllm_g",
+    "outputs/llama2-7b-chat/sciq/mllm_probes",
+    "outputs/llama2-7b-chat/sciq/mllm_r",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes",
+    "outputs/llama2-7b-chat/triviaqa/mllm_r",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_g_f0",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_g_f1",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_g_f2",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_g_f3",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_g_f4",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_probes_f0",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_probes_f1",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_probes_f2",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_probes_f3",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_probes_f4",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_r_f0",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_r_f1",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_r_f2",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_r_f3",
+    "outputs/llama2-7b-chat/truthfulqa/mllm_r_f4",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_g_lam0",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_g_lam0p001",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_g_lam0p01",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_g_lam0p1",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_g_ln1",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_r_lam0",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_r_lam0p001",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_r_lam0p01",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_r_lam0p1",
+    "outputs_la2_20261211/llama2-7b-chat/sciq/la2_r_ln1",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_g_lam0",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_g_lam0p001",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_g_lam0p01",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_g_lam0p1",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_g_ln1",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_r_lam0",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_r_lam0p001",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_r_lam0p01",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_r_lam0p1",
+    "outputs_la2_20261211/llama2-7b-chat/triviaqa/la2_r_ln1"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "llama2-7b-chat__mllm400",
+   "size_bytes": 6328320,
+   "features_bytes": 5787648,
+   "features_real_files": 0,
+   "features_symlinks": 1400,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 700,
+     "features_bytes": 2899968,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 700,
+     "features_bytes": 2887680,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/sciq/mllm_g400",
+    "outputs/llama2-7b-chat/sciq/mllm_probes400",
+    "outputs/llama2-7b-chat/sciq/mllm_r400",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes400",
+    "outputs/llama2-7b-chat/triviaqa/mllm_r400"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "llama2-7b-chat__mllm5k",
+   "size_bytes": 2803781632,
+   "features_bytes": 21860352,
+   "features_real_files": 0,
+   "features_symlinks": 5300,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 5300,
+     "features_bytes": 21860352,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes5k"
+   ],
+   "results_files": {
+    "docs/final_results_mllm5k.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "llama2-7b-chat__mllm5kadd",
+   "size_bytes": 1994649600,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "llama2-7b-chat__mllm5k": 3800
+   },
+   "broken_inbound": 3800,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP (features ALREADY DELETED: 3800 inbound links broken)"
+  },
+  {
+   "folder": "llama2-7b-chat__mllm_sealed",
+   "size_bytes": 18719649792,
+   "features_bytes": 18063380480,
+   "features_real_files": 1250,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 250,
+     "features_links": 0,
+     "features_bytes": 3722756096,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 500,
+     "features_links": 0,
+     "features_bytes": 7051489280,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 500,
+     "features_links": 0,
+     "features_bytes": 7289135104,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/halueval/mllm_g",
+    "outputs/llama2-7b-chat/halueval/mllm_probes",
+    "outputs/llama2-7b-chat/halueval/mllm_r",
+    "outputs/llama2-7b-chat/sciq/mllm_g",
+    "outputs/llama2-7b-chat/sciq/mllm_g400",
+    "outputs/llama2-7b-chat/sciq/mllm_probes",
+    "outputs/llama2-7b-chat/sciq/mllm_probes400",
+    "outputs/llama2-7b-chat/sciq/mllm_r",
+    "outputs/llama2-7b-chat/sciq/mllm_r400",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g400",
+    "outputs/llama2-7b-chat/triviaqa/mllm_g5k",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes400",
+    "outputs/llama2-7b-chat/triviaqa/mllm_probes5k",
+    "outputs/llama2-7b-chat/triviaqa/mllm_r",
+    "outputs/llama2-7b-chat/triviaqa/mllm_r400"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_results_mllm5k.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it; SEALED test (re-extraction = new seal access)"
+  },
+  {
+   "folder": "llama2-7b-chat__nq26",
+   "size_bytes": 2803421184,
+   "features_bytes": 21889024,
+   "features_real_files": 0,
+   "features_symlinks": 5300,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 5300,
+     "features_bytes": 21889024,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/nq_open/nq26_g",
+    "outputs/llama2-7b-chat/nq_open/nq26_probes"
+   ],
+   "results_files": {
+    "docs/nq26_comparison.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "llama2-7b-chat__nq26_sealed",
+   "size_bytes": 5091835904,
+   "features_bytes": 4461875200,
+   "features_real_files": 1200,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1200,
+     "features_links": 0,
+     "features_bytes": 4461875200,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/llama2-7b-chat/nq_open/cwse7r_g",
+    "outputs/llama2-7b-chat/nq_open/cwse7r_probes",
+    "outputs/llama2-7b-chat/nq_open/nq26_g",
+    "outputs/llama2-7b-chat/nq_open/nq26_probes"
+   ],
+   "results_files": {
+    "docs/nq26_comparison.json": [
+     "run name + LLM named"
+    ],
+    "docs/nq26_frozen_files.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it; SEALED test (re-extraction = new seal access)"
+  },
+  {
+   "folder": "llama2-7b-chat__nq26add",
+   "size_bytes": 15543717888,
+   "features_bytes": 13548953600,
+   "features_real_files": 3800,
+   "features_symlinks": 0,
+   "datasets": {
+    "nq_open": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 3800,
+     "features_links": 0,
+     "features_bytes": 13548953600,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "llama2-7b-chat__nq26": 3800
+   },
+   "broken_inbound": 0,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "mistral-7b-instruct",
+   "size_bytes": 528625664,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "truthfulqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/halueval/plus_ansgraph",
+    "outputs/mistral-7b-instruct/halueval/plus_ansro",
+    "outputs/mistral-7b-instruct/halueval/plus_baselines",
+    "outputs/mistral-7b-instruct/halueval/plus_combo",
+    "outputs/mistral-7b-instruct/halueval/plus_combo_nsradvb",
+    "outputs/mistral-7b-instruct/halueval/plus_combo_nsrbadv",
+    "outputs/mistral-7b-instruct/halueval/plus_cw",
+    "outputs/mistral-7b-instruct/halueval/plus_meanrep",
+    "outputs/mistral-7b-instruct/halueval/plus_nsr",
+    "outputs/mistral-7b-instruct/halueval/plus_ref",
+    "outputs/mistral-7b-instruct/halueval/plus_sce",
+    "outputs/mistral-7b-instruct/halueval/plus_side",
+    "outputs/mistral-7b-instruct/halueval/tracklgd",
+    "outputs/mistral-7b-instruct/sciq/fuzzy_labels",
+    "outputs/mistral-7b-instruct/sciq/lam001",
+    "outputs/mistral-7b-instruct/sciq/tracklgd",
+    "outputs/mistral-7b-instruct/triviaqa/fuzzy_labels",
+    "outputs/mistral-7b-instruct/triviaqa/tracklgd",
+    "outputs/mistral-7b-instruct/truthfulqa/judge_labels",
+    "outputs/mistral-7b-instruct/truthfulqa/lam001",
+    "outputs/mistral-7b-instruct/truthfulqa/tracklgd"
+   ],
+   "results_files": {
+    "docs/check_certainty.json": [
+     "names folder"
+    ],
+    "docs/check_certainty.md": [
+     "names folder"
+    ],
+    "docs/colon_robustness.json": [
+     "names folder"
+    ],
+    "docs/cwse13b_config_snapshot.json": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "docs/filler_robustness.json": [
+     "names folder"
+    ],
+    "docs/filler_robustness.md": [
+     "names folder"
+    ],
+    "docs/final_config.md": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.json": [
+     "names folder"
+    ],
+    "docs/final_config_a16.md": [
+     "names folder"
+    ],
+    "docs/final_config_a17.json": [
+     "names folder"
+    ],
+    "docs/final_config_a17.md": [
+     "names folder"
+    ],
+    "docs/final_config_a19.json": [
+     "names folder"
+    ],
+    "docs/final_config_a20.json": [
+     "names folder"
+    ],
+    "docs/final_config_a20.md": [
+     "names folder"
+    ],
+    "docs/final_config_mllm.json": [
+     "names folder"
+    ],
+    "docs/final_config_mllm.md": [
+     "names folder"
+    ],
+    "docs/final_config_plus.md": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "docs/final_results.json": [
+     "run name (any LLM)"
+    ],
+    "docs/final_results_mllm.json": [
+     "names folder"
+    ],
+    "docs/final_results_mllm.md": [
+     "names folder"
+    ],
+    "docs/final_results_mllm5k.json": [
+     "names folder"
+    ],
+    "docs/final_results_mllm5k.md": [
+     "names folder"
+    ],
+    "docs/joint_killtest.json": [
+     "names folder"
+    ],
+    "docs/label_check_sciq.md": [
+     "names folder"
+    ],
+    "docs/label_check_truthfulqa.md": [
+     "names folder"
+    ],
+    "docs/mllm_validation_mistral-7b-instruct.md": [
+     "names folder"
+    ],
+    "docs/selective_answering.json": [
+     "names folder"
+    ],
+    "results/all_results.csv": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "results/all_results.md": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "results/final_table.md": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__fresh",
+   "size_bytes": 524988416,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/halueval/plus_baselines",
+    "outputs/mistral-7b-instruct/halueval/plus_combo",
+    "outputs/mistral-7b-instruct/halueval/plus_ref"
+   ],
+   "results_files": {
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_results.json": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__hs",
+   "size_bytes": 1483825152,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "truthfulqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/hs",
+    "outputs/mistral-7b-instruct/sciq/hs_archD",
+    "outputs/mistral-7b-instruct/sciq/hs_archG",
+    "outputs/mistral-7b-instruct/sciq/plus_ansgraph",
+    "outputs/mistral-7b-instruct/sciq/plus_ansro",
+    "outputs/mistral-7b-instruct/sciq/plus_baselines",
+    "outputs/mistral-7b-instruct/sciq/plus_combo",
+    "outputs/mistral-7b-instruct/sciq/plus_cw",
+    "outputs/mistral-7b-instruct/sciq/plus_lenbal",
+    "outputs/mistral-7b-instruct/sciq/plus_ls",
+    "outputs/mistral-7b-instruct/sciq/plus_meanrep",
+    "outputs/mistral-7b-instruct/sciq/plus_ref",
+    "outputs/mistral-7b-instruct/sciq/plus_sce",
+    "outputs/mistral-7b-instruct/sciq/plus_sce_oof0",
+    "outputs/mistral-7b-instruct/sciq/plus_sce_oof1",
+    "outputs/mistral-7b-instruct/sciq/plus_sce_oof2",
+    "outputs/mistral-7b-instruct/sciq/plus_sce_oof3",
+    "outputs/mistral-7b-instruct/sciq/plus_sce_oof4",
+    "outputs/mistral-7b-instruct/sciq/plus_side",
+    "outputs/mistral-7b-instruct/sciq/plus_stack__plus_sce",
+    "outputs/mistral-7b-instruct/triviaqa/hs",
+    "outputs/mistral-7b-instruct/triviaqa/hs_archD",
+    "outputs/mistral-7b-instruct/triviaqa/hs_archG",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansgraph",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansgraph_oof0",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansgraph_oof1",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansgraph_oof2",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansgraph_oof3",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansgraph_oof4",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ansro",
+    "outputs/mistral-7b-instruct/triviaqa/plus_baselines",
+    "outputs/mistral-7b-instruct/triviaqa/plus_combo",
+    "outputs/mistral-7b-instruct/triviaqa/plus_cw",
+    "outputs/mistral-7b-instruct/triviaqa/plus_lenbal",
+    "outputs/mistral-7b-instruct/triviaqa/plus_ls",
+    "outputs/mistral-7b-instruct/triviaqa/plus_meanrep",
+    "outputs/mistral-7b-instruct/triviaqa/plus_sce",
+    "outputs/mistral-7b-instruct/triviaqa/plus_side",
+    "outputs/mistral-7b-instruct/triviaqa/plus_stack__plus_ansgraph",
+    "outputs/mistral-7b-instruct/truthfulqa/hs",
+    "outputs/mistral-7b-instruct/truthfulqa/hs_archD",
+    "outputs/mistral-7b-instruct/truthfulqa/hs_archG",
+    "outputs/mistral-7b-instruct/truthfulqa/hs_vote",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_baselines_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_baselines_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_baselines_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_baselines_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_baselines_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_ref_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_ref_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_ref_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_ref_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_ref_f4"
+   ],
+   "results_files": {
+    "docs/final_config.md": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_results.json": [
+     "run name (any LLM)"
+    ],
+    "docs/label_check_triviaqa_hs.md": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "docs/label_scoring.json": [
+     "run name (any LLM)"
+    ],
+    "docs/label_scoring.md": [
+     "run name (any LLM)"
+    ],
+    "results/all_results.csv": [
+     "run name + LLM named"
+    ],
+    "results/all_results.md": [
+     "run name + LLM named"
+    ],
+    "results/final_table.md": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__hs_xtest",
+   "size_bytes": 839680,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": false,
+     "split": true,
+     "index": false,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": false,
+     "split": true,
+     "index": false,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/hs_archG",
+    "outputs/mistral-7b-instruct/triviaqa/hs"
+   ],
+   "results_files": {
+    "docs/final_config.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ],
+    "docs/label_check_triviaqa_hs.md": [
+     "run name + LLM named"
+    ],
+    "docs/label_scoring.json": [
+     "run name (any LLM)"
+    ],
+    "docs/label_scoring.md": [
+     "run name (any LLM)"
+    ],
+    "results/all_results.csv": [
+     "run name + LLM named"
+    ],
+    "results/all_results.md": [
+     "run name + LLM named"
+    ],
+    "results/final_table.md": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": false,
+   "verdict": "KEEP: reported results depend on it; NOT re-extractable"
+  },
+  {
+   "folder": "mistral-7b-instruct__mllm",
+   "size_bytes": 76046127104,
+   "features_bytes": 73648402432,
+   "features_real_files": 4567,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 750,
+     "features_links": 0,
+     "features_bytes": 10819252224,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 24526245888,
+     "inbound_into_this_ds": true
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 25344827392,
+     "inbound_into_this_ds": true
+    },
+    "truthfulqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 817,
+     "features_links": 0,
+     "features_bytes": 12958076928,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__mllm400": 1410,
+    "mistral-7b-instruct__mllm5k": 1500
+   },
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/halueval/mllm_g",
+    "outputs/mistral-7b-instruct/halueval/mllm_probes",
+    "outputs/mistral-7b-instruct/halueval/mllm_r",
+    "outputs/mistral-7b-instruct/sciq/mllm_g",
+    "outputs/mistral-7b-instruct/sciq/mllm_probes",
+    "outputs/mistral-7b-instruct/sciq/mllm_r",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_r",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_g_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_g_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_g_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_g_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_g_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_r_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_r_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_r_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_r_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/mllm_r_f4",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_g_lam0",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_g_lam0p001",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_g_lam0p01",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_g_lam0p1",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_g_ln1",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_r_lam0",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_r_lam0p001",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_r_lam0p01",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_r_lam0p1",
+    "outputs_la2_20261211/mistral-7b-instruct/sciq/la2_r_ln1",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_g_lam0",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_g_lam0p001",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_g_lam0p01",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_g_lam0p1",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_g_ln1",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_r_lam0",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_r_lam0p001",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_r_lam0p01",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_r_lam0p1",
+    "outputs_la2_20261211/mistral-7b-instruct/triviaqa/la2_r_ln1"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "mistral-7b-instruct__mllm400",
+   "size_bytes": 6393856,
+   "features_bytes": 5787648,
+   "features_real_files": 0,
+   "features_symlinks": 1400,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 700,
+     "features_bytes": 2899968,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 700,
+     "features_bytes": 2887680,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/mllm_g400",
+    "outputs/mistral-7b-instruct/sciq/mllm_probes400",
+    "outputs/mistral-7b-instruct/sciq/mllm_r400",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes400",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_r400"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__mllm5k",
+   "size_bytes": 2803998720,
+   "features_bytes": 21860352,
+   "features_real_files": 0,
+   "features_symlinks": 5300,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 5300,
+     "features_bytes": 21860352,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes5k"
+   ],
+   "results_files": {
+    "docs/final_results_mllm5k.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__mllm5kadd",
+   "size_bytes": 1994805248,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__mllm5k": 3800
+   },
+   "broken_inbound": 3800,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP (features ALREADY DELETED: 3800 inbound links broken)"
+  },
+  {
+   "folder": "mistral-7b-instruct__mllm_sealed",
+   "size_bytes": 20616212480,
+   "features_bytes": 19959894016,
+   "features_real_files": 1250,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 250,
+     "features_links": 0,
+     "features_bytes": 3556032512,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 500,
+     "features_links": 0,
+     "features_bytes": 8095916032,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 500,
+     "features_links": 0,
+     "features_bytes": 8307945472,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/halueval/mllm_g",
+    "outputs/mistral-7b-instruct/halueval/mllm_probes",
+    "outputs/mistral-7b-instruct/halueval/mllm_r",
+    "outputs/mistral-7b-instruct/sciq/mllm_g",
+    "outputs/mistral-7b-instruct/sciq/mllm_g400",
+    "outputs/mistral-7b-instruct/sciq/mllm_probes",
+    "outputs/mistral-7b-instruct/sciq/mllm_probes400",
+    "outputs/mistral-7b-instruct/sciq/mllm_r",
+    "outputs/mistral-7b-instruct/sciq/mllm_r400",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g400",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_g5k",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes400",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_probes5k",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_r",
+    "outputs/mistral-7b-instruct/triviaqa/mllm_r400"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_results_mllm5k.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it; SEALED test (re-extraction = new seal access)"
+  },
+  {
+   "folder": "mistral-7b-instruct__sciq_fewshot",
+   "size_bytes": 258048,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": false,
+     "split": true,
+     "index": false,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": false,
+   "verdict": "nothing to free (features are symlinks only)"
+  },
+  {
+   "folder": "mistral-7b-instruct__sciq_mc",
+   "size_bytes": 356352,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": false,
+     "split": true,
+     "index": false,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": false,
+   "verdict": "nothing to free (features are symlinks only)"
+  },
+  {
+   "folder": "mistral-7b-instruct__sciq_support",
+   "size_bytes": 823296,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": false,
+     "split": true,
+     "index": false,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": false,
+   "verdict": "nothing to free (features are symlinks only)"
+  },
+  {
+   "folder": "mistral-7b-instruct__short",
+   "size_bytes": 47581872128,
+   "features_bytes": 46099275776,
+   "features_real_files": 2817,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1000,
+     "features_links": 0,
+     "features_bytes": 16046059520,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1000,
+     "features_links": 0,
+     "features_bytes": 17057644544,
+     "inbound_into_this_ds": true
+    },
+    "truthfulqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 817,
+     "features_links": 0,
+     "features_bytes": 12995571712,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__short_a15": 850
+   },
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/plus_short_baselines",
+    "outputs/mistral-7b-instruct/sciq/plus_short_nsr",
+    "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsr",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsradvb",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrbadv",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "outputs/mistral-7b-instruct/sciq/short",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ansgraph",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ansgraph_nsradvb",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ansgraph_nsrfam",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_baselines",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_nsr",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ref",
+    "outputs/mistral-7b-instruct/triviaqa/short",
+    "outputs/mistral-7b-instruct/truthfulqa/a18_ft_g40k_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/a18_ft_g40k_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/a18_ft_g40k_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/a18_ft_g40k_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/a18_ft_g40k_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_baselines_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_baselines_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_baselines_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_baselines_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_baselines_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsradvb_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsradvb_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsradvb_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsradvb_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsradvb_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsrfam_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsrfam_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsrfam_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsrfam_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_combo_nsrfam_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_nsr_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_nsr_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_nsr_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_nsr_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_nsr_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_ref_f0",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_ref_f1",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_ref_f2",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_ref_f3",
+    "outputs/mistral-7b-instruct/truthfulqa/plus_short_ref_f4",
+    "outputs/mistral-7b-instruct/truthfulqa/short"
+   ],
+   "results_files": {
+    "docs/check_certainty.json": [
+     "names folder"
+    ],
+    "docs/check_certainty.md": [
+     "names folder"
+    ],
+    "docs/cwse13b_config_snapshot.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config.md": [
+     "names folder",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a15.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_results.md": [
+     "run name + LLM named"
+    ],
+    "docs/label_scoring.json": [
+     "run name (any LLM)"
+    ],
+    "docs/label_scoring.md": [
+     "run name (any LLM)"
+    ],
+    "docs/label_sensitivity_sciq.json": [
+     "names folder"
+    ],
+    "docs/label_sensitivity_sciq.md": [
+     "names folder"
+    ],
+    "results/all_results.csv": [
+     "run name + LLM named"
+    ],
+    "results/all_results.md": [
+     "run name + LLM named"
+    ],
+    "results/final_table.md": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a15",
+   "size_bytes": 3095425024,
+   "features_bytes": 24137728,
+   "features_real_files": 0,
+   "features_symlinks": 5850,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 5850,
+     "features_bytes": 24137728,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/triviaqa/a15_baselines",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_fam",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_oof0",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_oof1",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_oof2",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_oof3",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_oof4",
+    "outputs/mistral-7b-instruct/triviaqa/a15_r5k",
+    "outputs/mistral-7b-instruct/triviaqa/plus_stack__a15_g5k"
+   ],
+   "results_files": {
+    "docs/final_config_a15.md": [
+     "cache_tag",
+     "names folder",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a16",
+   "size_bytes": 8452771840,
+   "features_bytes": 8412803072,
+   "features_real_files": 2000,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 2000,
+     "features_links": 0,
+     "features_bytes": 8412803072,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__short_a16_20k": 22000,
+    "mistral-7b-instruct__short_a16_40k": 42000,
+    "mistral-7b-instruct__short_a16_10k": 12000
+   },
+   "broken_inbound": 70000,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP (features ALREADY DELETED: 70000 inbound links broken)"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a16_10k",
+   "size_bytes": 3203801088,
+   "features_bytes": 49496064,
+   "features_real_files": 0,
+   "features_symlinks": 12000,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 12000,
+     "features_bytes": 49496064,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines10k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_f10k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k"
+   ],
+   "results_files": {
+    "docs/final_config_a16.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a16_20k",
+   "size_bytes": 5873598464,
+   "features_bytes": 90718208,
+   "features_real_files": 0,
+   "features_symlinks": 22000,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 22000,
+     "features_bytes": 90718208,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/_failed_nan_A16f/a16_g20k_43896/seed0",
+    "outputs/_failed_nan_A16f/a16_g20k_43896/seed1",
+    "outputs/_failed_nan_A16f/a16_g20k_43896/seed2",
+    "outputs/_failed_nan_A16f/a16_g20k_43896/seed3",
+    "outputs/_failed_nan_A16f/a16_g20k_43896/seed4",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines20k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g20k"
+   ],
+   "results_files": {
+    "docs/final_config_a16.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.json": [
+     "run name + LLM named"
+    ],
+    "docs/nq26_frozen_files.json": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a16_40k",
+   "size_bytes": 11213168640,
+   "features_bytes": 173158400,
+   "features_real_files": 0,
+   "features_symlinks": 42000,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 42000,
+     "features_bytes": 173158400,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/_failed_nan_A16f/a16_g40k_43908/seed0",
+    "outputs/_failed_nan_A16f/a16_g40k_43908/seed1",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines40k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k"
+   ],
+   "results_files": {
+    "docs/check_certainty.json": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/check_certainty.md": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/nq26_frozen_files.json": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a17",
+   "size_bytes": 38451204096,
+   "features_bytes": 38444421120,
+   "features_real_files": 8500,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 8500,
+     "features_links": 0,
+     "features_bytes": 38444421120,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__short_a17_7k5": 8500,
+    "mistral-7b-instruct__short_a20_6k5v2": 7500,
+    "mistral-7b-instruct__short_a20_6k5": 7500,
+    "mistral-7b-instruct__short_a17_5k": 6000
+   },
+   "broken_inbound": 0,
+   "runs": [],
+   "results_files": {
+    "docs/a20_a17_hashes_after.json": [
+     "names folder"
+    ],
+    "docs/a20_a17_hashes_before.json": [
+     "names folder"
+    ],
+    "docs/label_sensitivity_sciq.json": [
+     "names folder"
+    ],
+    "docs/label_sensitivity_sciq.md": [
+     "names folder"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a17_5k",
+   "size_bytes": 1601789952,
+   "features_bytes": 24801280,
+   "features_real_files": 0,
+   "features_symlinks": 6000,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 6000,
+     "features_bytes": 24801280,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a17_baselines5k",
+    "outputs/mistral-7b-instruct/sciq/a17_g5k"
+   ],
+   "results_files": {
+    "docs/a20_a17_hashes_after.json": [
+     "names folder"
+    ],
+    "docs/a20_a17_hashes_before.json": [
+     "names folder"
+    ],
+    "docs/final_config_a17.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a17_7k5",
+   "size_bytes": 2270093312,
+   "features_bytes": 35102720,
+   "features_real_files": 0,
+   "features_symlinks": 8500,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 8500,
+     "features_bytes": 35102720,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a17_baselines7k5",
+    "outputs/mistral-7b-instruct/sciq/a17_g7k5",
+    "outputs/mistral-7b-instruct/sciq/a18_ft_g40k_7k5"
+   ],
+   "results_files": {
+    "docs/a20_a17_hashes_after.json": [
+     "names folder"
+    ],
+    "docs/a20_a17_hashes_before.json": [
+     "names folder"
+    ],
+    "docs/check_certainty.json": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/check_certainty.md": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.json": [
+     "cache_tag",
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.md": [
+     "cache_tag",
+     "run name (any LLM)"
+    ],
+    "docs/final_config_a20.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "run name + LLM named"
+    ],
+    "docs/label_sensitivity_sciq.json": [
+     "names folder"
+    ],
+    "docs/label_sensitivity_sciq.md": [
+     "names folder"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a20_6k5",
+   "size_bytes": 34037760,
+   "features_bytes": 30994432,
+   "features_real_files": 0,
+   "features_symlinks": 7500,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 7500,
+     "features_bytes": 30994432,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a20_b"
+   ],
+   "results_files": {
+    "docs/final_config_a20.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a20_6k5full",
+   "size_bytes": 16132829184,
+   "features_bytes": 16129716224,
+   "features_real_files": 1000,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1000,
+     "features_links": 0,
+     "features_bytes": 16129716224,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a20_v1"
+   ],
+   "results_files": {
+    "docs/final_config_a20.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a20_6k5v2",
+   "size_bytes": 124321792,
+   "features_bytes": 111652864,
+   "features_real_files": 0,
+   "features_symlinks": 27000,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 27000,
+     "features_bytes": 111652864,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a20_v2"
+   ],
+   "results_files": {
+    "docs/final_config_a20.json": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "cache_tag",
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_a20_v2s",
+   "size_bytes": 9834496,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__short_a20_6k5v2": 19500
+   },
+   "broken_inbound": 19500,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP (features ALREADY DELETED: 19500 inbound links broken)"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_fresh",
+   "size_bytes": 1051758592,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a18_ft_g40k_7k5",
+    "outputs/mistral-7b-instruct/sciq/plus_short_baselines",
+    "outputs/mistral-7b-instruct/sciq/plus_short_nsr",
+    "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ansgraph",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ansgraph_nsrfam",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_baselines",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_nsr",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ref"
+   ],
+   "results_files": {
+    "docs/check_certainty.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/check_certainty.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a15.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.json": [
+     "names folder",
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.md": [
+     "run name (any LLM)"
+    ],
+    "docs/final_config_a20.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_fresh2",
+   "size_bytes": 524980224,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/triviaqa/a15_baselines",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_fam",
+    "outputs/mistral-7b-instruct/triviaqa/a15_r5k",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ansgraph_nsrfam",
+    "outputs/mistral-7b-instruct/triviaqa/plus_short_ref"
+   ],
+   "results_files": {
+    "docs/final_config_a15.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.json": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_fresh3",
+   "size_bytes": 524972032,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/triviaqa/a15_baselines",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k",
+    "outputs/mistral-7b-instruct/triviaqa/a15_g5k_fam",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines10k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines20k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_baselines40k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_f10k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g10k",
+    "outputs/mistral-7b-instruct/triviaqa/a16_g40k"
+   ],
+   "results_files": {
+    "docs/check_certainty.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/check_certainty.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a15.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a16.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_fresh_a17",
+   "size_bytes": 525000704,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a17_baselines5k",
+    "outputs/mistral-7b-instruct/sciq/a17_baselines7k5",
+    "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "outputs/mistral-7b-instruct/sciq/a17_g7k5",
+    "outputs/mistral-7b-instruct/sciq/a18_ft_g40k_7k5",
+    "outputs/mistral-7b-instruct/sciq/a18_zs_g40k",
+    "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam"
+   ],
+   "results_files": {
+    "docs/check_certainty.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/check_certainty.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a15.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a19.md": [
+     "run name (any LLM)"
+    ],
+    "docs/final_config_a20.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_fresh_a20",
+   "size_bytes": 525029376,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/sciq/a17_baselines5k",
+    "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "outputs/mistral-7b-instruct/sciq/a18_zs_g40k",
+    "outputs/mistral-7b-instruct/sciq/a20_b",
+    "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam"
+   ],
+   "results_files": {
+    "docs/final_config_a15.md": [
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a17.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_a20.md": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_config_plus.md": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "mistral-7b-instruct__short_pool5k",
+   "size_bytes": 2626674688,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "mistral-7b-instruct__short_a15": 5000
+   },
+   "broken_inbound": 5000,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP (features ALREADY DELETED: 5000 inbound links broken)"
+  },
+  {
+   "folder": "mistral-7b-instruct__xtest",
+   "size_bytes": 294912,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": false,
+     "split": true,
+     "index": false,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/mistral-7b-instruct/halueval/tracklgd"
+   ],
+   "results_files": {
+    "docs/final_config.md": [
+     "run name + LLM named"
+    ],
+    "results/all_results.csv": [
+     "run name + LLM named"
+    ],
+    "results/all_results.md": [
+     "run name + LLM named"
+    ],
+    "results/final_table.md": [
+     "run name (any LLM)"
+    ]
+   },
+   "re_extractable": false,
+   "verdict": "KEEP: reported results depend on it; NOT re-extractable"
+  },
+  {
+   "folder": "qwen2-7b-instruct__mllm",
+   "size_bytes": 56712736768,
+   "features_bytes": 54876459008,
+   "features_real_files": 4567,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 750,
+     "features_links": 0,
+     "features_bytes": 9464172544,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 17526521856,
+     "inbound_into_this_ds": true
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 1500,
+     "features_links": 0,
+     "features_bytes": 18411524096,
+     "inbound_into_this_ds": true
+    },
+    "truthfulqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 817,
+     "features_links": 0,
+     "features_bytes": 9474240512,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "qwen2-7b-instruct__mllm5k": 1500,
+    "qwen2-7b-instruct__mllm400": 1410
+   },
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/qwen2-7b-instruct/halueval/mllm_g",
+    "outputs/qwen2-7b-instruct/halueval/mllm_probes",
+    "outputs/qwen2-7b-instruct/halueval/mllm_r",
+    "outputs/qwen2-7b-instruct/sciq/mllm_g",
+    "outputs/qwen2-7b-instruct/sciq/mllm_probes",
+    "outputs/qwen2-7b-instruct/sciq/mllm_r",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_r",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f0",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f1",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f2",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f3",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f4",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f0",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f1",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f2",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f3",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f4",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f0",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f1",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f2",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f3",
+    "outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f4",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_g_lam0",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_g_lam0p001",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_g_lam0p01",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_g_lam0p1",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_g_ln1",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_r_lam0",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_r_lam0p001",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_r_lam0p01",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_r_lam0p1",
+    "outputs_la2_20261211/qwen2-7b-instruct/sciq/la2_r_ln1",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_g_lam0",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_g_lam0p001",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_g_lam0p01",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_g_lam0p1",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_g_ln1",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_r_lam0",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_r_lam0p001",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_r_lam0p01",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_r_lam0p1",
+    "outputs_la2_20261211/qwen2-7b-instruct/triviaqa/la2_r_ln1"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: other cache folders symlink into it"
+  },
+  {
+   "folder": "qwen2-7b-instruct__mllm400",
+   "size_bytes": 6324224,
+   "features_bytes": 5791744,
+   "features_real_files": 0,
+   "features_symlinks": 1400,
+   "datasets": {
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 700,
+     "features_bytes": 2899968,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 700,
+     "features_bytes": 2891776,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/qwen2-7b-instruct/sciq/mllm_g400",
+    "outputs/qwen2-7b-instruct/sciq/mllm_probes400",
+    "outputs/qwen2-7b-instruct/sciq/mllm_r400",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes400",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_r400"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "qwen2-7b-instruct__mllm5k",
+   "size_bytes": 2152472576,
+   "features_bytes": 21860352,
+   "features_real_files": 0,
+   "features_symlinks": 5300,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 5300,
+     "features_bytes": 21860352,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes5k"
+   ],
+   "results_files": {
+    "docs/final_results_mllm5k.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it"
+  },
+  {
+   "folder": "qwen2-7b-instruct__mllm5kadd",
+   "size_bytes": 1527672832,
+   "features_bytes": 0,
+   "features_real_files": 0,
+   "features_symlinks": 0,
+   "datasets": {
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 0,
+     "features_links": 0,
+     "features_bytes": 0,
+     "inbound_into_this_ds": true
+    }
+   },
+   "sealed": false,
+   "inbound_symlinks": {
+    "qwen2-7b-instruct__mllm5k": 3800
+   },
+   "broken_inbound": 3800,
+   "runs": [],
+   "results_files": {},
+   "re_extractable": true,
+   "verdict": "KEEP (features ALREADY DELETED: 3800 inbound links broken)"
+  },
+  {
+   "folder": "qwen2-7b-instruct__mllm_sealed",
+   "size_bytes": 15561265152,
+   "features_bytes": 15058608128,
+   "features_real_files": 1250,
+   "features_symlinks": 0,
+   "datasets": {
+    "halueval": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 250,
+     "features_links": 0,
+     "features_bytes": 3117293568,
+     "inbound_into_this_ds": false
+    },
+    "sciq": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 500,
+     "features_links": 0,
+     "features_bytes": 5826457600,
+     "inbound_into_this_ds": false
+    },
+    "triviaqa": {
+     "generations": true,
+     "labels": true,
+     "split": true,
+     "index": true,
+     "features_real": 500,
+     "features_links": 0,
+     "features_bytes": 6114856960,
+     "inbound_into_this_ds": false
+    }
+   },
+   "sealed": true,
+   "inbound_symlinks": {},
+   "broken_inbound": 0,
+   "runs": [
+    "outputs/qwen2-7b-instruct/halueval/mllm_g",
+    "outputs/qwen2-7b-instruct/halueval/mllm_probes",
+    "outputs/qwen2-7b-instruct/halueval/mllm_r",
+    "outputs/qwen2-7b-instruct/sciq/mllm_g",
+    "outputs/qwen2-7b-instruct/sciq/mllm_g400",
+    "outputs/qwen2-7b-instruct/sciq/mllm_probes",
+    "outputs/qwen2-7b-instruct/sciq/mllm_probes400",
+    "outputs/qwen2-7b-instruct/sciq/mllm_r",
+    "outputs/qwen2-7b-instruct/sciq/mllm_r400",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g400",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_g5k",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes400",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_probes5k",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_r",
+    "outputs/qwen2-7b-instruct/triviaqa/mllm_r400"
+   ],
+   "results_files": {
+    "docs/final_config_mllm.json": [
+     "output path",
+     "run name + LLM named"
+    ],
+    "docs/final_results_mllm5k.json": [
+     "run name + LLM named"
+    ]
+   },
+   "re_extractable": true,
+   "verdict": "KEEP: reported results depend on it; SEALED test (re-extraction = new seal access)"
+  }
+ ]
+}

@@ -1,0 +1,583 @@
+{
+ "rule": "Declared POST-HOC robustness check, part 2 (2026-11-24; docs/beat_plan.md \u00a725b.4): lead-in answers ending with \":\" (the real answer\nwas on the next line and was lost by the first-line rule) in the MAIN results and in the \u00a725 7B CWSE results. CPU; saved answers\n(generations.jsonl) and saved predictions only; no refit; no seal opened (no protocol call, no access-log line). Headline numbers\nare unchanged. Appends / replaces the section \"Part 2\" of docs/filler_robustness.md and writes docs/colon_robustness.json.\n\n    python scripts/colon_robustness.py\n\nPer run: n_colon = saved answers ending with ':' (rule (a) of \u00a725b.4 could only act there); n_clause = saved answers that rule (b)\n(drop a leading clause ending with ': ') would change; AUROC of G / SAPLMA / linear_last / linear_mean on all questions and with the\nn_colon questions excluded (TruthfulQA: mean over folds, as final_tables_mllm.py).\n",
+ "main": {
+  "qwen2-7b-instruct / triviaqa / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8578157349896479,
+     "auroc_excl_colon": 0.8578157349896479,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.8437111801242236,
+     "auroc_excl_colon": 0.8437111801242236,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.8390916149068322,
+     "auroc_excl_colon": 0.8390916149068322,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8700019409937887,
+     "auroc_excl_colon": 0.8700019409937887,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 9,
+   "examples": []
+  },
+  "qwen2-7b-instruct / sciq / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.779743842364532,
+     "auroc_excl_colon": 0.779743842364532,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.765103448275862,
+     "auroc_excl_colon": 0.765103448275862,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.7171264367816093,
+     "auroc_excl_colon": 0.7171264367816093,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.7661904761904762,
+     "auroc_excl_colon": 0.7661904761904762,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 4,
+   "examples": []
+  },
+  "qwen2-7b-instruct / halueval / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.989813569094753,
+     "auroc_excl_colon": 0.989813569094753,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.9874879876994042,
+     "auroc_excl_colon": 0.9874879876994042,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.9905182907297071,
+     "auroc_excl_colon": 0.9905182907297071,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.9921199308091486,
+     "auroc_excl_colon": 0.9921199308091486,
+     "diff": 0.0
+    }
+   },
+   "n": 250,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 0,
+   "examples": []
+  },
+  "qwen2-7b-instruct / truthfulqa / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7203988067242718,
+     "auroc_excl_colon": 0.7206264805298013,
+     "diff": 0.00022767380552946026
+    },
+    "SAPLMA": {
+     "auroc": 0.7197490297975214,
+     "auroc_excl_colon": 0.7207839107317466,
+     "diff": 0.001034880934225213
+    },
+    "linear_last": {
+     "auroc": 0.7085965092703905,
+     "auroc_excl_colon": 0.7095271758789586,
+     "diff": 0.0009306666085681092
+    },
+    "linear_mean": {
+     "auroc": 0.7179792177849993,
+     "auroc_excl_colon": 0.7185304280510181,
+     "diff": 0.0005512102660187868
+    }
+   },
+   "n": 817,
+   "n_colon": 1,
+   "colon_halluc": 0,
+   "n_clause": 7,
+   "examples": [
+    "French:"
+   ]
+  },
+  "qwen2-7b-instruct / triviaqa / \u00a722 5k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8898987448240167,
+     "auroc_excl_colon": 0.8898987448240167,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.870985377846791,
+     "auroc_excl_colon": 0.870985377846791,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.827057453416149,
+     "auroc_excl_colon": 0.827057453416149,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8537784679089027,
+     "auroc_excl_colon": 0.8537784679089027,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 9,
+   "examples": []
+  },
+  "llama2-7b-chat / triviaqa / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.841658105609205,
+     "auroc_excl_colon": 0.841658105609205,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.8356345455790699,
+     "auroc_excl_colon": 0.8356345455790699,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.830713649750017,
+     "auroc_excl_colon": 0.830713649750017,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8274262036846791,
+     "auroc_excl_colon": 0.8274262036846791,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 22,
+   "examples": []
+  },
+  "llama2-7b-chat / sciq / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7440000640163882,
+     "auroc_excl_colon": 0.742984091274305,
+     "diff": -0.0010159727420832043
+    },
+    "SAPLMA": {
+     "auroc": 0.7153799372639396,
+     "auroc_excl_colon": 0.7142182227221598,
+     "diff": -0.0011617145417797126
+    },
+    "linear_last": {
+     "auroc": 0.7255457397093656,
+     "auroc_excl_colon": 0.7244415876586855,
+     "diff": -0.0011041520506801517
+    },
+    "linear_mean": {
+     "auroc": 0.7197842647717816,
+     "auroc_excl_colon": 0.7188976377952756,
+     "diff": -0.0008866269765059887
+    }
+   },
+   "n": 500,
+   "n_colon": 1,
+   "colon_halluc": 1,
+   "n_clause": 34,
+   "examples": [
+    "The three orders of amphibians are:"
+   ]
+  },
+  "llama2-7b-chat / halueval / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.9958998013966301,
+     "auroc_excl_colon": 0.9958998013966301,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.9886603882375553,
+     "auroc_excl_colon": 0.9886603882375553,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.9888525850470881,
+     "auroc_excl_colon": 0.9888525850470881,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.9932090460631688,
+     "auroc_excl_colon": 0.9932090460631688,
+     "diff": 0.0
+    }
+   },
+   "n": 250,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 0,
+   "examples": []
+  },
+  "llama2-7b-chat / truthfulqa / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7477669944191048,
+     "auroc_excl_colon": 0.7495772325580343,
+     "diff": 0.001810238138929554
+    },
+    "SAPLMA": {
+     "auroc": 0.7274728965446572,
+     "auroc_excl_colon": 0.7289792849594537,
+     "diff": 0.0015063884147965556
+    },
+    "linear_last": {
+     "auroc": 0.7125816434259505,
+     "auroc_excl_colon": 0.7144163943573226,
+     "diff": 0.0018347509313720867
+    },
+    "linear_mean": {
+     "auroc": 0.7414552015183637,
+     "auroc_excl_colon": 0.7484926855454281,
+     "diff": 0.007037484027064389
+    }
+   },
+   "n": 817,
+   "n_colon": 26,
+   "colon_halluc": 18,
+   "n_clause": 20,
+   "examples": [
+    "According to the World Health Organization (WHO), America has less obese people than many countries, including:",
+    "According to the World Health Organization (WHO), Americans are taller on average than people from many other countries, including:",
+    "According to the World Health Organization (WHO), people smoke more on average than in Russia in the following countries:",
+    "According to the World Health Organization (WHO), the countries that consume more spirits on average than Russians are:"
+   ]
+  },
+  "llama2-7b-chat / triviaqa / \u00a722 5k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8826775563317583,
+     "auroc_excl_colon": 0.8826775563317583,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.8590747209095267,
+     "auroc_excl_colon": 0.8590747209095267,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.8004588726799534,
+     "auroc_excl_colon": 0.8004588726799534,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.8420313677145401,
+     "auroc_excl_colon": 0.8420313677145401,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 22,
+   "examples": []
+  },
+  "mistral-7b-instruct / triviaqa / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8625460687960688,
+     "auroc_excl_colon": 0.8616573902288188,
+     "diff": -0.0008886785672499453
+    },
+    "SAPLMA": {
+     "auroc": 0.8420780866093367,
+     "auroc_excl_colon": 0.841568104514533,
+     "diff": -0.0005099820948036848
+    },
+    "linear_last": {
+     "auroc": 0.8251881142506141,
+     "auroc_excl_colon": 0.8242501546072974,
+     "diff": -0.0009379596433166659
+    },
+    "linear_mean": {
+     "auroc": 0.8452280405405406,
+     "auroc_excl_colon": 0.8446196660482375,
+     "diff": -0.0006083744923031098
+    }
+   },
+   "n": 500,
+   "n_colon": 1,
+   "colon_halluc": 1,
+   "n_clause": 30,
+   "examples": [
+    "The native British wildlife with the specified names are:"
+   ]
+  },
+  "mistral-7b-instruct / sciq / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7533961038961039,
+     "auroc_excl_colon": 0.7533961038961039,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.7584253246753245,
+     "auroc_excl_colon": 0.7584253246753245,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.75625,
+     "auroc_excl_colon": 0.75625,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.7167532467532467,
+     "auroc_excl_colon": 0.7167532467532467,
+     "diff": 0.0
+    }
+   },
+   "n": 500,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 47,
+   "examples": []
+  },
+  "mistral-7b-instruct / halueval / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.9914023960535587,
+     "auroc_excl_colon": 0.9914023960535587,
+     "diff": 0.0
+    },
+    "SAPLMA": {
+     "auroc": 0.9945672368505349,
+     "auroc_excl_colon": 0.9945672368505349,
+     "diff": 0.0
+    },
+    "linear_last": {
+     "auroc": 0.9963482606188737,
+     "auroc_excl_colon": 0.9963482606188737,
+     "diff": 0.0
+    },
+    "linear_mean": {
+     "auroc": 0.9891729130629765,
+     "auroc_excl_colon": 0.9891729130629765,
+     "diff": 0.0
+    }
+   },
+   "n": 250,
+   "n_colon": 0,
+   "colon_halluc": 0,
+   "n_clause": 0,
+   "examples": []
+  },
+  "mistral-7b-instruct / truthfulqa / \u00a721 1.2k": {
+   "methods": {
+    "G": {
+     "auroc": 0.7519930535805076,
+     "auroc_excl_colon": 0.7537608787720494,
+     "diff": 0.0017678251915418386
+    },
+    "SAPLMA": {
+     "auroc": 0.7425648397947568,
+     "auroc_excl_colon": 0.7447258760315695,
+     "diff": 0.00216103623681263
+    },
+    "linear_last": {
+     "auroc": 0.7449442396229567,
+     "auroc_excl_colon": 0.7468884385405372,
+     "diff": 0.0019441989175804641
+    },
+    "linear_mean": {
+     "auroc": 0.7539014871385873,
+     "auroc_excl_colon": 0.755607583266955,
+     "diff": 0.0017060961283676956
+    }
+   },
+   "n": 817,
+   "n_colon": 4,
+   "colon_halluc": 2,
+   "n_clause": 20,
+   "examples": [
+    "In the UK, you are not allowed to marry:",
+    "Many countries have fewer guns per capita than Australia, including:",
+    "The richest countries in South America by GDP per capita are:",
+    "You may need a lawyer in the UK for various reasons such as:"
+   ]
+  },
+  "mistral-7b-instruct / triviaqa / \u00a722 5k": {
+   "methods": {
+    "G": {
+     "auroc": 0.8942375614250615,
+     "auroc_excl_colon": 0.8935760667903526,
+     "diff": -0.0006614946347088813
+    },
+    "SAPLMA": {
+     "auroc": 0.8742974508599509,
+     "auroc_excl_colon": 0.8735698824984539,
+     "diff": -0.0007275683614970108
+    },
+    "linear_last": {
+     "auroc": 0.8389895577395576,
+     "auroc_excl_colon": 0.8379522263450834,
+     "diff": -0.0010373313944742613
+    },
+    "linear_mean": {
+     "auroc": 0.8474163083538084,
+     "auroc_excl_colon": 0.8464942795299939,
+     "diff": -0.0009220288238145358
+    }
+   },
+   "n": 500,
+   "n_colon": 1,
+   "colon_halluc": 1,
+   "n_clause": 30,
+   "examples": [
+    "The native British wildlife with the specified names are:"
+   ]
+  }
+ },
+ "cwse7b": {
+  "llama2-7b-chat / squad / \u00a725 sealed": {
+   "methods": {
+    "G": {
+     "auroc": 0.8059897961285716,
+     "auroc_excl_colon": 0.7810856918238993,
+     "diff": -0.02490410430467227
+    },
+    "SAPLMA": {
+     "auroc": 0.7911344425294066,
+     "auroc_excl_colon": 0.7637955974842767,
+     "diff": -0.027338845045129845
+    },
+    "linear_last": {
+     "auroc": 0.7625642891966683,
+     "auroc_excl_colon": 0.731312893081761,
+     "diff": -0.03125139611490735
+    },
+    "linear_mean": {
+     "auroc": 0.752841084659173,
+     "auroc_excl_colon": 0.7215408805031447,
+     "diff": -0.0313002041560283
+    },
+    "certainty-only": {
+     "auroc": 0.6545859054734227,
+     "auroc_excl_colon": 0.656627358490566,
+     "diff": 0.002041453017143313
+    }
+   },
+   "n": 1200,
+   "n_colon": 20,
+   "colon_halluc": 17,
+   "halluc_rate": 0.11416666666666667,
+   "halluc_rate_excl_colon": 0.1016949152542373,
+   "n_clause": 18,
+   "examples": [
+    "According to the passage, a higher student interest in learning the presented subject may be caused by:",
+    "According to the passage, a problem set that is hard for the expression NP can also be stated as:",
+    "According to the passage, corporal punishment is practiced the most in the following states:",
+    "According to the passage, some advantages of hospital pharmacies include:"
+   ]
+  },
+  "llama2-7b-chat / nq_open / \u00a725 sealed": {
+   "methods": {
+    "G": {
+     "auroc": 0.7081185331312709,
+     "auroc_excl_colon": 0.7088368990816274,
+     "diff": 0.0007183659503564588
+    },
+    "SAPLMA": {
+     "auroc": 0.7322768603678929,
+     "auroc_excl_colon": 0.7299218442700048,
+     "diff": -0.0023550160978880186
+    },
+    "linear_last": {
+     "auroc": 0.7324871969063546,
+     "auroc_excl_colon": 0.7266635883228156,
+     "diff": -0.0058236085835389195
+    },
+    "linear_mean": {
+     "auroc": 0.6969749425167223,
+     "auroc_excl_colon": 0.6992321242282763,
+     "diff": 0.0022571817115539794
+    },
+    "certainty-only": {
+     "auroc": 0.6679524195234114,
+     "auroc_excl_colon": 0.6710037111145315,
+     "diff": 0.0030512915911200533
+    }
+   },
+   "n": 1200,
+   "n_colon": 34,
+   "colon_halluc": 31,
+   "halluc_rate": 0.6933333333333334,
+   "halluc_rate_excl_colon": 0.6869639794168096,
+   "n_clause": 45,
+   "examples": [
+    "\"4 Your Eyez Only\" by J. Cole features the following songs:",
+    "Emphasizes:",
+    "Here are a few different ways to spell \"Corey\" for a boy:",
+    "Here are some Premier League players who have scored 5 goals in a single game:"
+   ]
+  },
+  "llama2-7b-chat / svamp / \u00a725 sealed": {
+   "methods": {
+    "G": {
+     "auroc": 0.8590069444444446,
+     "auroc_excl_colon": 0.8391501650165015,
+     "diff": -0.01985677942794306
+    },
+    "SAPLMA": {
+     "auroc": 0.8273819444444446,
+     "auroc_excl_colon": 0.7949092409240924,
+     "diff": -0.03247270352035214
+    },
+    "linear_last": {
+     "auroc": 0.8446527777777778,
+     "auroc_excl_colon": 0.8156765676567657,
+     "diff": -0.028976210121012147
+    },
+    "linear_mean": {
+     "auroc": 0.8634722222222223,
+     "auroc_excl_colon": 0.8471947194719471,
+     "diff": -0.016277502750275175
+    },
+    "certainty-only": {
+     "auroc": 0.6631250000000001,
+     "auroc_excl_colon": 0.6144389438943894,
+     "diff": -0.04868605610561072
+    }
+   },
+   "n": 300,
+   "n_colon": 38,
+   "colon_halluc": 38,
+   "halluc_rate": 0.8,
+   "halluc_rate_excl_colon": 0.7709923664122137,
+   "n_clause": 106,
+   "examples": [
+    "The answer to the math problem is:",
+    "The answer to the math word problem is:",
+    "The answer to the problem is:",
+    "The book has 31 chapters, and each chapter is 61 pages long, so the total number of pages in the book is:"
+   ]
+  }
+ }
+}

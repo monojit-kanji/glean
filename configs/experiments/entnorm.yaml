@@ -1,0 +1,5 @@
+# lambda = 1 as in the paper, but H divided by ln(#nodes) so it lies in [0, 1]
+# (the paper does not say whether H is normalised).
+train:
+  run_name: entnorm
+  entropy_norm: log_nodes

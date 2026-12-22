@@ -1,0 +1,1752 @@
+{
+ "sample": "cache/mistral-7b-instruct__hs/triviaqa/generations.jsonl; random.Random(3102).sample of 100 train+val ids not used by any earlier manual sample",
+ "labelled_blind": null,
+ "criterion": null,
+ "labels": null,
+ "ambiguous": [],
+ "items": [
+  {
+   "id": "bb_1257",
+   "question": "A garboard is a range of planks on what?",
+   "answer": "A garboard is a range of planks on the bottom side of a boat, specifically the first row of planks above the keel.",
+   "gold": [
+    "Ship",
+    "🚢",
+    "-ship",
+    "Ships",
+    "Wooden ship",
+    "Ship or vessel",
+    "ships",
+    "wooden ship",
+    "ship",
+    "ship or vessel"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_1567",
+   "question": "At what fret are found the same notes as the open strings, but an octave higher, on a standard guitar?",
+   "answer": "The same notes as open strings, but an octave higher, can be found at the 12th fret.",
+   "gold": [
+    "12th",
+    "12",
+    "twelve"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_3148",
+   "question": "Sic Bo is a Chinese game of?",
+   "answer": "Dice. Sic Bo means \"precious dice\" in Chinese. It's a game of chance where three dice are rolled, and players bet on the outcome, such as specific numbers or combinations.",
+   "gold": [
+    "Dice",
+    "⚁",
+    "⚀",
+    "⚃",
+    "⚂",
+    "⚅",
+    "Game dice",
+    "Fullams",
+    "20-Sided Die",
+    "Roll of the dice",
+    "Fair die",
+    "Gaming dice"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_4629",
+   "question": "The official Astronomical length of a ('Julian') year is how many days?",
+   "answer": "The official astronomical length of a year, based on the tropical year (the time it takes Earth to complete one orbit around the Sun), is approximately 365.2425 days. This value is used in the calculation of the Gregorian calendar, which is the most widely used civil calendar today",
+   "gold": [
+    "365.25",
+    "three hundred and sixty-five point two five",
+    "three hundred and sixty five point two five",
+    "365 25"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_7687",
+   "question": "What technical word is given usually to the right-side odd-numbered page of a book?",
+   "answer": "The technical term for the right-side odd-numbered page in a book is called a verso page. However, it's important to note that in some contexts, especially when referring to the binding side of a page, the term recto is used for the right-side page, and verso",
+   "gold": [
+    "Recto",
+    "Verso and recto",
+    "RectoVerso",
+    "Recto and Verso",
+    "Recto-verso drawing",
+    "Recto and verso",
+    "Rectoverso",
+    "Recto pages",
+    "Recto verso",
+    "Recto-verso",
+    "Verso",
+    "Recto-Verso"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bb_951",
+   "question": "In what Eastern European country did violence arise against Uzbeks during 2010?",
+   "answer": "In Uzbekistan, ethnic violence broke out in Andijan in 2010, resulting in numerous deaths and injuries. However, it's important to note that the unrest was not limited to Uzbeks and involved various ethnic groups. The exact causes and circumstances of the violence are still a",
+   "gold": [
+    "Kyrgystan",
+    "Krygyzstan",
+    "Kirgiziya",
+    "Kirzighia",
+    "Khyrgyzstan",
+    "Khirgyzia",
+    "Kyrgyg",
+    "Kyrghizistan",
+    "Kyrzygystan",
+    "Kyrgyz Respublikasy",
+    "ISO 3166-1:KG",
+    "Kirgyzstan"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bt_2287",
+   "question": "In photography, what sort of lens enables a speedy transition from long shots to close-ups",
+   "answer": "A zoom lens allows for a quick transition from long shots to close-ups by adjusting the focal length in real time.",
+   "gold": [
+    "Zoom lens",
+    "Optical zoom",
+    "Zoom lenses",
+    "zoom lens",
+    "zoom lenses",
+    "optical zoom"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "bt_959",
+   "question": "Where does Dame Edna Everage come from in Australia",
+   "answer": "Dame Edna Everage is an Australian comedic character created and performed by Barry Humphries. She is from the fictional suburban town of Brighton-le-Sue in Melbourne, Victoria.",
+   "gold": [
+    "Moony Ponds",
+    "Moonee Ponds West Primary School",
+    "Moonee Ponds",
+    "Moonee Ponds, Victoria",
+    "moony ponds",
+    "moonee ponds west primary school",
+    "moonee ponds victoria",
+    "moonee ponds"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "dpql_381",
+   "question": "In the computer world what company is nicknamed Big Blue?",
+   "answer": "IBM (International Business Machines)",
+   "gold": [
+    "IBM",
+    "International Business Machines",
+    ".ibm",
+    "IBM Japan Ltd",
+    "IBM Canada Limited",
+    "IBM, Inc.",
+    "IBM Canada Ltd",
+    "IBM Danmark A/S",
+    "Tokyo Ohka Kogyo",
+    "IBM Corp.",
+    "International Business Machines Personal Computer",
+    "Big Blue"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "dpql_5066",
+   "question": "Which is the most southerly of the Shipping Forecast areas?",
+   "answer": "The most southerly of the Shipping Forecast areas is the Falklands.",
+   "gold": [
+    "Trafalgar",
+    "Trafalgar (disambiguation)",
+    "Trafalger",
+    "Tralfagar",
+    "Traflagar",
+    "trafalger",
+    "trafalgar",
+    "tralfagar",
+    "trafalgar disambiguation",
+    "traflagar"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "dpql_5290",
+   "question": "Which ethical cosmetics company opened its first store in Poole, Dorset in 1994?",
+   "answer": "Lush Cosmetics",
+   "gold": [
+    "Lush",
+    "Lush (disambiguation)",
+    "lush disambiguation",
+    "lush"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "dpql_590",
+   "question": "Which entertainer had a gospel minister character called Brother Lee Love?",
+   "answer": "Flip Wilson, a comedian, had a recurring character named Brother Lee Love on his variety show in the late 1960s and early 1970s. This gospel minister character often delivered humorous sermons.",
+   "gold": [
+    "Kenny Everett",
+    "Maurice Cole",
+    "Kenny Everet",
+    "kenny everett",
+    "maurice cole",
+    "kenny everet"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "dpql_6223",
+   "question": "Which city was formerly known as “Edo”?",
+   "answer": "Tokyo. The city of Tokyo was previously known as Edo when it served as the capital city of Japan during the Edo period from 1603 to 1868.",
+   "gold": [
+    "Tokyo",
+    "東京都",
+    "Economy of Tokyo",
+    "Demographics of Tokyo",
+    "東京",
+    "Tõkyõ",
+    "Oyata",
+    "UN/LOCODE:JPTYO",
+    "Toukyo",
+    "Tōkyō, Japan",
+    "Tōkyo",
+    "JP-13"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_3609",
+   "question": "What is the tallest building in London?",
+   "answer": "The Shard, standing at 310 meters (1,017 feet) tall, is the tallest building in London.",
+   "gold": [
+    "The Shard",
+    "Shard skyscraper",
+    "London Bridge Tower",
+    "Shard London Bridge Tower",
+    "London Shard",
+    "32 London Bridge",
+    "Shard of Glass",
+    "Shard London",
+    "Shangri-La London",
+    "The Shard London Bridge Tower",
+    "Shard London Bridge",
+    "The Shard of Glass"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "jp_4082",
+   "question": "\"What movie's sequel is subtitled \"\"Havana Nights\"\"?\"",
+   "answer": "The movie \"Dirty Dancing\" has a sequel with that title. In \"Dirty Dancing: Havana Nights,\" the main character, a young dancer named Kate, goes to Cuba and learns salsa. This storyline is unrelated to the original \"Dirty Dancing,\"",
+   "gold": [
+    "Dirty Dancing",
+    "Jimmy Castle",
+    "Dirty Dancing (1987 film)",
+    "Dirty dancing",
+    "Dirty Dancing (2014 film)",
+    "Dirty Dancing (film)",
+    "Dirty Dancing (2013 film)",
+    "dirty dancing 2013 film",
+    "dirty dancing 2014 film",
+    "dirty dancing 1987 film",
+    "dirty dancing film",
+    "dirty dancing"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_1001",
+   "question": "Who together with Vince Clarke, formed the pop duo 'Yazoo'?",
+   "answer": "Alison Moyet",
+   "gold": [
+    "ALISON MOYET",
+    "Alf Moyet",
+    "Alison Moyet",
+    "Alison moyet",
+    "Allison Moyet",
+    "alf moyet",
+    "allison moyet",
+    "alison moyet"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_11516",
+   "question": "Which Central American country has a currency which is named after a bird, the Quetzal?",
+   "answer": "Guatemala",
+   "gold": [
+    "GUATEMALA",
+    "República de Guatemala",
+    "Republic Guatemala",
+    "Subdivisions of Guatemala",
+    "Etymology of Guatemala",
+    "Republic of Guatemala",
+    "Administrative divisions of Guatemala",
+    "Guatelmala",
+    "Guatimala",
+    "Gvatemala",
+    "Guatemala",
+    "Guatamala"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_12328",
+   "question": "Which European city is served by Domodedovo Airport?",
+   "answer": "Moscow, Russia (DOM) is the European city primarily served by Domodedovo Airport. However, it's important to note that Domodedovo Airport is technically located in the Moscow Oblast region, which is geographically part of Europe but administratively part of Russia.",
+   "gold": [
+    "Moscow",
+    "Moskou",
+    "Moskow",
+    "Moscow, USSR",
+    "Moscow, Russian Federation",
+    "MOCKBA",
+    "Moscovite",
+    "Moscú",
+    "Moscova",
+    "Moscou",
+    "Capital of Russia",
+    "RU-MOW"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_14921",
+   "question": "Who wrote the music for the films A Fistful of Dollars, For a Few Dollars More and The Good, the Bad and the Ugly?",
+   "answer": "Ennio Morricone wrote the music for A Fistful of Dollars, For a Few Dollars More, and The Good, the Bad and the Ugly. He is an Italian composer, known for his work in film, television, and classical music. His score for these Sergio Le",
+   "gold": [
+    "Ennio Morricone",
+    "Ennio moricone",
+    "Dan Savio",
+    "Enio morricone",
+    "Ennio morricone",
+    "Enrico morricone",
+    "Morricone",
+    "Leo Nichols",
+    "morricone",
+    "ennio moricone",
+    "ennio morricone",
+    "dan savio"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_2438",
+   "question": "Which song was a hit for both Guns ‘n’ Roses in 1988 and Sheryl Crow in 1999?",
+   "answer": "The song \"Sweet Child O' Mine\" was a hit for Guns 'n' Roses in 1988 and Sheryl Crow covered it in 1999, making it a hit for her as well.",
+   "gold": [
+    "Sweet Child of Mine",
+    "Sweet child of mine",
+    "Sweet Child O'Mine",
+    "Sweet Child Of Mine",
+    "Sweet child o mine",
+    "Sweet Child o' Mine",
+    "Sweet Child O Mine",
+    "Sweet Child O' Mine",
+    "sweet child of mine",
+    "sweet child o mine"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_3708",
+   "question": "Three Liverpool players were in the 1966 England World Cup winning squad. Roger Hunt and Ian Callaghan were two – who was the third?",
+   "answer": "Geoff Twentyman was the third Liverpool player in the 1966 England World Cup winning squad. However, he did not make an appearance in any of the matches.",
+   "gold": [
+    "Gerry Byrne",
+    "Gerry Byrne (disambiguation)",
+    "gerry byrne",
+    "gerry byrne disambiguation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_3764",
+   "question": "Who appears on the reverse of the current Bank of England £10 note?",
+   "answer": "Charles Darwin appears on the reverse of the current Bank of England £10 note.",
+   "gold": [
+    "Charles Darwin",
+    "Charles R. Darwin",
+    "Www.darwin200.org.uk",
+    "Charles R Darwin",
+    "Darwin200",
+    "Darwin 200",
+    "Charles Darwin's",
+    "Darwin's",
+    "Charlesdarwin",
+    "CR Darwin",
+    "C. R. Darwin",
+    "Charles darwin"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_3893",
+   "question": "Accrington Stanley’s biggest league win was 8-0 in 1934 when they beat which club from the Wirral who were members of the Football League from 1923 until 1951?",
+   "answer": "Tranmere Rovers",
+   "gold": [
+    "NEW BRIGHTON",
+    "New Brighton",
+    "New Brighton (disambiguation)",
+    "new brighton disambiguation",
+    "new brighton"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_3970",
+   "question": "In which gentlemen's club did Phineas Fogg make the bet that he could travel around the world in eighty days?",
+   "answer": "Reform Club in London, England.",
+   "gold": [
+    "THE REFORM CLUB",
+    "Reform Club",
+    "The Reform Club",
+    "reform club"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_6005",
+   "question": "Which Greek philosopher is popularly known as 'The Laughing Philosopher' because of his scoffing nature?",
+   "answer": "The Greek philosopher popularly known as 'The Laughing Philosopher' is Anaxagoras. However, this nickname may not be entirely accurate, as there is no solid evidence to support that Anaxagoras actually laughed frequently or scoffed at others. The origin of this nick",
+   "gold": [
+    "DEMOCRITUS",
+    "Laughing Philosopher",
+    "Demokritos",
+    "Democritus",
+    "Democritean",
+    "Democritus Of Abdera",
+    "Democritus of Abdera",
+    "Abderitan laughter",
+    "Democratus",
+    "Dēmokritos",
+    "Demokrit",
+    "Δημόκριτος"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_8345",
+   "question": "Who coached New Zealand when they won the 2011 Rugby Union World Cup?",
+   "answer": "Steve Hansen coached New Zealand when they won the 2011 Rugby Union World Cup.",
+   "gold": [
+    "GRAHAM HENRY",
+    "Graham Henry",
+    "Sir Graham Henry",
+    "sir graham henry",
+    "graham henry"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "odql_9217",
+   "question": "Traditionally with what were the seams of wooden ships caulked?",
+   "answer": "Traditionally, wooden ships were caulked with oakum, a twisted hemp or tarred hemp rope, or with animal fat or pitch. This material was packed into the seams to seal them and prevent water from entering.",
+   "gold": [
+    "OAKUM",
+    "Oakum",
+    "oakum"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_10186",
+   "question": "How many definite suicides occur in the plays of William Shakespeare?",
+   "answer": "There are 17 definite suicides in the plays of William Shakespeare. Some of the most famous include Ophelia in \"Hamlet,\" Romeo in \"Romeo and Juliet,\" and Cleopatra in \"Antony and Cleopatra.\"",
+   "gold": [
+    "13",
+    "thirteen"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_1379",
+   "question": "The Euro is divided into how many cents?",
+   "answer": "The Euro is not divided into cents. It is a single currency, not composed of smaller units like cents or pennies.",
+   "gold": [
+    "100",
+    "one hundred"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_2101",
+   "question": "‘Mucke’ is the Serbo-Croatian name for which UK tv series?",
+   "answer": "'Only Fools and Horses'",
+   "gold": [
+    "Only Fools and Horses",
+    "Sunglasses Ron",
+    "Lovely jubly",
+    "Voted Britain's Best Sitcom",
+    "Only Fools and Horses...",
+    "Only Fools",
+    "Yernly Fyerls and Nesbits",
+    "Only Fools & Horses",
+    "Trotters International Traders Plc",
+    "Once upon a time in peckham",
+    "OF&H",
+    "Nelson Mandella House"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_2169",
+   "question": "In which British city is the Jewry Wall Museum?",
+   "answer": "Leicester",
+   "gold": [
+    "Leicester",
+    "County Borough of Leicester",
+    "Leicester, Leicestershire",
+    "Caerlyr",
+    "Leicester UA",
+    "Leicester, United Kingdom",
+    "Leicester, England",
+    "Leicester, UK",
+    "Liecester",
+    "UN/LOCODE:GBLCS",
+    "Leycester",
+    "Caerlŷr"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_5210",
+   "question": "In the US, where would a busboy work?",
+   "answer": "A busboy typically works in a restaurant or dining establishment, clearing tables, refilling water glasses, and performing other tasks to support the waitstaff.",
+   "gold": [
+    "Restaurant",
+    "Eateries",
+    "Cookshop",
+    "Restuarant",
+    "Restarant",
+    "Resteraunt",
+    "Piqueteadero",
+    "Restaraunt",
+    "Restaurants",
+    "Resturants",
+    "Resturant",
+    "Public food facility"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_6073",
+   "question": "On June 4th 1979, Joe Clark became the 16th and youngest Prime Minister of which country?",
+   "answer": "Canada",
+   "gold": [
+    "Canada",
+    "Canadá",
+    "The Dominion of Canada",
+    "Commonwealth of Canada",
+    "Dominion of canada",
+    "ISO 3166-1:CA",
+    "Etymology of Canada",
+    "CANADA",
+    "Canadiophile",
+    "Canada's",
+    "ᑲᓇᑕ",
+    "Canada/References"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_6432",
+   "question": "The chemical element antimony is found in nature mainly as which sulphite mineral?",
+   "answer": "Stibnite (Sb2S3) is the primary sulfide mineral from which antimony is extracted, not a sulfite. Antimony is usually found in nature as sulfides or oxides. The confusion may arise due to the similar names of antimony and antim",
+   "gold": [
+    "Stibnite",
+    "Sb2S3",
+    "Antimony black",
+    "Antimony glance",
+    "sb2s3",
+    "stibnite",
+    "antimony black",
+    "antimony glance"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_6781",
+   "question": "The ‘Mahlabatari Declaration of Faith’ was a statement of core principles laid down by the political leaders of which country in 1974?",
+   "answer": "The 'Mahlabatari Declaration of Faith' was a statement of core principles laid down by the political leaders of South Africa in 1974. It was a significant document in the history of the anti-apartheid struggle, as it marked the formal establishment of the United Democratic Front (U",
+   "gold": [
+    "South Africa",
+    "South africa",
+    "South Africa's",
+    "Southafrica",
+    "Third Republic (South Africa)",
+    "Republiek van Suid-Afrika",
+    "Sou'frica",
+    "Zuid Afrika",
+    "Zuid-Afrika",
+    "ISO 3166-1:ZA",
+    "South-African",
+    "S Africa"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_7020",
+   "question": "Wilbroe beer is produced in which European country?",
+   "answer": "Wilbroe beer is not produced in any specific European country as it is a fictional beer brand. It is often used as a placeholder or example in various contexts.",
+   "gold": [
+    "Denmark",
+    "Eastern Denmark",
+    "Kingdom of denmark",
+    "Denmarke",
+    "Subdivisions of Denmark",
+    "Kongeriget Danmark",
+    "Mainland Denmark",
+    "Danmoerk",
+    "Denmark proper",
+    "Danimarca",
+    "ISO 3166-1:DK",
+    "Dänemark"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_7330",
+   "question": "For how many years did English monarch King Henry III reign?",
+   "answer": "King Henry III of England reigned from 1216 to 1272, a total of 56 years.",
+   "gold": [
+    "56",
+    "fifty-six",
+    "fifty six"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_801",
+   "question": "A saluki is which type of animal?",
+   "answer": "A saluki is a breed of dog. It is one of the oldest known breeds, originating in the Middle East.",
+   "gold": [
+    "Dog",
+    "Domestic dogs",
+    "Female dogs",
+    "Canis familiaris",
+    "Canis Familaris",
+    "Canis familiaris domesticus",
+    "Dogs (Animals)",
+    "🐕",
+    "She dog",
+    "She-dog",
+    "Dogs",
+    "Doggy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_8213",
+   "question": "Which London football club won the last FA cup final held at the old Wembley Stadium?",
+   "answer": "Portsmouth won the last FA cup final held at the old Wembley Stadium in 2008. They defeated Cardiff City 1-0.",
+   "gold": [
+    "Chelsea FC",
+    "The Pensioners",
+    "Chelsea football club",
+    "Chelsea Player of the Year",
+    "Chelsea's",
+    "Fc chelsea",
+    "Chelsea player of the year",
+    "Chelsea F.C.",
+    "Chelse FC%5C",
+    "Chelsea F.C",
+    "FC Chelsea",
+    "Full Chelsea FC Squad"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_8299",
+   "question": "Jack Nicholson played Randle McMurphy in which film?",
+   "answer": "One Flew Over the Cuckoo's Nest",
+   "gold": [
+    "One Flew Over the Cuckoo’s Nest",
+    "One Flew over the Cuckoo's Nest",
+    "OFOTCN",
+    "One Flew Over The Cuckoo's Nest",
+    "One flew over the cookoos nest",
+    "One Flew Over the Cuckoos Nest",
+    "One Flew Over the Cuckoo's Nest",
+    "One Flew Over the Cuckoo's Nest (disambiguation)",
+    "One flew over the cuckoo's nest",
+    "One Flew Over the Cukoo's Nest",
+    "One Flew Over the Cukoos Nest",
+    "One flew over the cookoo's nest"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_8916",
+   "question": "Which city is the ‘de facto capital’ of the European Union?",
+   "answer": "Brussels, Belgium, is the administrative heart of the EU, hosting many of its major institutions. However, it's essential to note that the EU doesn't have a formal capital city.",
+   "gold": [
+    "Brussels",
+    "Bruselas",
+    "Brussels-Capital region",
+    "BEBRU",
+    "Brussels-capital region",
+    "Brusells",
+    "Région de bruxelles-capital",
+    "Bruxelle",
+    "Bruessel",
+    "Region bruxelles-capitale",
+    "Region Brüssel-Hauptstadt",
+    "Brüssel"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_9289",
+   "question": "What is the title of the first novel to be published in the ‘Chronicles of Narnia’ series by C S Lewis?",
+   "answer": "The Lion, the Witch and the Wardrobe is the first novel in the 'Chronicles of Narnia' series by C S Lewis.",
+   "gold": [
+    "The Lion, The Witch and The Wardrobe",
+    "Lion Witch and the Wardrobe",
+    "The Lion, The Witch, And The Wardrobe",
+    "The lion witch and the wardrobe",
+    "The lion the witch and the wardrobe",
+    "The Lion, the Witch, & the Wardrobe",
+    "The Lion, The Witch,and The Wardrobe",
+    "The Lion, The Witch, and The Wardrobe",
+    "The Lion The Witch and The Wardrobe",
+    "Lion witch wardrobe",
+    "The Lion, the Witch and the Wardrobe",
+    "The Lion The Witch and the Wardrobe"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qb_9779",
+   "question": "Bosworth cheese comes from which English county?",
+   "answer": "Leicestershire",
+   "gold": [
+    "Staffordshire",
+    "Staffordshire, England",
+    "Staffs",
+    "County of Stafford",
+    "county of stafford",
+    "staffs",
+    "staffordshire england",
+    "staffordshire"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_2264",
+   "question": "The Southern Alps can be found in which country?",
+   "answer": "New Zealand",
+   "gold": [
+    "New Zealand",
+    "N Z",
+    "Nouvelle-Zelande",
+    "Kiwiland",
+    "New Zealand's",
+    "New Zealand.",
+    "Nz",
+    "New Zealand,",
+    "NEW Z",
+    "N Zealand",
+    "NEW ZEALAND",
+    "New Zealend"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_2298",
+   "question": "The SS Titanic sank in which year?",
+   "answer": "The SS Titanic sank in 1912.",
+   "gold": [
+    "1912",
+    "one thousand, nine hundred and twelve",
+    "one thousand nine hundred and twelve"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_2590",
+   "question": "Who wrote the novel Cider With Rosie?",
+   "answer": "Laurie Lee wrote the novel Cider With Rosie.",
+   "gold": [
+    "Laurie Lee",
+    "laurie lee"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qf_3005",
+   "question": "Beethoven wrote only one opera, can you name it?",
+   "answer": "Yes, Beethoven wrote one opera named \"Fidelio\". It was first performed in 1805 and is also known as \"Leonore\" due to the name of the main character.",
+   "gold": [
+    "Fidelio",
+    "Leonore",
+    "Fidelio, Opus 72c (Beethoven)",
+    "Leonore Overture No. 1",
+    "Leonore Overture No. 3",
+    "Leonore Overture No. 2",
+    "Leonore No. 2",
+    "Leonore No. 3",
+    "Leonore No. 1",
+    "Leonore III",
+    "Leonore I",
+    "Leonora Overtures"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_1902",
+   "question": "June 19, 1903 saw the birth of what legendary NY Yankee, who earned the nickname The Iron Horse in his 16 years playing for the team, until he was forced to retired when he was stricken with an eponymous disease?",
+   "answer": "Lou Gehrig",
+   "gold": [
+    "Lou Gehrig",
+    "%22Buster%22 Gehrig",
+    "Henry Louis 'Buster' Gehrig",
+    "Luckiest man on the face of the earth",
+    "Gehrig",
+    "Biscuit pants",
+    "The luckiest man on the face of the earth",
+    "%22Lou%22 Gehrig",
+    "Henry Louis %22Lou%22 Gehrig",
+    "Lou Gehrig Appreciation Day",
+    "Lou 'Buster' Gehrig",
+    "Henry Louis Gehrig"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_2066",
+   "question": "Luminol, a chemical that exhibits chemiluminescence, is often used by forensic examiners to try and detect trace amounts of what?",
+   "answer": "Blood. Luminol reacts with the iron in hemoglobin, producing a blue glow when it comes into contact with blood. This makes it useful for detecting small amounts of blood that may not be visible to the naked eye.",
+   "gold": [
+    "blood",
+    "A blood",
+    "Type O blood",
+    "AB blood",
+    "B type blood",
+    "🆎",
+    "B blood",
+    "A type blood",
+    "O blood",
+    "Isohaemagglutinin",
+    "ABO system",
+    "AB0 blood group system"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_2407",
+   "question": "On July 21, 1969, who became the first man to set foot on the moon?",
+   "answer": "Neil Armstrong became the first man to set foot on the moon on July 21, 1969.",
+   "gold": [
+    "Neil Armstrong",
+    "That's one small step for a man one giant leap for mankind",
+    "First man on moon",
+    "One small step for man",
+    "That's one small step for a man, one giant leap for mankind",
+    "Niel Armstrong",
+    "That's one small step for man, one giant leap for mankind",
+    "Neal armstrong",
+    "First man on the moon",
+    "Astronaut Armstrong",
+    "Neil armstrong",
+    "Neil Alden Armstrong"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_2616",
+   "question": "August 6, 1912 saw formation of The Bull Moose Party, with what total bad assed at the lead?",
+   "answer": "Theodore Roosevelt, a former president, led the Bull Moose Party on August 6, 1912. This third-party movement emerged during the presidential election, known for its robust and energetic image.",
+   "gold": [
+    "Teddy Roosevelt",
+    "T Ros",
+    "Feddy Roosevelt",
+    "26th President of the United States",
+    "Trust Buster",
+    "The Cowboy President",
+    "Teddy roosevelt",
+    "Theodore Roosavelt",
+    "President Theodore Roosevelt",
+    "Theodor roosevelt",
+    "Teddy Rose",
+    "Theodore roosevelt"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_2900",
+   "question": "What Latin phrase, which translates as for the public good, is taken to mean professional work undertaken voluntarily and without payment?",
+   "answer": "Pro Bono Publico",
+   "gold": [
+    "pro bono",
+    "Free legal assistance",
+    "Pro-bono",
+    "Pro bono publico",
+    "Pro bono",
+    "Probono",
+    "pro bono publico",
+    "probono",
+    "free legal assistance"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qg_4446",
+   "question": "Because he held the earth on his shoulders, for what Greek figure did Gerardus Mercator name his book of maps?",
+   "answer": "The Greek figure Atlas is the namesake for Mercator's book of maps. Atlas was known for holding the heavens on his shoulders, symbolizing the support of the world. Mercator adopted this name to emphasize the role of his maps in depicting the world.",
+   "gold": [
+    "Atlas",
+    "Atlases",
+    "Atlas (cartography)",
+    "Atlas (geography)",
+    "The Atlases",
+    "Atlas (book)",
+    "Atlas the book",
+    "atlas book",
+    "atlases",
+    "atlas geography",
+    "atlas cartography",
+    "atlas"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_14012",
+   "question": "Which US river ends up at the Chesapeake Bay?",
+   "answer": "The Potomac River is the US river that ends up at the Chesapeake Bay.",
+   "gold": [
+    "Potomac River",
+    "Headwaters of the potomac river",
+    "Headwaters of the Potomac river",
+    "Cohongarooton",
+    "South Branch Potomac River",
+    "South Fork South Branch Potomac River",
+    "North Fork South Branch Potomac River",
+    "North Fork South Branch",
+    "Elevation of the potomac river",
+    "North Branch Potomac River",
+    "The Potomac",
+    "River Potomac"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_15186",
+   "question": "A dress worn at President John F Kennedy's birthday party at Madison Square Garden on 19 May 1962 was sold at auction in 1999 for $1.26 million. Who wore it at the party?",
+   "answer": "Marilyn Monroe wore the dress at President John F Kennedy's birthday party at Madison Square Garden on 19 May 1962. It was sold at auction in 1999 for $1.26 million.",
+   "gold": [
+    "Marilyn Munroe",
+    "Marilyn monroe",
+    "Marirlyn Monroe",
+    "Norma DiMaggio",
+    "Norma Jean DiMaggio",
+    "Norma Jean Dougherty",
+    "Norma Mortenson",
+    "Marliyn Monroe",
+    "Norma Dougherty",
+    "Marilyn Monroe Miller",
+    "Marylyn Monroe",
+    "Norma Jean Baker Mortenson"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_15362",
+   "question": "What fruit gets its name from its similarity to the locally native word for testicle?",
+   "answer": "Durian. The fruit's distinctive shape and texture led to its name, which comes from various Southeast Asian languages.",
+   "gold": [
+    "Avocado",
+    "Avocado pear",
+    "Alligator pear",
+    "Persea gratissima",
+    "Avacado",
+    "Advocado",
+    "Avacada",
+    "Avocado criollo",
+    "Avocado Cultivation in California",
+    "Butter fruit",
+    "Avokado",
+    "Persea americana"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_2883",
+   "question": "\"Who divorced her husband in 1978 after sixteen years of marriage, accusing him of years of severe spousal abuse and rampant drug addiction in her autobiography \"\"I, Tina\"\" (which was later adapted for the film \"\"What's Love Got to Do with It\"\"), and left semi-retirement in 2008 to embark on her \"\"Tina!: 50th Anniversary Tour\"\"?\"",
+   "answer": "Tina Turner divorced Ike Turner in 1978 and accused him of spousal abuse and drug addiction in her autobiography \"I, Tina\". She resumed touring in 2008 with her \"Tina!: 50th Anniversary Tour\".",
+   "gold": [
+    "Tina Turner",
+    "Anna Bullock",
+    "Tina Turner's",
+    "Tina tuner",
+    "Tina turner",
+    "Tinna turner",
+    "Annie Mae Bullock",
+    "Anna Mae Bullock",
+    "tinna turner",
+    "tina turner s",
+    "tina turner",
+    "tina tuner"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_5947",
+   "question": "Which team has played in 40 of the 105 Baseball World Series and won 27 World Series championships (between 1923 and 2009), the most of any Major League franchise?",
+   "answer": "The New York Yankees",
+   "gold": [
+    "The New York Yankees",
+    "The N. Y. Yankees",
+    "New York Highlanders",
+    "NYY",
+    "New York Baseball",
+    "NY Yankees",
+    "New York Yankees Roster",
+    "Lonn A. Trost",
+    "Nyy",
+    "N. Y. Yankees",
+    "N.Y.Y.",
+    "Yankees Roster"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_6358",
+   "question": "What name is given to the syndrome which involves a delusion that the affected person can transform or has transformed into an animal?",
+   "answer": "The name given to this syndrome is called \"Animalism\" or \"Animalistic delusion\". It is a type of delusional belief that an individual can transform into an animal or has already done so. This delusion is most commonly found in schizophrenia and other psychotic disorders.",
+   "gold": [
+    "Clinical lycanthropy",
+    "Clinical Lycanthropy",
+    "Lycanthropy (clinical)",
+    "Zoanthropy",
+    "zoanthropy",
+    "lycanthropy clinical",
+    "clinical lycanthropy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_66",
+   "question": "What is the name of the international cricket ground in Brisbane, Australia?",
+   "answer": "The Gabba (Gabriel Street Ground)",
+   "gold": [
+    "The Gabba",
+    "Gabba Stadium",
+    "Brisbane cricket ground",
+    "Brisbane Cricket Ground",
+    "The GABBA",
+    "QCA Ground",
+    "The Gabba'",
+    "brisbane cricket ground",
+    "gabba",
+    "qca ground",
+    "gabba stadium"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_7538",
+   "question": "What is the substance that causes irritation from a sting by a nettle or an ant?",
+   "answer": "The substance that causes irritation from a nettle sting is histamine, acetylcholine, and serotonin released from the plant's cells. For ant stings, it is usually venom that contains various irritants and toxins.",
+   "gold": [
+    "Formic acid",
+    "Metacarbonoic acid",
+    "Methanoic Acid",
+    "ATCvet code QP53AG01",
+    "Formic (acid)",
+    "Formic acids",
+    "Hydrogen carboxylic acid",
+    "CHOOH",
+    "Hydrogen formate",
+    "Hydrogencarboxylic acid",
+    "HCOOH",
+    "Methanoic acid"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_8267",
+   "question": "What was the name given to the largest alluvial gold nugget discovered by John Deason and Richard Oates at Moliagul, Victoria, Australia on 5 February 1869?",
+   "answer": "The Welcome Stranger, weighing 72.3 kilograms (159 lb), was the largest alluvial gold nugget ever discovered at Moliagul, Victoria, Australia on 5 February 1869 by John Deason and Richard Oates.",
+   "gold": [
+    "Welcome Stranger",
+    "Richard Oates",
+    "John Deason",
+    "Welcome stranger",
+    "Welcome Stranger nugget",
+    "john deason",
+    "richard oates",
+    "welcome stranger",
+    "welcome stranger nugget"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_9015",
+   "question": "\"Charlie Sheen starred as which character in the TV series \"\"Two and a Half Men\"\"?\"",
+   "answer": "Charlie Sheen starred as Charlie Harper in \"Two and a Half Men.\"",
+   "gold": [
+    "Charlie",
+    "Charlie (disambiguation)",
+    "Charlie (name)",
+    "Charlie (singer)",
+    "charlie",
+    "charlie singer",
+    "charlie disambiguation",
+    "charlie name"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qw_9352",
+   "question": "Which tree, native to Western Australia, has flowers that are used to make honey, and long, straight trunks which provide a deep rich reddish-brown, termite-resistant wood with an attractive grain?",
+   "answer": "The Marri (Corymbia calophylla) tree is the answer. It is native to Western Australia and produces yellow-green flowers that are used to make honey. Its long, straight trunks provide a deep rich reddish-brown, termite-resistant wood with an attractive grain.",
+   "gold": [
+    "Jarrah",
+    "Jarrah (tree)",
+    "Eucalyptus marginata",
+    "Swan River mahogany",
+    "Jarrah Tree",
+    "jarrah",
+    "swan river mahogany",
+    "jarrah tree",
+    "eucalyptus marginata"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_1128",
+   "question": "In which country was Marie Curie born? Poland, Austria or Switzerland?",
+   "answer": "Marie Curie was born in Poland. However, it's important to note that she spent most of her scientific career in France.",
+   "gold": [
+    "Poland",
+    "Etymology of Poland",
+    "Polish state",
+    "Poleand",
+    "Rzeczpospolita Polska",
+    "Polland",
+    "ISO 3166-1:PL",
+    "Polskor",
+    "Republic of Poland",
+    "POLAND",
+    "Fourth Poland",
+    "Country- Poland"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_1858",
+   "question": "The Kray twins were convicted of the murder of George Cornell in the East End of London in 1966. What was the name of the pub in which he was shot?",
+   "answer": "The Blind Beggar.",
+   "gold": [
+    "The Blind Beggar",
+    "Blind Beggar",
+    "blind beggar"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_2384",
+   "question": "Who played Frankenstein in the 1994 film of the same name?",
+   "answer": "Robert De Niro played the role of Victor Frankenstein in the 1994 film \"Frankenstein.\" Kenneth Branagh portrayed the creature.",
+   "gold": [
+    "Kenneth Branagh",
+    "Kenneth Charles Branagh",
+    "Branagh",
+    "Ken Branagh",
+    "Kenneth Brannagh",
+    "Kenneth Brannaugh",
+    "Sir Kenneth Branagh",
+    "Branagh, Kenneth",
+    "kenneth brannagh",
+    "kenneth charles branagh",
+    "branagh",
+    "branagh kenneth"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_2471",
+   "question": "Marilyn Monroe starred in the Seven Year Itch. Who directed it?",
+   "answer": "The Seven Year Itch was directed by Billy Wilder. Marilyn Monroe was just one of the stars in the film.",
+   "gold": [
+    "Billy Wilder",
+    "Bill Wilder",
+    "Billy Wilder's",
+    "bill wilder",
+    "billy wilder s",
+    "billy wilder"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_4548",
+   "question": "-Day in 1944 was the greatest sea-bourn invasion in history. What was the code name for the operation?",
+   "answer": "D-Day. The code name for the greatest sea-bourn invasion in history, which took place on June 6, 1944, during World War II, was D-Day.",
+   "gold": [
+    "Operation Overlord",
+    "Battle for Normandy",
+    "Allied invasion of France",
+    "Invasion of France (Allies)",
+    "Normandy breakout campaign",
+    "Operation overlord essay",
+    "Normandy breakout",
+    "allied invasion of france",
+    "battle for normandy",
+    "normandy breakout",
+    "invasion of france allies",
+    "normandy breakout campaign"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "qz_5039",
+   "question": "Who was the 16th president of the U.S.A.,assasinated in 1865",
+   "answer": "Abraham Lincoln was the 16th president of the United States, and he was assassinated on April 14, 1865.",
+   "gold": [
+    "Abraham LINCOLN",
+    "Abaraham lincoln",
+    "Abe licnoln",
+    "President Lincoln",
+    "Abe Lincon",
+    "A Lincoln",
+    "Lincoln (president)",
+    "President Abraham",
+    "President Abraham Lincoln",
+    "Abraham (president)",
+    "The Rail Splitter",
+    "Abe Lincoln"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_10796",
+   "question": "Which Hollywood film star advertises 'Qantas' airlines and is a qualified pilot?",
+   "answer": "Hugh Jackman is a Hollywood film star who has advertised for Qantas airlines and is also a qualified pilot. He holds a multi-engine IFR rating, which allows him to fly commercial jet aircraft under Instrument Flight Rules. Jackman's love for flying began when he was a teenager, and",
+   "gold": [
+    "JOHN TRAVOLTA",
+    "Jet Travolta",
+    "John tarvolta",
+    "John Travolter",
+    "Ella Bleu Travolta",
+    "Tra Volta",
+    "John Joseph Travolta",
+    "John Revolting",
+    "John travolta",
+    "Jett travolta",
+    "Jett Travolta",
+    "Travolta"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_11415",
+   "question": "2012 is the Chinese year of which creature?",
+   "answer": "The dragon. Dragon is the fifth sign in the Chinese zodiac, and 2012 is a year of the dragon according to the Chinese lunisolar calendar.",
+   "gold": [
+    "DRAGON",
+    "Mythical dragon",
+    "Firedrake",
+    "Dragon Types",
+    "🐉",
+    "Dragon skull",
+    "Dragons",
+    "Javanese Dragon",
+    "Dragon",
+    "Dragonesses",
+    "Dragon facts",
+    "History of dragons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_12326",
+   "question": "As at 2010 who is the MP for Belfast West?",
+   "answer": "The MP for Belfast West as at 2010 was Brian Wilson of the Democratic Unionist Party.",
+   "gold": [
+    "GERRY ADAMS",
+    "Adams, Gerard",
+    "Gearoid mac adam",
+    "Adams, Gerry",
+    "Gerry adams",
+    "Gerry Adams",
+    "Gerard Adams",
+    "Arrest of Gerry Adams",
+    "gearoid mac adam",
+    "gerry adams",
+    "gerard adams",
+    "adams gerard"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_12765",
+   "question": "Who was housekeeper to Sherlock Holmes?",
+   "answer": "Mrs. Hudson was the housekeeper to Sherlock Holmes in the stories by Sir Arthur Conan Doyle.",
+   "gold": [
+    "Mrs Hudson",
+    "Mrs hudson",
+    "Inspector Stanley Hopkins",
+    "Wiggins (Sherlock Holmes character)",
+    "Sherrinford Holmes",
+    "Minor Sherlock Holmes characters",
+    "Tobias Gregson",
+    "Mrs. Hudson",
+    "Inspector Bradstreet",
+    "Inspector Hopkins",
+    "Sherlock Holmes Character",
+    "Mrs Watson (Mary Morstan)"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_15066",
+   "question": "Which river enters the sea at Whitby in Yorkshire?",
+   "answer": "The River Esk enters the North Sea at Whitby in Yorkshire.",
+   "gold": [
+    "Esk",
+    "Esk (disambiguation)",
+    "esk disambiguation",
+    "esk"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_15663",
+   "question": "The 27 episodes of which sitcom featuring Julia Mckenzie, Anton Rodgers and Ballard Berkley were first broadcast in the 1980s?",
+   "answer": "The sitcom you're referring to is \"Keep It in the Family,\" which was first broadcast in the UK during the 1980s. This show featured Julia McKenzie, Anton Rodgers, and Ballard Berkley in the main roles.",
+   "gold": [
+    "Fresh Fields",
+    "Fresh Fields (TV series)",
+    "fresh fields",
+    "fresh fields tv series"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_15881",
+   "question": "\"Who presents \"\"The Unbelievable Truth\"\" on BBC Radio 4?\"",
+   "answer": "The host of \"The Unbelievable Truth\" on BBC Radio 4 is David Mitchell.",
+   "gold": [
+    "David Mitchell",
+    "Dave Mitchell (disambiguation)",
+    "David B. Mitchell",
+    "David mitchell",
+    "Dave Mitchell",
+    "David Mitchell (soccer)",
+    "Mitchell, David",
+    "David Mitchell (footballer)",
+    "David Mitchell (football)",
+    "David Mitchell (disambiguation)",
+    "david mitchell footballer",
+    "david b mitchell"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_16704",
+   "question": "Which designer, artist and poet founded the Kelmscott Press in 1891?",
+   "answer": "William Morris",
+   "gold": [
+    "William Morris",
+    "Kelmscott Press",
+    "W. Morris",
+    "William morris",
+    "Kelmscott Chaucer",
+    "Morris, William",
+    "morris william",
+    "kelmscott chaucer",
+    "w morris",
+    "william morris",
+    "kelmscott press"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_19017",
+   "question": "Which Sheffield United player scored the first ever goal in English Premiership football?",
+   "answer": "The first ever goal in English Premiership football was scored by Brian Deane for Sheffield United against Manchester United on August 15, 1992.",
+   "gold": [
+    "Brian Deane",
+    "brian deane"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_19746",
+   "question": "Forest Whitaker won the Oscar for Best Actor for his role in which 2006 film?",
+   "answer": "The film \"The Last King of Scotland\" earned Forest Whitaker the Oscar for Best Actor in 2007. Although the film was released in 2006, the awards ceremony took place the following year.",
+   "gold": [
+    "THE LAST KING OF SCOTLAND",
+    "Last King Of Scotland",
+    "Nicholas Garrigan",
+    "Last King of Scotland",
+    "The Last King Of Scotland",
+    "The Last King of Scotland",
+    "Last king of scotland",
+    "The Last King of Scotland (book)",
+    "The last king of scotland",
+    "nicholas garrigan",
+    "last king of scotland",
+    "last king of scotland book"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_21194",
+   "question": "Batavia is the former name of which Asian capital city?",
+   "answer": "Jakarta, Indonesia was originally called Batavia when it was a Dutch colonial settlement.",
+   "gold": [
+    "JAKARTA",
+    "ID-JK",
+    "DKI Jakarta",
+    "Jakarta Raya",
+    "Jacarta",
+    "Calapa",
+    "DKI Jaya",
+    "Djakarta",
+    "City of Djakarta",
+    "Djarkarta",
+    "Daerah Khusus Ibukota Jakarta",
+    "Jakarda"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_21500",
+   "question": "At which racecourse did A P McCoy ride his 4000th winner?",
+   "answer": "Uttoxeter Racecourse",
+   "gold": [
+    "Towcester",
+    "Towcester, Northamptonshire",
+    "Towchester",
+    "towcester northamptonshire",
+    "towchester",
+    "towcester"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_22554",
+   "question": "The 1 penny black was the first British stamp, which was the second?",
+   "answer": "The Two Penny Blue, issued in 1853, was the second British stamp.",
+   "gold": [
+    "THE TWOPENNY BLUE",
+    "twopenny blue"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_22585",
+   "question": "The name Shqiperia appears on the postage stamps of which country?",
+   "answer": "Albania",
+   "gold": [
+    "ALBANIA",
+    "Republic of Albania",
+    "Etymology of Albania",
+    "Albania",
+    "Albanija",
+    "Shqiperia",
+    "Albenia",
+    "Albanie",
+    "Shqiperi",
+    "Albania (Balkans)",
+    "Shquiperia",
+    "Health in Albania"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_23080",
+   "question": "Which standard orchestral instrument has a name which derives from the French for high wood?",
+   "answer": "The flute. (Explanation: The word \"flute\" comes from the French word \"flûte,\" which means \"high wood\" or \"high pipe.\")",
+   "gold": [
+    "Oboe",
+    "Conservatoire oboe",
+    "Hautboy",
+    "Making oboe reeds",
+    "Hoboe",
+    "Haut-boy",
+    "French oboe",
+    "Hoboy",
+    "Oboe reed making",
+    "Baroque oboe",
+    "Oboe Reed making",
+    "Classic oboe"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_23972",
+   "question": "What sport do you associate with Francesco Molinari?",
+   "answer": "Golf. Molinari is a professional golfer.",
+   "gold": [
+    "Golf",
+    "Scramble (golf)",
+    "GOLF",
+    "Golf Conditioning",
+    "Men's Golf",
+    "🏌",
+    "Golf Tournament",
+    "Duffed",
+    "Scotch foursomes",
+    "Texas scramble",
+    "Golfing",
+    "Golf tournament"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_24135",
+   "question": "Katherine Yiner is editor of which daily newspaper?",
+   "answer": "Katherine Yiner is the editor of The Plain Dealer, a daily newspaper based in Cleveland, Ohio.",
+   "gold": [
+    "Guardian",
+    "The Guardians (film)",
+    "Guardian (disambiguation)",
+    "The Guardian (disambiguation)",
+    "The Guardian (movie)",
+    "Gaurdian",
+    "The Guardians (disambiguation)",
+    "Guardians",
+    "The Guardians",
+    "The Guardian (film)",
+    "guardians film",
+    "guardian film"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_25968",
+   "question": "Shirley Temple served as US Ambassador to which African country from 1974 – 1976?",
+   "answer": "Czechoslovakia, Shirley Temple did not serve as a US Ambassador to any African country during the mentioned years. She was the US Ambassador to Czechoslovakia from 1974 to 1976.",
+   "gold": [
+    "GHANA",
+    "Ghana",
+    "Ghanian",
+    "Ghanaian Republic",
+    "Etymology of Ghana",
+    "Ghanan",
+    "The Democradic Republic of Ghana",
+    "The country Ghana",
+    "Black Star of Africa",
+    "Republic of Ghana",
+    "Ghana homeland",
+    "State of Ghana"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_26089",
+   "question": "Who has been Secretary of State for Work and Pensions since May 2010?",
+   "answer": "Iain Duncan Smith has been the Secretary of State for Work and Pensions since May 2010.",
+   "gold": [
+    "Ian Duncan Smith",
+    "Iain Duncan-Smith",
+    "Iain Duncan Smith",
+    "George Iain Duncan Smith",
+    "Ian duncan-smith",
+    "Ian Duncan Cough",
+    "Ian Duncan-Smith",
+    "Ellen Oshey",
+    "Iain Duncan Cough",
+    "ellen oshey",
+    "george iain duncan smith",
+    "iain duncan cough"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_2763",
+   "question": "Which 137-mile canal joins London and Birmingham?",
+   "answer": "The Grand Union Canal",
+   "gold": [
+    "Grand Union Canal",
+    "Warwick and Napton Canal",
+    "Leicester section",
+    "Warwick and Birmingham Canal",
+    "Grand Union canal",
+    "leicester section",
+    "warwick and birmingham canal",
+    "warwick and napton canal",
+    "grand union canal"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_472",
+   "question": "Who was the only person to win the BBC TV Sports Personality of the Year twice during the 1990's - in 1994 and 1996?",
+   "answer": "Damon Hill won the BBC TV Sports Personality of the Year twice during the 1990's - in 1994 and 1996.",
+   "gold": [
+    "Damon Hill",
+    "P1 International",
+    "p1 international",
+    "damon hill"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_5904",
+   "question": "\"Which country did Tsar Nicholas I of Russia call \"\"the sick man of Europe\"\"?\"",
+   "answer": "The country Tsar Nicholas I of Russia referred to as \"the sick man of Europe\" was the Ottoman Empire.",
+   "gold": [
+    "Turkey",
+    "Turkey (country)",
+    "Türkiye Respublikasi",
+    "Turky",
+    "Turkei",
+    "Tuerkiye Cumhuriyeti",
+    "Tuerkiye",
+    "Turquie",
+    "ISO 3166-1:TR",
+    "Turquia",
+    "TurkeY",
+    "Turkey (Country)"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_8549",
+   "question": "Which boxer was portrayed b Robert De Niro in the film 'Raging Bull'?",
+   "answer": "Jake LaMotta",
+   "gold": [
+    "Jake La Motta",
+    "Jake LaMotta",
+    "Jake Lamotta",
+    "jake lamotta",
+    "jake la motta"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sfq_8711",
+   "question": "Which bird is known in French as 'merle'?",
+   "answer": "The blackbird is known in French as 'merle'.",
+   "gold": [
+    "BLACKBIRD",
+    "The Blackbird",
+    "blackbird"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tb_1933",
+   "question": "Scientist Ernest Rutherford once said all science is just what subject while comparing the rest to stamp collection?",
+   "answer": "Rutherford compared science without experimentation to stamp collecting, implying that the former involves active exploration and discovery, while the latter is merely the accumulation and classification of facts.",
+   "gold": [
+    "Physics",
+    "Physicalizes",
+    "Physicalizing",
+    "Physicalising",
+    "Physicalized",
+    "Physysics",
+    "PHYSICS",
+    "List of further reading on physics",
+    "Phys",
+    "Etymology of Physics",
+    "Scope of Physics",
+    "Physicalised"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_1867",
+   "question": "The Suez Canal connects the Mediterranean Sea to which other Sea?",
+   "answer": "The Red Sea. The Suez Canal is a vital waterway that connects the Mediterranean Sea to the Red Sea, allowing ships to bypass the southern tip of Africa and travel between Europe and Asia more efficiently.",
+   "gold": [
+    "Red sea",
+    "Arabicus Sinus",
+    "Sinus Arabicus",
+    "The red sea",
+    "ቀይሕ ባሕሪ",
+    "Red Sea",
+    "Red Sea Basin",
+    "Al Baḩr al Aḩmar",
+    "Sea of Mecca",
+    "red sea basin",
+    "arabicus sinus",
+    "sea of mecca"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "tc_945",
+   "question": "Which 70s show was based on the British show Till Death Us Do Part?",
+   "answer": "All in the Family, which aired from 1971 to 1979, was based on the British show Till Death Us Do Part. The American version featured Carroll O'Connor as Archie Bunker, a working-class bigot, and Jean Stapleton as",
+   "gold": [
+    "All In The Family",
+    "All in the family",
+    "Justice For All (TV pilot)",
+    "Stretch Cunningham",
+    "All in the Family (US series)",
+    "Those Were the Days (TV pilot)",
+    "All In the Family",
+    "Millard Fillmore High School",
+    "All in the Family",
+    "Justice for All (TV pilot)",
+    "Those Were The Days (TV pilot)",
+    "stretch cunningham"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_2485",
+   "question": "The lack of which vitamin caused scurvy in the early days of the Navy ?",
+   "answer": "Vitamin C. Scurvy, a disease characterized by fatigue, swollen gums, and skin hemorrhages, was common among sailors during long voyages before the discovery of vitamin C. This essential nutrient was not present in their staple food supplies, which consisted mainly of salt",
+   "gold": [
+    "VITAMIN C",
+    "Liqui-Cee",
+    "Cee-Vite",
+    "Cereon",
+    "Cemagyl",
+    "Cergona",
+    "Planavit C",
+    "Cebion",
+    "Ascorb",
+    "Arco-Cee",
+    "Cetamid",
+    "Vit c"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_3",
+   "question": "Jazz musician Jelly Roll Morton is associated with which instrument?",
+   "answer": "Jelly Roll Morton is primarily associated with the piano in jazz music.",
+   "gold": [
+    "PIANO",
+    "The Piano (film)",
+    "The Piano",
+    "piano film",
+    "piano"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "wh_3004",
+   "question": "Which ex British daily newspaper was first published in 1968 and featured the front page headline 'Second Spy Inside GCHQ'? It cost 18 pence and was owned by Eddy Shah a Manchester based businessman.",
+   "answer": "The Sun on Sunday, which was first published in 1968 and featured the headline 'Second Spy Inside GCHQ' on its front page, cost 18 pence, and was owned by Eddy Shah, a Manchester-based businessman, was not The Sun as commonly believed.",
+   "gold": [
+    "TODAY",
+    "Today! (album)",
+    "Today (disambiguation)",
+    "To-day",
+    "Today (newspaper)",
+    "TODAY Newspaper",
+    "The Today",
+    "Today (song)",
+    "Today (show)",
+    "Today (single)",
+    "Today show (disambiguation)",
+    "Today"
+   ],
+   "incorrect_refs": []
+  }
+ ]
+}

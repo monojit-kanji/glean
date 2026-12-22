@@ -1,0 +1,17 @@
+# §26 disk (2026-11-25, docs/beat_plan.md §26). NOTHING here has been deleted; the user decides and runs it.
+# §26 needs ~22 GB: 3,800 new answers ~14 GB (3.7 MB each, as the §25c NQ-Open cache), the 5k view ~3 GB (copied pooled rows;
+# features are symlinks), the fresh test ~5 GB. Waiter gates: 18 GB before the new answers, 4 GB before the view, 7 GB before the
+# fresh test. At 19:40 on 2026-11-25: 40 GB free; the remaining 13B sealed steps (TriviaQA 500, NQ-Open 1,200, SVAMP 300) need
+# ~10 GB, leaving ~30 GB when §26 starts: enough, with ~8 GB to spare. Delete only if the waiter stops at a disk gate.
+#
+# Candidates, ONLY AFTER the 13B waiter's ALL DONE (they are not read by §26):
+# A. 13B DEV compact features (TriviaQA / NQ-Open / SVAMP; ~14 GB). Needed only to retrain 13B G; answers, labels, pooled rows,
+#    signals, models and tables are kept.
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b/triviaqa/features"
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b/nq_open/features"
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b/svamp/features"
+# B. the dropped 13B SQuAD partial dev cache and the 13B smoke caches (< 1 GB)
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b/squad"
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b_smoke"
+# C. the 13B weights (25 GB; re-downloadable, the download command is in the §25b report)
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/hf_cache/hub/models--meta-llama--Llama-2-13b-chat-hf"

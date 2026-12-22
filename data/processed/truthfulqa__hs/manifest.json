@@ -1,0 +1,12 @@
+{
+  "dataset": "truthfulqa",
+  "n": 817,
+  "n_samples": null,
+  "sample_seed": 42,
+  "sources": [
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/Truthful data/TruthfulQA.csv",
+      "sha256": "f9bd9e859cc102cb1f647f1064da7e009be752c416845cf9fa56e6eaae403a7d"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N gpu_check
+#PBS -q workq
+#PBS -l select=1:ncpus=1:ngpus=1:mem=2gb
+#PBS -l walltime=00:05:00
+#PBS -j oe
+cd "/Data4/da_25201811/M.Tech Project/TrackLGD"
+mkdir -p logs
+exec > "logs/gpu_check_${PBS_JOBID}.out" 2>&1
+echo "host: $(hostname)"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-<not set>}"
+echo "--- GPU/PBS-related environment variables:"
+env | grep -iE "cuda|gpu|nvidia|PBS_" | sort
+echo "--- GPUs visible to this job:"
+nvidia-smi -L

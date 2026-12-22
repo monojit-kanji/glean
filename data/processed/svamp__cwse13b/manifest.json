@@ -1,0 +1,12 @@
+{
+  "dataset": "svamp",
+  "n": 700,
+  "n_samples": null,
+  "sample_seed": 42,
+  "sources": [
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/../../TrackLGD/data/cwse/SVAMP/data/train-00000-of-00001.parquet",
+      "sha256": "c910f362fb2e863642414e9957d7712c82261f266ebe8d5681f5519a4a28248a"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N scratch_check
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=1gb
+#PBS -l walltime=00:05:00
+#PBS -j oe
+# READ-ONLY scratch check (2026-12-22, user's request): CPU only, no GPU, no model, no data read.
+# Writes ONLY: its log (logs/scratch_check_<job>.out) and a 1 KB marker inside $TMPDIR (if PBS sets one),
+# so that after the job ends we can see from the login node (same host, "master") whether $TMPDIR persists.
+cd "/Data4/da_25201811/M.Tech Project/TrackLGD"
+mkdir -p logs
+exec > "logs/scratch_check_${PBS_JOBID}.out" 2>&1
+export CUDA_VISIBLE_DEVICES=""
+echo "date: $(date -Is)   host: $(hostname)   job: ${PBS_JOBID}"
+echo "--- temp/scratch-related environment variables:"
+env | grep -iE '^(TMPDIR|TMP|TEMP|SCRATCH|PBS_TMPDIR|PBS_JOBDIR|LOCAL)' | sort
+echo "--- candidate locations (type, size, avail, mount, perms):"
+for d in "${TMPDIR:-}" "${PBS_JOBDIR:-}" /tmp /var/tmp /scratch /local /localscratch /dev/shm; do
+  [ -n "$d" ] && [ -e "$d" ] && echo "$d: $(df -hT "$d" | tail -1 | awk '{print $2, "size", $3, "avail", $5, "mount", $7}') perms $(stat -c '%A %U' "$d")"
+done
+if [ -n "${TMPDIR:-}" ] && [ -d "$TMPDIR" ]; then
+  head -c 1024 /dev/zero > "$TMPDIR/persist_marker_${PBS_JOBID}" && echo "marker written: $TMPDIR/persist_marker_${PBS_JOBID}"
+  ls -la "$TMPDIR"
+else
+  echo "TMPDIR not set by PBS (or not a directory): no per-job scratch"
+fi
+echo "--- ulimit -f (max file size): $(ulimit -f)"
+echo "done $(date -Is)"

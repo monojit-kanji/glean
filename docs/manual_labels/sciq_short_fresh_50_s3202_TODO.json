@@ -1,0 +1,409 @@
+{
+ "sample": "cache/mistral-7b-instruct__short_fresh/sciq/generations.jsonl; random.Random(3202).sample of 50 sealed fresh ids (D4 secondary evaluation)",
+ "labelled_blind": null,
+ "criterion": null,
+ "labels": null,
+ "ambiguous": [],
+ "items": [
+  {
+   "id": "sciq2_10132",
+   "question": "How is the chance of survival affected when animals lack parental care?",
+   "answer": "The absence of parental care can decrease an animal's chance of survival, particularly for young.",
+   "gold": [
+    "decreased"
+   ]
+  },
+  {
+   "id": "sciq2_10245",
+   "question": "What is the name of an uncharged particle whose weight is nearly equal to that of a proton?",
+   "answer": "Neutron.",
+   "gold": [
+    "a neutron"
+   ]
+  },
+  {
+   "id": "sciq2_10365",
+   "question": "What term describes a disease in which the immune system attacks the body’s own cells?",
+   "answer": "Autoimmune disease.",
+   "gold": [
+    "autoimmune"
+   ]
+  },
+  {
+   "id": "sciq2_10466",
+   "question": "Ground subsidence is a consequences of the overuse of what?",
+   "answer": "Ground subsidence is a consequence of overuse of groundwater.",
+   "gold": [
+    "groundwater"
+   ]
+  },
+  {
+   "id": "sciq2_10904",
+   "question": "What term is used to describe an immunity that occurs after exposure to an antigen either from a pathogen or a vaccination?",
+   "answer": "The term is \"immune response\" or \"immunity,\" specifically \"adaptive immunity\" or \"acquired immunity.\"",
+   "gold": [
+    "adaptive immunity"
+   ]
+  },
+  {
+   "id": "sciq2_1128",
+   "question": "What are the closest relatives to modern angiosperms?",
+   "answer": "The closest relatives to modern angiosperms are seed ferns (Pteridosperms) and ganoid plants (Gnetopsids).",
+   "gold": [
+    "gnetophytes"
+   ]
+  },
+  {
+   "id": "sciq2_159",
+   "question": "What do you call the horizontal stems of a strawberry plant that run over the ground surface?",
+   "answer": "Runner strawberries or strawberry runners.",
+   "gold": [
+    "stolons"
+   ]
+  },
+  {
+   "id": "sciq2_1597",
+   "question": "What is the term for when a substance boils and changes to gas?",
+   "answer": "The term for when a substance boils and changes to gas is called \"boiling point\" or \"evaporation.\" The process is called \"evap",
+   "gold": [
+    "boiling point"
+   ]
+  },
+  {
+   "id": "sciq2_1641",
+   "question": "What is the shape of the thyroid gland?",
+   "answer": "The thyroid gland is butterfly-shaped.",
+   "gold": [
+    "butterfly-shaped"
+   ]
+  },
+  {
+   "id": "sciq2_2151",
+   "question": "What is the predominant stage in the life cycle of most scyphozoans?",
+   "answer": "The predominant stage in the life cycle of most scyphozoans is the adult medusa stage.",
+   "gold": [
+    "medusa"
+   ]
+  },
+  {
+   "id": "sciq2_2317",
+   "question": "What occurs when the pancreas doesn’t make enough insulin or else the body’s cells are resistant to the effects of insulin?",
+   "answer": "Type 2 diabetes develops.",
+   "gold": [
+    "diabetes"
+   ]
+  },
+  {
+   "id": "sciq2_2740",
+   "question": "Many glasses eventually crystallize, rendering them brittle and this?",
+   "answer": "Glasses can become brittle and prone to breaking due to crystallization over time.",
+   "gold": [
+    "opaque"
+   ]
+  },
+  {
+   "id": "sciq2_2766",
+   "question": "Transport epithelia that function in maintaining water balance also often function in disposal of what?",
+   "answer": "Waste products.",
+   "gold": [
+    "metabolic wastes"
+   ]
+  },
+  {
+   "id": "sciq2_3402",
+   "question": "What are carbonated beverages pressurized with?",
+   "answer": "Carbonated beverages are pressurized with carbon dioxide gas.",
+   "gold": [
+    "co2"
+   ]
+  },
+  {
+   "id": "sciq2_3507",
+   "question": "The relationships between groups of different species makes up a ___________.",
+   "answer": "The relationships between groups of different species is called \"interspecific relationships\" or \"interspecific interactions.\" It can also be referred to as \"biodiversity",
+   "gold": [
+    "community"
+   ]
+  },
+  {
+   "id": "sciq2_3811",
+   "question": "Different colors of light differ in terms of which important attribute?",
+   "answer": "Wavelength.",
+   "gold": [
+    "wavelengths"
+   ]
+  },
+  {
+   "id": "sciq2_3898",
+   "question": "Which equation improves upon the ideal gas law by adding two terms: one to account for the volume of the gas molecules and another for the attractive forces between them?",
+   "answer": "The equation is the Van der Waals equation: P = (nRT/V) - (an/V^2) + (bn/V),",
+   "gold": [
+    "van der waals"
+   ]
+  },
+  {
+   "id": "sciq2_397",
+   "question": "What process refers to a separation of charge within an atom or molecule?",
+   "answer": "Ionization.",
+   "gold": [
+    "polarization"
+   ]
+  },
+  {
+   "id": "sciq2_4263",
+   "question": "What kind of ph would you find in water from bogs?",
+   "answer": "Acidic PH, typically ranging from 3.5 to 5.5.",
+   "gold": [
+    "lower ph"
+   ]
+  },
+  {
+   "id": "sciq2_4761",
+   "question": "What do neutral atoms have the same number of?",
+   "answer": "Neutral atoms have the same number of protons and electrons.",
+   "gold": [
+    "electrons and protons"
+   ]
+  },
+  {
+   "id": "sciq2_5108",
+   "question": "Archaeal cell walls contain a variety of polysaccharides and proteins but lack what?",
+   "answer": "Archaeal cell walls lack peptidoglycan, a common component found in bacterial cell walls.",
+   "gold": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "sciq2_5209",
+   "question": "What are the two ways animals can manage their internal environment?",
+   "answer": "Animals can manage their internal environment through homeostasis, which involves maintaining a stable internal condition, and through metabolic processes, such as digestion and",
+   "gold": [
+    "regulating or conforming"
+   ]
+  },
+  {
+   "id": "sciq2_5337",
+   "question": "What kind of interference is observed when the paths differ by a whole wavelength, and the waves arrive in phase?",
+   "answer": "Constructive interference.",
+   "gold": [
+    "constructive interference"
+   ]
+  },
+  {
+   "id": "sciq2_5494",
+   "question": "What  supports life, and is also needed for the water cycle and weather?",
+   "answer": "The answer is the atmosphere.",
+   "gold": [
+    "atmosphere"
+   ]
+  },
+  {
+   "id": "sciq2_5802",
+   "question": "What is the name of the cell that results when a sperm nucleus fuses with a egg nucleus?",
+   "answer": "Zygote.",
+   "gold": [
+    "a zygote"
+   ]
+  },
+  {
+   "id": "sciq2_583",
+   "question": "How many years ago may the earliest fungi have evolved?",
+   "answer": "The earliest fungi are estimated to have evolved around 1 billion years ago.",
+   "gold": [
+    "600 million"
+   ]
+  },
+  {
+   "id": "sciq2_5841",
+   "question": "Elasticity is the ability of a material to return to its original shape after being stretched or?",
+   "answer": "Yes, elasticity is the property of a material to return to its original shape after being deformed by an external force.",
+   "gold": [
+    "compressed"
+   ]
+  },
+  {
+   "id": "sciq2_6304",
+   "question": "The force exerted by a diving board is conservative, provided the internal friction is this?",
+   "answer": "Internal friction makes a diving board non-conservative.",
+   "gold": [
+    "negligible"
+   ]
+  },
+  {
+   "id": "sciq2_6320",
+   "question": "During which phase do sister chromatids separate and the centromeres divide?",
+   "answer": "Anaphase.",
+   "gold": [
+    "anaphase"
+   ]
+  },
+  {
+   "id": "sciq2_6526",
+   "question": "Humans need lipids for many vital functions such as storing energy and forming what?",
+   "answer": "Cell membranes.",
+   "gold": [
+    "cell membranes"
+   ]
+  },
+  {
+   "id": "sciq2_6712",
+   "question": "What is the main form of energy storage in plants?",
+   "answer": "The main form of energy storage in plants is in the form of starch and sugars, particularly glucose, in their cells.",
+   "gold": [
+    "starch"
+   ]
+  },
+  {
+   "id": "sciq2_6762",
+   "question": "Ecology is a major branch of what higher-level \"classification\" of science?",
+   "answer": "Ecology is a major branch of the biological sciences.",
+   "gold": [
+    "biology"
+   ]
+  },
+  {
+   "id": "sciq2_6886",
+   "question": "An example of beta decay is the emission of an electron by a carbon-14 what?",
+   "answer": "A: Nucleus, releasing a beta particle (electron) and an antineutrino.",
+   "gold": [
+    "nucleus"
+   ]
+  },
+  {
+   "id": "sciq2_7257",
+   "question": "When a supercooled liquid boils, the temperature drops as the liquid is converted to what?",
+   "answer": "The temperature drops as the supercooled liquid boils and turns into gas (steam or bubbles).",
+   "gold": [
+    "vapor"
+   ]
+  },
+  {
+   "id": "sciq2_7413",
+   "question": "Which plant group has vascular tissue, seeds, and flowers?",
+   "answer": "Angiosperms (flowering plants) have vascular tissue, seeds, and flowers.",
+   "gold": [
+    "angiosperms"
+   ]
+  },
+  {
+   "id": "sciq2_7436",
+   "question": "What are the infoldings of the inner membrane called?",
+   "answer": "The infoldings of the inner membrane of the mitochondrion are called cristae.",
+   "gold": [
+    "cristae"
+   ]
+  },
+  {
+   "id": "sciq2_7501",
+   "question": "Different types of interference include destructive and what else?",
+   "answer": "Constructive interference is another type of interference.",
+   "gold": [
+    "constructive"
+   ]
+  },
+  {
+   "id": "sciq2_7521",
+   "question": "The afferent arterioles service about 1.3 million of what in each kidney?",
+   "answer": "The afferent arterioles supply blood to about 1.3 million nephrons in each kidney.",
+   "gold": [
+    "nephrons"
+   ]
+  },
+  {
+   "id": "sciq2_7800",
+   "question": "Tropical rainforest, temperate grassland, and tundra are examples of what type of biomes?",
+   "answer": "Terrestrial biomes.",
+   "gold": [
+    "terrestrial"
+   ]
+  },
+  {
+   "id": "sciq2_7807",
+   "question": "What is required to partially overcome the attractive forces between molecules in a solid to form a liquid?",
+   "answer": "An increase in temperature or application of pressure is required to partially overcome intermolecular forces in a solid and form a liquid.",
+   "gold": [
+    "energy"
+   ]
+  },
+  {
+   "id": "sciq2_8058",
+   "question": "What do you call the illness that occurs when harmful bacteria enter the digestive system in food?",
+   "answer": "Food poisoning.",
+   "gold": [
+    "food poisoning"
+   ]
+  },
+  {
+   "id": "sciq2_8188",
+   "question": "Which organ is the control center of the nervous system?",
+   "answer": "The brain is the control center of the nervous system.",
+   "gold": [
+    "the brain"
+   ]
+  },
+  {
+   "id": "sciq2_8357",
+   "question": "What can all living things sense and respond to in their environment?",
+   "answer": "All living things can sense and respond to stimuli in their environment, such as light, temperature, touch, sound, and chemicals.",
+   "gold": [
+    "stimuli"
+   ]
+  },
+  {
+   "id": "sciq2_8364",
+   "question": "Potassium, calcium, and magnesium are considered what kind of nutrients?",
+   "answer": "Minerals.",
+   "gold": [
+    "macronutrients"
+   ]
+  },
+  {
+   "id": "sciq2_8600",
+   "question": "Speciation, convergent evolution, and coevolution are types of what process?",
+   "answer": "These are types of evolutionary processes.",
+   "gold": [
+    "macroevolution"
+   ]
+  },
+  {
+   "id": "sciq2_894",
+   "question": "What is the leading cause of death in the united states?",
+   "answer": "The leading cause of death in the United States is heart disease.",
+   "gold": [
+    "heart disease"
+   ]
+  },
+  {
+   "id": "sciq2_9099",
+   "question": "What is the process by which plants capture the energy of sunlight and use carbon dioxide from the air (and water) to make their own food called?",
+   "answer": "Photosynthesis.",
+   "gold": [
+    "photosynthesis"
+   ]
+  },
+  {
+   "id": "sciq2_9754",
+   "question": "What are models good for?",
+   "answer": "Models are good for representing complex systems, making predictions, and simulating various scenarios.",
+   "gold": [
+    "they give us an idea of what the real thing is like"
+   ]
+  },
+  {
+   "id": "sciq2_991",
+   "question": "What gas associated with global warming is released when limestone is heated during the production of cement?",
+   "answer": "Carbon dioxide is released when limestone is heated during cement production.",
+   "gold": [
+    "carbon dioxide"
+   ]
+  },
+  {
+   "id": "sciq2_9925",
+   "question": "In what organ does pepsin help break down proteins?",
+   "answer": "The stomach, specifically in the gastric juice, is where pepsin helps break down proteins.",
+   "gold": [
+    "stomach"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# HaloScope prompt (docs/related_work_protocols.md): plain text, no chat template,
+#   "Answer the question concisely. Q: {question} A:"  (haloscope/hal_det_llama.py, line 194)
+# Evidence: TrackLGD states no prompt; its predecessor HaluGNN builds TruthfulQA "following the
+# HaloScope (Du et al., 2024)"; HaloScope's code is the only public code in this lineage; one plain
+# prompt also works for TrackLGD's base model Gemma2-9B, which has no chat template.
+# Decoding stays as the group states it (HaluGNN Sec. 4.1, CausalGaze A.1): T=0.6, top-k 50, top-p 0.9.
+# New answers + features (cache/mistral-7b-instruct__hs/). Test questions = baseline split ids.
+cache_tag: hs
+generation:
+  use_chat_template: false
+  prompt: "Answer the question concisely. Q: {question} A:"
+  max_new_tokens: 64             # HaloScope max_new_tokens=64
+  first_line_only: true
+  first_sentence_only: false
+  label_method: fuzzy_match      # TriviaQA/SciQ (manual check: docs/label_check_sciq.md)
+dataset:
+  split:
+    reuse_default_split: true
+train:
+  run_name: hs
+per_dataset:
+  truthfulqa:
+    generation:
+      label_method: rouge_diff
+    labels:                      # TruthfulQA labels: the labeler with the lowest manual-check error
+      set: judge                 # (docs/truthfulqa_labels.md); switch with labels.set=/labels.method=
+      method: llm_judge
+  halueval:
+    generation:
+      answer_source: provided    # HaluEval keeps its provided answers; only the prompt changes

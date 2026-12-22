@@ -1,0 +1,861 @@
+{
+ "sample": "cache/mistral-7b-instruct__short_fresh/triviaqa/generations.jsonl; random.Random(3201).sample of 50 sealed fresh ids (D4 secondary evaluation)",
+ "labelled_blind": null,
+ "criterion": null,
+ "labels": null,
+ "ambiguous": [],
+ "items": [
+  {
+   "id": "bb_1078",
+   "question": "Who composed the opera Cosi Fan Tutte?",
+   "answer": "Wolfgang Amadeus Mozart composed the opera \"Cosi Fan Tutte.\"",
+   "gold": [
+    "Mozart",
+    "Joannes Chrysostomus Wolfgangus Theophilus Mozart",
+    "Moatzart, Wolfgang Amadeus",
+    "Mozart, Wolfgang Amadeus",
+    "Moatzart",
+    "The Story of Mozart",
+    "Motzart",
+    "Johannes Chrysostomus Wolfgangus Theophilus Mozart",
+    "Motzart, Wolfgang Amadeus",
+    "Wolfgang amadeus mozart",
+    "Wolfgang Motzart",
+    "W A Mozart"
+   ]
+  },
+  {
+   "id": "bb_110",
+   "question": "English economist and physician Nicholas Barbon helped to pioneer which type of insurance in 1666?",
+   "answer": "Fire insurance",
+   "gold": [
+    "Fire insurance",
+    "Buildings insurance",
+    "Farm Insurance in Pennsylvania",
+    "Commercial property insurance",
+    "Property & casualty insurance",
+    "Fire Insurance",
+    "Property insurance",
+    "buildings insurance",
+    "farm insurance in pennsylvania",
+    "commercial property insurance",
+    "property insurance",
+    "fire insurance"
+   ]
+  },
+  {
+   "id": "bb_488",
+   "question": "Considered unlucky in Italy, probably because its Roman numerals are an anagram of a Latin word which can mean loosely 'I have lived', implying 'I am dead' ?",
+   "answer": "Mmm, the number.",
+   "gold": [
+    "17",
+    "seventeen"
+   ]
+  },
+  {
+   "id": "bt_363",
+   "question": "On what date does official grouse shooting start",
+   "answer": "The start date for official grouse shooting varies by country and region.",
+   "gold": [
+    "August 12th",
+    "Aug 12",
+    "12 August",
+    "August 12",
+    "12th August",
+    "august 12th",
+    "aug 12",
+    "12 august",
+    "august 12",
+    "12th august"
+   ]
+  },
+  {
+   "id": "bt_379",
+   "question": "What was the former name of The Home Guard",
+   "answer": "The former name of the Home Guard was \"Local Defence Volunteers\" (LDV) in the United Kingdom.",
+   "gold": [
+    "Local Defence Volunteers",
+    "Home Guard (United Kingdom)",
+    "British Home Guard",
+    "british home guard",
+    "home guard united kingdom",
+    "local defence volunteers"
+   ]
+  },
+  {
+   "id": "bt_4078",
+   "question": "In the Inspector Morse series what is the christian name of Sergeant Lewis' wife",
+   "answer": "Helen.",
+   "gold": [
+    "Valerie",
+    "Valerie (song)",
+    "Valerie (disambiguation)",
+    "valerie",
+    "valerie disambiguation",
+    "valerie song"
+   ]
+  },
+  {
+   "id": "dpql_1447",
+   "question": "Which confectionary manufacturer markets Galaxy milk chocolate?",
+   "answer": "Mars, Incorporated",
+   "gold": [
+    "Mars",
+    "Fourth planet",
+    "Sol 4",
+    "Mars surface features",
+    "Mars/Planet",
+    "Hydrology of Mars",
+    "Magnetosphere of Mars",
+    "Marte (planet)",
+    "Mars (planet)",
+    "Sol-4",
+    "2003 opposition of Mars",
+    "4th planet"
+   ]
+  },
+  {
+   "id": "dpql_2259",
+   "question": "What construction of nature inspired a 1960s women’s hairdo?",
+   "answer": "The beehive hairdo was inspired by the rounded shape of a beehive.",
+   "gold": [
+    "Beehive",
+    "Bee hives",
+    "Bee colonies",
+    "Bee colony",
+    "Bee hive",
+    "WBC hives",
+    "Beehive symbolism",
+    "Skep",
+    "WBC hive",
+    "Utah state emblem",
+    "Beehive (beekeeping)",
+    "Log gum"
+   ]
+  },
+  {
+   "id": "dpql_98",
+   "question": "Which cigarette manufacturer used to boast of its tobacco ‘It’s Toasted’?",
+   "answer": "Lucky Strike.",
+   "gold": [
+    "Lucky Strike",
+    "L.S.M.F.T.",
+    "It's Toasted",
+    "Cigarette camps",
+    "Lsmft",
+    "Lucky Strike Cigarettes",
+    "Lucky Strike (cigarette)",
+    "Lucky Strikes",
+    "Lucky cigarette",
+    "l s m f t",
+    "lsmft",
+    "lucky strike"
+   ]
+  },
+  {
+   "id": "jp_419",
+   "question": "Who was the wife of Zeus and the mother of Ares?",
+   "answer": "Aphrodite is not the wife of Zeus or the mother of Ares.",
+   "gold": [
+    "Hera",
+    "Hêra",
+    "Aegophagus",
+    "aegophagus",
+    "hera",
+    "hêra"
+   ]
+  },
+  {
+   "id": "odql_12519",
+   "question": "Bad Guys, You Give a Little Love & So You Wanna be a Boxer are all songs from which musical?",
+   "answer": "\"Matilda The Musical\"",
+   "gold": [
+    "Bugsy Malone",
+    "bugsy malone"
+   ]
+  },
+  {
+   "id": "odql_15122",
+   "question": "Which tennis player born in 1969 won 22 Grand Slam singles titles and Olympic Gold in 1988?",
+   "answer": "Steffi Graf",
+   "gold": [
+    "Steffi Graf",
+    "Peter Graf",
+    "Stephanie Maria Graf",
+    "Steffie graf",
+    "Stefanie Graf",
+    "Steffi Graff",
+    "Steffie Graf",
+    "Stefi Graf",
+    "stefi graf",
+    "steffi graf",
+    "peter graf",
+    "steffie graf"
+   ]
+  },
+  {
+   "id": "odql_2860",
+   "question": "'Spring' and 'Rhenish' are the popular names given to symphonies by which composer?",
+   "answer": "The composer with popular symphonies named \"Spring\" (No.",
+   "gold": [
+    "ROBERT SCHUMANN",
+    "Schumann, Robert Alexander",
+    "Robert Schumann",
+    "Ballets to the music of Robert Schumann",
+    "Robert Alexander Schumann",
+    "ballets to music of robert schumann",
+    "robert alexander schumann",
+    "schumann robert alexander",
+    "robert schumann"
+   ]
+  },
+  {
+   "id": "odql_4228",
+   "question": "What is the Spanish word for a 'Bullfight'?",
+   "answer": "Corrida de toros.",
+   "gold": [
+    "CORRIDA",
+    "Corrida",
+    "Corrida (disambiguation)",
+    "corrida",
+    "corrida disambiguation"
+   ]
+  },
+  {
+   "id": "odql_4856",
+   "question": "Who was the youngest ever Pope?",
+   "answer": "The youngest Pope on record was Pope Liberius I, who was around 19 or 20 years old when he was elected in 352",
+   "gold": [
+    "BENEDICT IX",
+    "150th pope",
+    "145th pope",
+    "Theophylactus III",
+    "Benedict Ix",
+    "147th pope",
+    "Benedict IX",
+    "Pope benedict ix",
+    "Pope Benedict IX",
+    "pope benedict ix",
+    "theophylactus iii",
+    "benedict ix"
+   ]
+  },
+  {
+   "id": "odql_5974",
+   "question": "According to the Bible, who was renamed Israel because he wrestled with God?",
+   "answer": "Jacob was renamed Israel after wrestling with God (Genesis 32:28).",
+   "gold": [
+    "JACOB",
+    "Yaʿaqov",
+    "Yaʿqob",
+    "Yaakov",
+    "Yaʿăqōḇ",
+    "Yacov",
+    "Yaakov Avinu",
+    "Ya'kov",
+    "Yaacob",
+    "Yaʿakov",
+    "Yaaqov",
+    "Jacob"
+   ]
+  },
+  {
+   "id": "odql_6295",
+   "question": "By what name was Australia known before British colonisation?",
+   "answer": "The land Down Under was known as \"New Holland\" by European explorers before British colonization.",
+   "gold": [
+    "New Holland",
+    "Nova Hollandia",
+    "New Holland (disambiguation)",
+    "new holland",
+    "new holland disambiguation",
+    "nova hollandia"
+   ]
+  },
+  {
+   "id": "qb_5371",
+   "question": "Who played Brad Pitt’s wife Theresa Mills in the film ‘Seven’?",
+   "answer": "Gwyneth Paltrow played Brad Pitt's wife Theresa Mills in the film 'Seven'.",
+   "gold": [
+    "Gwyneth Paltrow",
+    "Gwynyth Paltrow",
+    "Gwneth Paltrow",
+    "Gwyneth Paltro",
+    "Gwynnyth Paltrow",
+    "Apple Blythe Alison Martin",
+    "Gwyneth paltrow",
+    "Gwenneth Paltrow",
+    "Gwenyth Paltrow",
+    "Gwyneth K. Paltrow",
+    "Gwyneth K Paltrow",
+    "Gweneth Paltrow"
+   ]
+  },
+  {
+   "id": "qb_5458",
+   "question": "Which religion was founded by Guru Nanak in the 16th Century?",
+   "answer": "Sikhism",
+   "gold": [
+    "Sikhism",
+    "Sikh faith",
+    "Sikhi",
+    "Sikhsim",
+    "Sikh Brahmins",
+    "Sikhism Other Observations",
+    "Sikh religion",
+    "The Sikh Religion",
+    "The Ten Gurus",
+    "Sikism",
+    "Baptized Sikh",
+    "Sikkhi"
+   ]
+  },
+  {
+   "id": "qb_7625",
+   "question": "The 2002 film ‘We Were Soldiers’ is set in which war?",
+   "answer": "The Vietnam War.",
+   "gold": [
+    "Vietnam War",
+    "Vietnam war",
+    "The Vietnam War",
+    "Viet-Nam War",
+    "United States invasion of Vietnam",
+    "Resistance War Against America",
+    "Vietnam War operations and battles",
+    "Second Indo-Chinese War",
+    "Viet Nam War",
+    "'Nam",
+    "US War in Vietnam",
+    "War in vietnam"
+   ]
+  },
+  {
+   "id": "qb_8762",
+   "question": "Sound engineer Peter Lodge first announced which phrase on the London Undergound rail network in 1969?",
+   "answer": "\"Mind the gap.\"",
+   "gold": [
+    "Mind the gap",
+    "Mind The Gap",
+    "Watch the gap",
+    "Please Mind the Gap",
+    "Mind the Gap",
+    "mind gap",
+    "watch gap",
+    "please mind gap"
+   ]
+  },
+  {
+   "id": "qb_8937",
+   "question": "Gibraltar is linked by ferry to which North African city?",
+   "answer": "Tangier, Morocco.",
+   "gold": [
+    "Tangier",
+    "Tanjier, MO",
+    "Tangiers, Morocco",
+    "Prefecture of Tanger-Assilah",
+    "Port Tangier",
+    "Ṭanja",
+    "Tangiers",
+    "Tangere",
+    "Tánger",
+    "International zone of Tangier",
+    "Tanger-Assilah",
+    "Tanjah"
+   ]
+  },
+  {
+   "id": "qg_2413",
+   "question": "On July 24, 1911, future US. Senator (R, Connecticut) Hiram Bingham III “discovered” what Peruvian city?",
+   "answer": "Machu Picchu",
+   "gold": [
+    "Machu Picchu",
+    "Macchu picchu",
+    "Machu",
+    "2010 Machu Picchu floods",
+    "Machu Pikchu",
+    "Macchu Picchu",
+    "Machu Pichu",
+    "Manchu pichu",
+    "Machupicchu",
+    "Macchu Pichu",
+    "Machu Pitchu",
+    "Machu picchu"
+   ]
+  },
+  {
+   "id": "qg_3023",
+   "question": "Who broke Lou Gehrig's record by playing in his 2131st consecutive professional baseball game on September 6, 1995?",
+   "answer": "Cal Ripken Jr.",
+   "gold": [
+    "Cal Ripken, Jr",
+    "Calvin Ripken, Jr.",
+    "Cal Ripken, Jr.",
+    "Cal ripkien",
+    "Cal Ripken, Junior",
+    "Ripken, Cal, Jr.",
+    "Cal Ripkin Jr",
+    "Cal Ripken",
+    "Cal Ripken Junior",
+    "Cal ripkin",
+    "Cal, Jr. Ripken",
+    "Calvin Edwin Ripken, Jr."
+   ]
+  },
+  {
+   "id": "qg_869",
+   "question": "March 30, 1853 saw the birth of one of the most influential painters of all time, Vincent van Gogh, in what European country?",
+   "answer": "The Netherlands",
+   "gold": [
+    "The Netherlands",
+    "NETHERLANDS",
+    "The netherland",
+    "Nederlandia",
+    "Climate of the Netherlands",
+    "Administrative divisions of the netherlands",
+    "The Netheralands",
+    "Nyderlandai",
+    "Northern Netherlands",
+    "Holland (country)",
+    "Administrative divisions of the Netherlands",
+    "Netherlands"
+   ]
+  },
+  {
+   "id": "qw_1116",
+   "question": "\"In the 1956 film \"\"The Ten Commandments\"\", who played Moses?\"",
+   "answer": "Charlton Heston played Moses in the 1956 film \"The Ten Commandments.\"",
+   "gold": [
+    "Charlton Heston",
+    "Holly Heston Rochell",
+    "John Charles Carter",
+    "Charleton Heston",
+    "Charleston Heston",
+    "Holly Rochell",
+    "Chuck Heston",
+    "Heston, Charlton",
+    "Carlton Heston",
+    "Holly Heston",
+    "Charlton heston",
+    "charleston heston"
+   ]
+  },
+  {
+   "id": "qw_11689",
+   "question": "The 2010 Six Nations Championship, the 11th series of an annual rugby union competition contested by the six major Northern Hemisphere rugby union national teams, was won by France. Which nation won it in 2009 and came second in 2010 and 2011?",
+   "answer": "England won the Six Nations Championship in 2009. Wales came second in 2010 and 2011.",
+   "gold": [
+    "Ireland",
+    "Irlanda",
+    "Island ireland",
+    "Ireland (region)",
+    "Irlandia",
+    "Erin's Isle",
+    "Airlan",
+    "West Coast of Ireland",
+    "The island of Ireland",
+    "Island Ireland",
+    "Ireland (island)",
+    "Irland"
+   ]
+  },
+  {
+   "id": "qw_13617",
+   "question": "\"Who was King of England when Daniel Defoe published \"\"Robinson Crusoe\"\" and Jonathan Swift published \"\"Gulliver's Travels\"\"?\"",
+   "answer": "King William III and II (William of Orange) was on the English throne during the publication of both \"Robinson Crusoe\" by Daniel Defoe",
+   "gold": [
+    "George I",
+    "George the First",
+    "King George I",
+    "George 1",
+    "George I (disambiguation)",
+    "king george i",
+    "george i disambiguation",
+    "george 1",
+    "george i",
+    "george first"
+   ]
+  },
+  {
+   "id": "qw_1983",
+   "question": "What is the name of the world's largest church, that was begun in 1450, finished in 1600 and consecrated by Pope Urban XIII in 1626?",
+   "answer": "Saint Peter's Basilica, Vatican City.",
+   "gold": [
+    "St Peter's, Rome",
+    "Saint Peter's Basillica",
+    "Patriarchal Basilica of St. Peter",
+    "New St. Peter's Basilica",
+    "Saint Peter's Basilica",
+    "Saint Peter's, Rome",
+    "Archpriest of St. Peter's Basilica",
+    "Il Basilica Di San Pietro",
+    "St. Peter’s Basilica",
+    "Basilica of Rome",
+    "Basilica di San Pietro",
+    "Peter, Basilica of Saint"
+   ]
+  },
+  {
+   "id": "qw_4039",
+   "question": "Gabriel Loire, Mordecai Ardon and Marcelle Ferron are known for their art work in what medium?",
+   "answer": "Gabriel Loire, Mordecai Ardon, and Marcelle Ferron are known for their art work in painting.",
+   "gold": [
+    "Stained glass",
+    "Silver stain (glass)",
+    "Stained-glass",
+    "Painted glass",
+    "Stain glass",
+    "Stained glass windows",
+    "Stained-glass windows",
+    "Stained glass window",
+    "Stained-glass window",
+    "Stain Glass",
+    "Stained Glass",
+    "stained glass"
+   ]
+  },
+  {
+   "id": "qw_5712",
+   "question": "\"In the original British series of \"\"Who Wants To Be A Millionaire\"\", question 8 was worth what amount?\"",
+   "answer": "£50,000",
+   "gold": [
+    "8,000",
+    "eight thousand",
+    "8000",
+    "8 000"
+   ]
+  },
+  {
+   "id": "qw_7430",
+   "question": "Beatrice Tinsley was well known in what field?",
+   "answer": "Beatrice Tinsley was well known in the field of astronomy and astrophysics.",
+   "gold": [
+    "Astronomy",
+    "Astronomical",
+    "Astronomic",
+    "Stellar astronomy",
+    "Astronomical arts",
+    "Stars and Planets",
+    "Space astronomy",
+    "Multi-messenger astronomy",
+    "Space stuff",
+    "multi messenger astronomy",
+    "astronomic",
+    "stellar astronomy"
+   ]
+  },
+  {
+   "id": "qw_8288",
+   "question": "In 2006, who became the second basketball player to score over 80 points in an NBA game?",
+   "answer": "Wilt Chamberlain (in 1962, not 2006) and Kobe Bryant (2006) are",
+   "gold": [
+    "Kobe Bryant",
+    "Kobe (C) Bryant",
+    "KB24",
+    "Nba allstar 2007 mvp",
+    "Kobe time",
+    "Kobe Bean Bryant",
+    "Kobe Byrant",
+    "Kobe b",
+    "Bryant, Kobe",
+    "Kobe Bryant's 81-point game",
+    "Kode bryant",
+    "Coby Bryant"
+   ]
+  },
+  {
+   "id": "qw_8454",
+   "question": "\"A \"\"land run\"\" into which current state of the USA began at noon on 22 April 1889, when an estimated 50,000 people lined up to race to claim 160 acre (0.65 km2) pieces of the available 2 million acres (8,000 km)?\"",
+   "answer": "The Land Rush of 1889 was a mass land claim event in the USA where 50,000 people raced to stake",
+   "gold": [
+    "Oklahoma",
+    "Okla.",
+    "Oklahoma, United States",
+    "Sooner State",
+    "Forty-Sixth State",
+    "Religion in Oklahoma",
+    "Culture of Oklahoma",
+    "46th State",
+    "Oklahoma (U.S. state)",
+    "Oklahoma, USA",
+    "State of Oklahoma",
+    "List of Oklahoma State Symbols"
+   ]
+  },
+  {
+   "id": "qw_9600",
+   "question": "Which golf club is designed to hit the ball the furthest distance?",
+   "answer": "A: Driver.",
+   "gold": [
+    "Driver",
+    "Driver (disambiguation)",
+    "Drivers",
+    "Driver (film)",
+    "Key driver",
+    "driver disambiguation",
+    "driver film",
+    "driver",
+    "drivers",
+    "key driver"
+   ]
+  },
+  {
+   "id": "qz_4739",
+   "question": "The lyric Always sunny in a rich man's world', is from which song?",
+   "answer": "The lyric \"Always sunny in a rich man's world\" is from the song \"Money (That's What I Want)\" by",
+   "gold": [
+    "Money, Money, Money",
+    "Money Money Money",
+    "money money money"
+   ]
+  },
+  {
+   "id": "qz_6235",
+   "question": "Captain Corelli's mandolin is a book a film set in which country",
+   "answer": "Italy and Greece.",
+   "gold": [
+    "Greece",
+    "Yunanistan",
+    "Griekenland",
+    "Hellenic republic",
+    "Elláda",
+    "Graecia",
+    "The Hellenic Republic",
+    "Ελλάς",
+    "Eládha",
+    "Yananistan",
+    "Republic of Greece",
+    "Elliniki Dimokratía"
+   ]
+  },
+  {
+   "id": "sfq_10001",
+   "question": "Which month of the year came second in the Roman calendar?",
+   "answer": "The second month in the Roman calendar was February.",
+   "gold": [
+    "April",
+    "㋃",
+    "Apr.",
+    "The Cruellest Month",
+    "April 31",
+    "Апрель",
+    "31 April",
+    "Aprill",
+    "Mali traven",
+    "April (month)",
+    "april month",
+    "april"
+   ]
+  },
+  {
+   "id": "sfq_14452",
+   "question": "In which town is the Octagon Theatre?",
+   "answer": "The Octagon Theatre is in Bolton, United Kingdom.",
+   "gold": [
+    "Bolton",
+    "Bolton, Greater Manchester",
+    "Bolton, Lancashire",
+    "Bolton, Manchester",
+    "Bolton, England",
+    "Worktown",
+    "Bolton, United Kingdom",
+    "bolton england",
+    "bolton lancashire",
+    "bolton greater manchester",
+    "bolton manchester",
+    "bolton"
+   ]
+  },
+  {
+   "id": "sfq_16789",
+   "question": "Which Australian cricketer scored a record number of runs for a number 11 batsman in a Test Match innings, during the first Ashes Test of 2013 at Trent Bridge?",
+   "answer": "Shane Watson scored 111 runs.",
+   "gold": [
+    "Ashton Agar",
+    "Ashton Charles Agar",
+    "Agar, Ashton",
+    "ashton agar",
+    "agar ashton",
+    "ashton charles agar"
+   ]
+  },
+  {
+   "id": "sfq_17743",
+   "question": "The composer Peter Warlock was the father of which art critic?",
+   "answer": "Roger Fry.",
+   "gold": [
+    "BRIAN SEWELL",
+    "Brian Sewell",
+    "Brian Sewel",
+    "brian sewell",
+    "brian sewel"
+   ]
+  },
+  {
+   "id": "sfq_18471",
+   "question": "Euclid of Alexandria established the foundations of which branch of mathematics?",
+   "answer": "Euclid of Alexandria is known for establishing the foundations of geometry through his influential text, \"Elements.\"",
+   "gold": [
+    "Geometry",
+    "Geometric properties",
+    "Geometrical property",
+    "Elementary geometry",
+    "Geometery",
+    "Geometrical",
+    "Geomertry",
+    "Geometic",
+    "Geometrically",
+    "Geometric",
+    "Geometric features",
+    "geometry"
+   ]
+  },
+  {
+   "id": "sfq_20546",
+   "question": "'We Will Stand Together' is a song to music from which classical work?",
+   "answer": "The classical work \"We Will Stand Together\" is not directly associated with any specific classical music composition.",
+   "gold": [
+    "Nimrod",
+    "נִמְרֹד",
+    "Nimrod (town)",
+    "Nimrod (king)",
+    "Nembroth",
+    "Nebród",
+    "Nimud",
+    "Nimrōḏ",
+    "Nimrod (Bible)",
+    "נִמְרוֹד",
+    "Nebrod",
+    "Nemruth"
+   ]
+  },
+  {
+   "id": "sfq_3072",
+   "question": "\"Who produces the perfumes \"\"Opium\"\" and \"\"Rive Gauche\"\"?\"",
+   "answer": "Yves Saint Laurent (YSL) produces the perfumes \"Opium\" and \"Rive Gauche.\"",
+   "gold": [
+    "Yves Saint Laurent",
+    "Yves Saint-Laurent",
+    "Yves Saint Laurent (disambiguation)",
+    "Yves St Laurent",
+    "Yves St. Laurent",
+    "yves st laurent",
+    "yves saint laurent",
+    "yves saint laurent disambiguation"
+   ]
+  },
+  {
+   "id": "sfq_559",
+   "question": "Glenn Miller played which musical instrument?",
+   "answer": "Glenn Miller was a bandleader and trombone player.",
+   "gold": [
+    "Trombone",
+    "Harmonic glissando",
+    "Zugposaune",
+    "Trombone (instrument)",
+    "Inverted glissando",
+    "False glissando",
+    "Trombone slide",
+    "Trombones",
+    "Trombonist",
+    "Trombone position",
+    "Trombone smear",
+    "Slide trombone"
+   ]
+  },
+  {
+   "id": "tb_1235",
+   "question": "The 1938 work The Black Jacobins by C. L. R. James is an account of what upheaval that took place between 1791 and 1804?",
+   "answer": "The Haitian Revolution.",
+   "gold": [
+    "Haitian revolution",
+    "Haïtian Revolution",
+    "Haitian Slave Revolt",
+    "Second War of Haitian Independence",
+    "Santo Domingo rebellion",
+    "Haitian Revolution",
+    "St. Domingue Slave Revolt",
+    "Santo Domingo Rebellion",
+    "Haitian Rebellion",
+    "second war of haitian independence",
+    "haitian revolution",
+    "santo domingo rebellion"
+   ]
+  },
+  {
+   "id": "tc_3129",
+   "question": "Proteus and Nereid are moons of which planet?",
+   "answer": "Proteus and Nereid are moons of Neptune.",
+   "gold": [
+    "Neptune",
+    "8th planet",
+    "Le Verrier's planet",
+    "Neptuno (planet)",
+    "Neptune the blue ocean planet",
+    "Planet Neptune",
+    "Sol 8",
+    "Sol IIX",
+    "Neptune (Planet)",
+    "Neptune's weather",
+    "Neptune (astronomy)",
+    "Astronomy Neptune"
+   ]
+  },
+  {
+   "id": "wh_1274",
+   "question": "In Osacar Wilde's The Importance of Being Earnest who utters the line 'a handbag' ?",
+   "answer": "The character Algernon Moncrieff says the line \"a handbag\" in Oscar Wilde's The Importance of Being Earnest.",
+   "gold": [
+    "LADY BRACKNELL",
+    "Algernon Moncrieff",
+    "Bunburyist",
+    "Importance of being earnest",
+    "The Importance of Being Earnest",
+    "Bunburying",
+    "Cecily Cardew",
+    "Bunburyism",
+    "Lady Lancing",
+    "Bunburyists",
+    "The importance of being earnest",
+    "Ernest Worthing"
+   ]
+  },
+  {
+   "id": "wh_522",
+   "question": "\"What traditional herb is used in a \"\"Margharita\"\" pizza ?\"",
+   "answer": "Basil is a traditional herb used in a Margharita pizza.",
+   "gold": [
+    "BASIL",
+    "Tukmaria",
+    "Subja",
+    "Takmaria",
+    "Basil",
+    "Falooda seed",
+    "Ocymum basilicum",
+    "Sabja",
+    "Basil seed",
+    "O. basilicum",
+    "Ocimum basilicum",
+    "Sweet basil"
+   ]
+  },
+  {
+   "id": "wh_868",
+   "question": "Which Scottish author who died in 1930 had Ignatius as one of his christian names?",
+   "answer": "Robert Louis Stevenson (Ignatius Reid Stevenson)",
+   "gold": [
+    "ARTHUR CONAN DOYLE",
+    "A Conan Doyle",
+    "Arthur Conan-Doyle",
+    "Arthur Conan Ignatius, Sir Doyle",
+    "Arthur Conan Doyle",
+    "Doyle, Arthur Conan",
+    "Doyle, Sir Arthur Conan",
+    "Sir Conan Doyle",
+    "Sir Arthur Doyle",
+    "Sir Arthur Conan Doyle",
+    "Arthur C. Doyle",
+    "Arthur Conan Ignatius Doyle"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "squad",
+  "n": 1500,
+  "n_samples": null,
+  "sample_seed": 42,
+  "sources": [
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/../../TrackLGD/data/cwse/squad/plain_text/train-00000-of-00001.parquet",
+      "sha256": "ea7f52bac024f6b1bdc7aaa2a4ee302cba8c2fdc8d4a235cf18a9a5196b6175b"
+    }
+  ]
+}

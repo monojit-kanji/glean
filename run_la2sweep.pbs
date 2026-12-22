@@ -1,0 +1,46 @@
+#!/bin/bash
+# =============================================================================
+# §30 (docs/beat_plan.md §30): LA2 entropy-regularisation sweep, VALIDATION ONLY. NEW script. One job = one (LLM, dataset, graph):
+# the 5 conditions (lam0, lam0p001, lam0p01, lam0p1: train.entropy_lambda, norm none; ln1: λ 1, norm log_nodes) x 5 seeds, each trained
+# (src.train) and evaluated on validation (src.evaluate --splits val) through `python -m src.plus.la2sweep run` (guard: only the §30 keys
+# differ from the reference run mllm_<graph>; outputs only under outputs_la2_20261211/), then the val diagnostics at the best
+# checkpoints of the 5 conditions and of the λ = 1 reference (read-only). No sealed test is read. Finished seeds / conditions are skipped.
+#   qsub -v "LLM=llama2-7b-chat,DATASET=triviaqa,GRAPH=g" run_la2sweep.pbs     (submitted by scripts/la2sweep_waiter.sh)
+#   DRY=1 LLM=... DATASET=... GRAPH=g bash run_la2sweep.pbs                    (CPU: the guard for the 5 conditions only)
+# =============================================================================
+#PBS -N tracklgd_la2
+#PBS -q workq
+#PBS -l select=1:ncpus=4:ngpus=1:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+set -euo pipefail
+LLM="${LLM:?pass LLM}"; DATASET="${DATASET:?pass DATASET}"; GRAPH="${GRAPH:?pass GRAPH (g|r)}"; DRY="${DRY:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+CONDS="lam0 lam0p001 lam0p01 lam0p1 ln1"
+if [ "$DRY" = 1 ]; then
+  for c in $CONDS; do python -m src.plus.la2sweep guard "$LLM" "$DATASET" "$GRAPH" "$c"; done
+  exit 0
+fi
+mkdir -p logs
+exec > "logs/la2_${LLM}_${DATASET}_${GRAPH}_${PBS_JOBID:-local}.out" 2> "logs/la2_${LLM}_${DATASET}_${GRAPH}_${PBS_JOBID:-local}.err"
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): §30 LLM=$LLM dataset=$DATASET graph=$GRAPH CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+nvidia-smi -L || true
+echo "access log lines at start: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+O="outputs_la2_20261211/$LLM/$DATASET"
+for c in $CONDS; do
+  echo "== [$c] $(date +%T)"
+  python -m src.plus.la2sweep run "$LLM" "$DATASET" "$GRAPH" "$c" train
+  if [ -s "$O/la2_${GRAPH}_$c/eval/$DATASET/summary_val.json" ]; then echo "la2_${GRAPH}_$c: eval_val already done"
+  else python -m src.plus.la2sweep run "$LLM" "$DATASET" "$GRAPH" "$c" eval_val; fi
+done
+echo "== [diag] $(date +%T)"
+python -m src.plus.la2sweep diag "$LLM" "$DATASET" "$GRAPH"
+echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+echo "finished at $(date)"

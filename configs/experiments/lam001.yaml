@@ -1,0 +1,4 @@
+# Entropy-weight ablation (Eq. 9). Paper: lambda = 1. Same features, labels and split as baseline.
+train:
+  run_name: lam001
+  entropy_lambda: 0.01

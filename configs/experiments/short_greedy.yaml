@@ -1,0 +1,22 @@
+# Short answers with greedy decoding instead of HaluGNN's T = 0.6 sampling (TrackLGD does not say).
+cache_tag: short_greedy
+generation:
+  chat_prompt: "Answer the following question with a short answer of a few words. Do not explain.\nQ: {question}"
+  max_new_tokens: 32
+  first_sentence_only: true
+  do_sample: false
+  label_method: fuzzy_match
+dataset:
+  split:
+    reuse_default_split: true
+train:
+  run_name: short_greedy
+per_dataset:
+  truthfulqa:
+    generation:
+      label_method: rouge_diff
+    labels:
+      set: judge
+      method: llm_judge
+  halueval:
+    cache_tag: null

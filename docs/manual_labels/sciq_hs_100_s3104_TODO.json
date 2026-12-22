@@ -1,0 +1,909 @@
+{
+ "sample": "cache/mistral-7b-instruct__hs/sciq/generations.jsonl; random.Random(3104).sample of 100 train+val ids not used by any earlier manual sample",
+ "labelled_blind": null,
+ "criterion": null,
+ "labels": null,
+ "ambiguous": [],
+ "items": [
+  {
+   "id": "sciq_10",
+   "question": "About how tall can mid-ocean ridges be?",
+   "answer": "Mid-ocean ridges typically range from 1,000 to 4,000 feet (300 to 1,200 meters) in height above the ocean floor. However, some parts of the Mid-Atlantic Ridge can reach up to 16,0",
+   "gold": [
+    "about 2 km"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_11",
+   "question": "What are by far the most common type of invertebrate?",
+   "answer": "The most common type of invertebrate is the arthropod, which includes insects, arachnids, crustaceans, and others. They make up over 75% of all described animal species.",
+   "gold": [
+    "insects"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_121",
+   "question": "How often should women perform a breast self-exam?",
+   "answer": "The American Cancer Society recommends that women should perform a breast self-exam at least every month. However, recent studies suggest that regular breast self-exams have not been proven to reduce breast cancer mortality. Therefore, it's important for women to be familiar with their breasts and report any changes to their",
+   "gold": [
+    "monthly"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_19",
+   "question": "What term means the amount of water vapor in the air?",
+   "answer": "The term is \"humidity.\" Specifically, \"relative humidity\" refers to the amount of water vapor present in the air relative to the maximum amount that the air can hold at a given temperature. Absolute humidity refers to the actual mass of water vapor present in a given volume of air.",
+   "gold": [
+    "humidity"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_195",
+   "question": "What part of the male reproductive system is involved with the most common disorders?",
+   "answer": "The most common disorders in the male reproductive system affect the testicles and the duct system, particularly the epididymis and the vas deferens, which can result in conditions such as varicocele, hydrocele, epididymitis, vasectomy, and infertility.",
+   "gold": [
+    "the testes"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_223",
+   "question": "Plants require air, water, nutrients, and what in order to live and survive?",
+   "answer": "Plants require air, water, nutrients (specifically macronutrients like nitrogen, phosphorus, and potassium, and micronutrients like iron, zinc, and manganese), and sunlight to live and survive.",
+   "gold": [
+    "light"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_227",
+   "question": "What is telomere shortening associated with?",
+   "answer": "Telomere shortening is associated with aging and cellular senescence, as well as various diseases such as cancer and neurodegenerative disorders. It occurs when the protective cap at the end of chromosomes, composed of repetitive DNA sequences, becomes progressively shorter with each cell division, eventually leading to",
+   "gold": [
+    "aging"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_231",
+   "question": "Lenses that focus light are called what?",
+   "answer": "Converging lenses or optical lenses. They focus light by bending or refracting it to form an image.",
+   "gold": [
+    "converging lenses"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_233",
+   "question": "Often represented by an arrow, a vector is a measurement that has both size and what?",
+   "answer": "Direction. Vectors are mathematical entities that have both magnitude (size) and direction associated with them.",
+   "gold": [
+    "direction"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_237",
+   "question": "How many families are known quarks divided into?",
+   "answer": "Quarks are not divided into families in the same way that elementary particles like electrons and neutrinos are. Instead, they are grouped into three generations based on their masses and other properties. Each generation includes a up-type quark and a down-type quark. So, there are six quarks in",
+   "gold": [
+    "three"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_25",
+   "question": "By the year 2050, 25 percent of the population of the united states will be 60 years of age or older. the cdc estimates that 80 percent of those 60 years and older have one or more chronic disease associated with deficiencies of this?",
+   "answer": "Vitamin D. The aging population is disproportionately affected by Vitamin D deficiency, as chronic diseases associated with it are prevalent among older adults.",
+   "gold": [
+    "immune system"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_254",
+   "question": "Hormones are often regulated through what?",
+   "answer": "Hormones are often regulated through feedback mechanisms involving the hypothalamus, pituitary gland, and target organs. These mechanisms help maintain homeostasis by adjusting the release of hormones in response to changing physiological conditions.",
+   "gold": [
+    "feedback loops"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_257",
+   "question": "What cells does the skeletal system make?",
+   "answer": "The skeletal system does not produce cells. Instead, it is made up of various types of cells, including osteoblasts, osteocytes, and osteoclasts, which form and maintain the bones. Additionally, other cell types such as chondrocytes produce cartilage",
+   "gold": [
+    "blood cells"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_267",
+   "question": "The speed of a wave through connected harmonic oscillators depends on the distance between them, the spring constant, and the what?",
+   "answer": "The mass of the oscillators. The speed of a wave through connected harmonic oscillators is given by the equation v = √(k/m), where v is the wave speed, k is the spring constant, and m is the mass of the oscillators.",
+   "gold": [
+    "mass"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_270",
+   "question": "What is the only light that people can see?",
+   "answer": "The only light that people can see is visible light, which is a portion of the electromagnetic spectrum that is detectable by the human eye.",
+   "gold": [
+    "visible light"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_272",
+   "question": "If the dna from all 46 chromosomes in a human cell nucleus was laid out end to end, it would measure approximately how long?",
+   "answer": "The total length of all 46 human chromosomes is estimated to be around 2 meters or 6.6 feet.",
+   "gold": [
+    "two meters"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_277",
+   "question": "Mollusks have a true coelom and a complete what?",
+   "answer": "Mollusks have a true coelom and a complete metanephridial system. The metanephridial system is a complex excretory system found in mollusks and some other invertebrates. It consists of metanephridia, which are tub",
+   "gold": [
+    "digestive system"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_298",
+   "question": "Where are liverworts most often found?",
+   "answer": "Liverworts are most often found in damp, shady environments, particularly on rocks, soil, or dead wood in forests. They can also be found in other moist habitats such as near water or in mossy areas.",
+   "gold": [
+    "along stream beds"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_299",
+   "question": "What does a continuous string of earthquakes indicate about a volcano?",
+   "answer": "A continuous string of earthquakes can indicate that a volcano is experiencing magma movement beneath its surface, potentially leading to an eruption.",
+   "gold": [
+    "eruption is close"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_31",
+   "question": "What is the term for the total kinetic energy of moving particles of matter?",
+   "answer": "The term for the total kinetic energy of moving particles of matter is called translational kinetic energy. It is the energy of motion due to the particles' linear motion or displacement from one place to another. However, it's important to note that the kinetic energy of a system can also",
+   "gold": [
+    "thermal energy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_316",
+   "question": "What controls all five senses?",
+   "answer": "The brain controls all five senses. Each sense has specific areas in the brain responsible for processing the information received from the sensory organs.",
+   "gold": [
+    "nervous system"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_329",
+   "question": "A dilute solution is one that has a relatively small amount of what?",
+   "answer": "A dilute solution is one that has a relatively small amount of solute (substance being dissolved) in a large amount of solvent (substance doing the dissolving).",
+   "gold": [
+    "dissolved solute"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_335",
+   "question": "What do induction cooktops have under their surface?",
+   "answer": "Induction cooktops have a layer of magnetic material under their surface that generates an electromagnetic field when current is passed through it, which then heats up a compatible cookware directly.",
+   "gold": [
+    "electromagnets"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_336",
+   "question": "How many types of molecular orbitals can form from the overlap of two atomic s orbitals on adjacent atoms?",
+   "answer": "Two types of molecular orbitals can form from the overlap of two atomic s orbitals on adjacent atoms: a bonding molecular orbital and an antibonding molecular orbital.",
+   "gold": [
+    "two"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_346",
+   "question": "The lancelet lacks what feature that distinguishes vertebrates?",
+   "answer": "The lancelet, a type of cartilaginous fish, lacks a bony skeleton that is present in most vertebrates.",
+   "gold": [
+    "backbone"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_351",
+   "question": "About half of what type of radiation is absorbed in the first 15 meters of water?",
+   "answer": "Approximately half of gamma radiation is absorbed in the first 15 meters of seawater.",
+   "gold": [
+    "solar"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_355",
+   "question": "Traits controlled by genes on the sex chromosomes are called what?",
+   "answer": "Traits controlled by genes on the sex chromosomes are called sex-linked traits. These traits exhibit different patterns of inheritance in males and females due to the way sex chromosomes are passed on during meiosis. In humans, the X chromosome is the sex chromosome, and traits linked",
+   "gold": [
+    "sex-linked traits"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_362",
+   "question": "What type of diseases occur when the immune system attacks normal body cells?",
+   "answer": "Autoimmune diseases occur when the immune system mistakenly attacks and damages normal body cells. Examples include rheumatoid arthritis, lupus, and type 1 diabetes.",
+   "gold": [
+    "autoimmune"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_394",
+   "question": "What is the outer layer of the exoskeleton called?",
+   "answer": "The outer layer of an exoskeleton is typically called the cuticle. It is a thin, often chitinous layer that provides protection and structural support for the organism wearing the exoskeleton.",
+   "gold": [
+    "cuticle"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_399",
+   "question": "What is a form of cell division in prokaryotic organisms that produces identical offspring?",
+   "answer": "Binary fission is a form of cell division in prokaryotic organisms that produces identical offspring. In binary fission, a single cell grows and separates into two identical daughter cells.",
+   "gold": [
+    "binary fission"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_405",
+   "question": "What kind of drugs are formulated to help deal with hiv and herpes as well as influenza and two types of hepatitis?",
+   "answer": "Antiretroviral drugs are used to treat HIV, while antiviral drugs are used to treat herpes, influenza, and hepatitis A and B. These drugs work by inhibiting the replication of the virus in the body. It is important to note that different drugs may be used to treat",
+   "gold": [
+    "antiviral drugs"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_410",
+   "question": "What do ionic bonds form between?",
+   "answer": "Ionic bonds form between an ion (a positively charged ion or a negatively charged ion) from one atom and an oppositely charged ion from another atom. This creates a stable compound with a crystal lattice structure, where the positive and negative ions are evenly distributed.",
+   "gold": [
+    "metals and nonmetals"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_412",
+   "question": "What occurs when competing species evolve different adaptations?",
+   "answer": "When competing species evolve different adaptations, they may reduce direct competition and increase coexistence, allowing both species to survive in the same habitat. This phenomenon is known as adaptive radiation or niche differentiation.",
+   "gold": [
+    "specialization"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_44",
+   "question": "The overall voltage of the battery is therefore the sum of ________ of the individual cells.",
+   "answer": "voltages. So, the overall voltage of a battery is the sum of the voltages of all the individual cells.",
+   "gold": [
+    "voltages"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_45",
+   "question": "Organisms that live deep in the ocean must be able to withstand what?",
+   "answer": "Organisms that live deep in the ocean must be able to withstand extreme pressure and lack of sunlight.",
+   "gold": [
+    "extreme water pressure"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_472",
+   "question": "What is the process called where nitrogen is repeatedly recycled through the biosphere?",
+   "answer": "The process is called the nitrogen cycle. It involves the conversion of atmospheric nitrogen into forms that can be used by organisms, their consumption and excretion, and the eventual return of nitrogen to the atmosphere.",
+   "gold": [
+    "nitrogen cycle"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_474",
+   "question": "What are the most successful phylum of plants?",
+   "answer": "The most successful phyla of plants are the Angiosperms (flowering plants) and the Gymnosperms (naked seed plants), which together make up over 99% of all known extant plant species.",
+   "gold": [
+    "angiosperms"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_478",
+   "question": "Schrödinger’s approach uses three quantum numbers (n, l, and ml) to specify any of what type of function, associated with a particular energy?",
+   "answer": "Schrödinger's approach uses the quantum numbers n, l, and ml to specify the state of an electron in an atom, associated with a particular energy level. These quantum numbers describe the orbital shape and the orientation of the orbital in space. Specifically, n represents the energy level, l",
+   "gold": [
+    "wave function"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_480",
+   "question": "What type of fluid cushions the fetus and helps protect it from injury?",
+   "answer": "Amniotic fluid, a clear, protective liquid, surrounds and cushions the fetus in the amniotic sac during pregnancy. It helps maintain a consistent temperature, reduces the risk of infection, and allows for fetal movement.",
+   "gold": [
+    "amniotic"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_489",
+   "question": "The medium moves back and forth in the same direction as the wave in what type of wave?",
+   "answer": "In a longitudinal wave, the medium oscillates or moves back and forth in the same direction as the wave itself. Examples include sound waves in air and compression waves in a spring.",
+   "gold": [
+    "longitudinal wave"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_49",
+   "question": "What record shows that dinosaurs originated 200-250 million years ago?",
+   "answer": "Fossil records and radiometric dating of rocks containing dinosaur fossils provide evidence that dinosaurs existed during the Mesozoic Era, which spans from approximately 252 to 66 million years ago. The oldest known dinosaur fossils date back to around 201",
+   "gold": [
+    "fossil record"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_497",
+   "question": "Compounds containing which element are the basis of all known life?",
+   "answer": "Compounds containing carbon are the basis of all known life. Specifically, organic compounds, which are mostly made up of carbon, hydrogen, oxygen, and nitrogen, are the building blocks of all living organisms.",
+   "gold": [
+    "carbon"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_500",
+   "question": "Invertebrates (and higher animals) can also be placed in one of two groups based on how they develop as what?",
+   "answer": "Invertebrates (and higher animals) can be classified into two groups based on their mode of development: holoblastic (radially symmetric) and meroblastic (bilaterally symmetric). Holoblastic development involves the entire blastula undergoing cleavage, forming a hollow ball of",
+   "gold": [
+    "embryos"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_523",
+   "question": "What type of components of the biosphere do chemical elements and water pass through during ecosystem recycle?",
+   "answer": "Chemical elements and water pass through various components of the biosphere during ecosystem recycling, including the atmosphere, soil, and living organisms (producers, consumers, and decomposers). This process, also known as the biogeochemical cycle, allows nutrients to be continuously reused",
+   "gold": [
+    "biotic and abiotic"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_535",
+   "question": "Does atmospheric pressure increase or decrease as the altitude increases?",
+   "answer": "Atmospheric pressure decreases as altitude increases.",
+   "gold": [
+    "decreases"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_537",
+   "question": "What do you call a quantity of motion that has both size as well as direction?",
+   "answer": "Momentum. Momentum is a vector quantity, meaning it has both magnitude and direction. It is defined as mass in motion, represented by the formula p = mv, where p is momentum, m is mass, and v is velocity.",
+   "gold": [
+    "vector"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_547",
+   "question": "Quarks are very tiny particles of matter that make up what?",
+   "answer": "Quarks are the fundamental particles that make up protons and neutrons, which in turn make up the nucleus of an atom. They are also found in other subatomic particles, such as mesons. Quarks combine to form composite particles through the strong nuclear force.",
+   "gold": [
+    "protons and neutrons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_549",
+   "question": "The right and left hip bones, with the addition of the sacrum and coccyx form what section of the skeleton?",
+   "answer": "The pelvic girdle. The right and left hip bones, also known as ilium, form the anterior part of the pelvic girdle, while the sacrum and coccyx make up the posterior part. Together, they form a ring-like structure that supports the abdominal and",
+   "gold": [
+    "pelvis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_554",
+   "question": "About what percentage of the earth's water is fresh water?",
+   "answer": "Approximately 2.5% of the earth's total water is fresh water, with about 1.1% of this being readily accessible for human use.",
+   "gold": [
+    "three percent"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_556",
+   "question": "What is an estimation of all of the organic matter available as food, and involves measuring biomass in terrestrial environments?",
+   "answer": "This is known as biomass estimation or biomass mapping. It involves measuring the amount and weight of living organisms, such as plants, animals, and microbes, in terrestrial environments to estimate the total organic matter available as food. This information is crucial for understanding ecosystem processes, food webs, and",
+   "gold": [
+    "net primary productivity"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_578",
+   "question": "What cycle is part of cellular respiration and makes atp and naph?",
+   "answer": "The citric acid cycle, also known as the Krebs cycle, is part of cellular respiration where ATP is produced through substrate-level phosphorylation, and NADH and FADH2 are generated as byproducts. It occurs in the mitochondrial matrix.",
+   "gold": [
+    "krebs"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_582",
+   "question": "How frequently do high tides occur?",
+   "answer": "High tides occur approximately every 12 hours and 25 minutes, as they are caused by the gravitational forces of the moon and sun. However, the exact number of high tides per day can vary depending on the location and the shape of the coastline. In some places, there can be two",
+   "gold": [
+    "every 12 hours"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_612",
+   "question": "What is an adaptation?",
+   "answer": "An adaptation is a change or modification in an organism or system to better fit its environment and increase its chances of survival. It can involve physical or behavioral changes. For example, a polar bear's white fur is an adaptation for camouflage in snowy environments. Similarly, a bird's be",
+   "gold": [
+    "favorable trait"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_614",
+   "question": "By exploding what the space probes get separated from their launchers?",
+   "answer": "Space probes get separated from their launchers by the explosive force of the launch vehicle's rocket engines during liftoff. Once the space probe reaches the required velocity, the launch vehicle's upper stage or the space probe itself separates to continue its mission independently.",
+   "gold": [
+    "bolts"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_615",
+   "question": "What is the energy that matter possesses because of its location or structure?",
+   "answer": "The energy that matter possesses due to its location or structure is called potential energy. It depends on the position of an object in a gravitational field or the configuration of atoms or molecules in a substance.",
+   "gold": [
+    "potential energy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_618",
+   "question": "Unlike prokaryotic chromosomes, eukaryotic chromosomes are what?",
+   "answer": "Eukaryotic chromosomes are complex structures enclosed by a nuclear membrane, containing histone proteins and non-histone proteins, and are much larger than prokaryotic chromosomes.",
+   "gold": [
+    "linear"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_643",
+   "question": "The chains in cellulose stack in parallel rows held together by hydrogen bonds between which groups?",
+   "answer": "Hydrogen bonds form between the hydroxyl groups on adjacent cellulose chains in the parallel rows.",
+   "gold": [
+    "hydroxl groups"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_655",
+   "question": "What type of reactions absorb heat from their surroundings?",
+   "answer": "Endothermic reactions absorb heat from their surroundings.",
+   "gold": [
+    "endothermic"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_659",
+   "question": "What are catalysts in living things called?",
+   "answer": "In living organisms, catalysts are called enzymes. Enzymes are biological catalysts that speed up chemical reactions in the body without being consumed in the process.",
+   "gold": [
+    "enzymes"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_664",
+   "question": "Angiosperm seed develops inside of what?",
+   "answer": "Angiosperm seeds develop inside fruits, which in turn develop from an ovary in a flower. This enclosure of the seed in a fruit is a defining characteristic of angiosperms, giving them their common name \"flowering plants.\"",
+   "gold": [
+    "an ovary"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_684",
+   "question": "What are the biggest groups of stars called?",
+   "answer": "The biggest groups of stars are called galaxy clusters. A galaxy cluster is a massive gravitationally bound system that consists of thousands to millions of galaxies, dark matter, and gas. It is the largest structure in the universe held together by gravity.",
+   "gold": [
+    "galaxies"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_693",
+   "question": "Where does most of the earth's energy come from?",
+   "answer": "Most of the Earth's energy comes from the sun. Solar energy is the primary source of heat and light for the planet. Other sources of energy include geothermal energy from the Earth's interior, and energy from the movement and interaction of the Earth's crust, water, and atmosphere. However,",
+   "gold": [
+    "sun"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_695",
+   "question": "What determines how long a planet's orbit is around the sun?",
+   "answer": "A planet's orbit around the sun is determined primarily by its mass and the mass of the sun, as well as the initial conditions of its formation. The larger the masses involved, the longer the orbit. Additionally, the elliptical shape of the orbit can also affect the length of a year on a planet",
+   "gold": [
+    "distance"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_696",
+   "question": "Anaerobic cellular respiration does not require the presence of what (by the very fact it is anaerobic, specifically)?",
+   "answer": "Oxygen. Anaerobic cellular respiration occurs in the absence of oxygen.",
+   "gold": [
+    "oxygen"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_711",
+   "question": "What are tiny hairs that line the bronchi called?",
+   "answer": "The tiny hairs that line the bronchi are called cilia. These hairs help to move mucus and other particles out of the lungs.",
+   "gold": [
+    "cilia"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_714",
+   "question": "What type of organism generally lives in or on its host?",
+   "answer": "Parasites are organisms that live in or on other organisms, deriving nutrients and sometimes causing harm.",
+   "gold": [
+    "parasite"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_733",
+   "question": "Where do recent rocks point towards on earth?",
+   "answer": "Recent rocks point towards the direction of active tectonic plate boundaries, such as volcanic regions and earthquake zones, where new crust is being formed or old crust is being destroyed. This is due to the geological processes of plate tectonics, which involve the constant movement and interaction of Earth",
+   "gold": [
+    "north magnetic pole"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_741",
+   "question": "What do ecologists study at every level?",
+   "answer": "Ecologists study the interactions between organisms and their environment at various levels, including populations, communities, ecosystems, and the biosphere.",
+   "gold": [
+    "ecosystems"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_744",
+   "question": "Reactants may also be present in such low concentrations that it is unlikely they will meet and do what?",
+   "answer": "React, or undergo a chemical reaction. In other words, the reaction may not occur due to the low concentration of reactants.",
+   "gold": [
+    "collide"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_769",
+   "question": "What branch of science is concerned with matter and the changes that it can undergo?",
+   "answer": "Chemistry. Chemistry is the scientific discipline that deals with the properties, composition, and structure of matter, as well as the changes it undergoes during various chemical reactions. It is a fundamental science that plays a crucial role in understanding the natural world and developing new technologies.",
+   "gold": [
+    "chemistry"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_773",
+   "question": "What form of matter has a fixed volume but not a fixed shape?",
+   "answer": "A gas. A gas has a fixed volume when it is contained within a container, but its shape can change depending on the container's shape.",
+   "gold": [
+    "liquid"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_776",
+   "question": "When resources are limited, populations exhibit what type of growth?",
+   "answer": "When resources are limited, populations exhibit logistic growth, which is an S-shaped curve, meaning the growth rate eventually slows and levels off.",
+   "gold": [
+    "logistic growth"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_79",
+   "question": "What living species of bird is considered the  largest of the raptors?",
+   "answer": "The Andean Condor is the largest living species of bird in the raptor family, with a wingspan that can reach up to 10 feet (3 meters).",
+   "gold": [
+    "golden eagles"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_799",
+   "question": "What do you call nutrients that your body needs in fairly large amounts?",
+   "answer": "Macronutrients. These include carbohydrates, proteins, and fats, which provide energy and support various bodily functions.",
+   "gold": [
+    "macronutrients"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_81",
+   "question": "Horny ridges on the jaws serve the same function as what, for turtles?",
+   "answer": "Horny ridges on the jaws of turtles serve the same function as teeth. They help in grasping, holding, and crushing food.",
+   "gold": [
+    "teeth"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_834",
+   "question": "What causes symptoms associated with sickle-cell disease?",
+   "answer": "Sickle-cell disease is caused by a mutation in the gene that produces hemoglobin, a protein in red blood cells. This mutation leads to the production of abnormal, crescent-shaped red blood cells that can clump together and obstruct blood flow, leading to symptoms such",
+   "gold": [
+    "pleiotropic effects"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_835",
+   "question": "Candida and trichophyton are examples of disease-causing types of what organisms, which become parasitic?",
+   "answer": "Candida are fungi, and Trichophyton are dermatophytes, a type of fungus. Both can become parasitic and cause diseases, such as candidiasis and ringworm, respectively.",
+   "gold": [
+    "fungi"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_836",
+   "question": "What type of cells detect stimuli?",
+   "answer": "Sensory cells, which include various types such as photoreceptor cells for light, olfactory cells for smell, and auditory cells for sound, are responsible for detecting stimuli in the body.",
+   "gold": [
+    "sensory nerve cells"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_845",
+   "question": "The male gametophyte releases what, which swim - propelled by their flagella - to reach and fertilize the female gamete or egg?",
+   "answer": "Sperm cells are released by the male gametophyte, which swim towards the female gamete or egg using their flagella for fertilization.",
+   "gold": [
+    "sperm"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_858",
+   "question": "Proteins are categorized according to shape and what property, which correlates with it?",
+   "answer": "Proteins are categorized according to their three-dimensional structures or shapes, and this property is closely related to their functions.",
+   "gold": [
+    "solubility"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_864",
+   "question": "The percent yield is determined by calculating the ratio of actual yield by what?",
+   "answer": "Theoretical yield. Percent yield is expressed as a percentage of the theoretical yield that was achieved in the experiment.",
+   "gold": [
+    "theoretical yield"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_865",
+   "question": "What are located along convergent and divergent plate boundaries?",
+   "answer": "Along convergent plate boundaries, earthquakes and volcanoes are located. At divergent plate boundaries, earthquakes and mid-ocean ridges are found.",
+   "gold": [
+    "volcanoes"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_867",
+   "question": "Hydrogen-based fuel cells were and are used to provide what for manned space vehicles?",
+   "answer": "Hydrogen-based fuel cells were and are used to provide electricity and water for manned space vehicles. These fuel cells convert hydrogen and oxygen into electricity through an electrochemical reaction, with water being a byproduct. This onboard power source is essential for long-duration space missions where solar panels may not",
+   "gold": [
+    "electricity"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_870",
+   "question": "Associated with hair follicles, what type of oil gland is found all over the body and helps to lubricate and waterproof the skin and hair?",
+   "answer": "Sebaceous glands. These glands are located near the base of hair follicles and secrete an oily substance called sebum, which helps to keep the skin and hair moisturized and protected. They are found all over the body, not just in the scalp.",
+   "gold": [
+    "sebaceous gland"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_89",
+   "question": "What is the diffusion of water through a semipermeable membrane down its concentration gradient",
+   "answer": "Water molecules move from an area of higher concentration (outside the membrane) to an area of lower concentration (inside the membrane) through a semipermeable membrane, leading to the process of osmosis. This movement continues until the concentration of water on both sides of the membrane becomes",
+   "gold": [
+    "osmosis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_892",
+   "question": "Illustrating how form follows function, long, slender protein strands that make up what tissue are essential for contracting and relaxing?",
+   "answer": "The long, slender protein strands in muscle tissue, specifically actin and myosin, follow the function of enabling the muscle to contract and relax through a process of sliding filaments during muscle contraction.",
+   "gold": [
+    "muscle"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_899",
+   "question": "What theory states that there is no interaction between individual gas particles?",
+   "answer": "The theory that states there is no interaction between individual gas particles is called the \"ideal gas law\" or \"perfect gas\" theory. It is an approximation that assumes that the only forces acting on the gas particles are collisions with each other and the container walls, and that these collisions are perfectly elastic",
+   "gold": [
+    "kinetic theory"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_907",
+   "question": "Spongy bone is found inside bones and is lighter and less dense than compact bone because it is what?",
+   "answer": "Spongy bone, also known as trabecular bone, is a porous and lighter form of bone tissue that provides structural support while minimizing weight. It is primarily found in the ends of long bones and in the pelvis and vertebrae. Its structure consists of interconnected trabeculae,",
+   "gold": [
+    "porous"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_917",
+   "question": "Malonate plays what negative role on the enzyme succinate dehydrogenase?",
+   "answer": "Malonate, an intermediate in the citric acid cycle, inhibits succinate dehydrogenase by binding to its FAD cofactor, thereby preventing the enzyme from accepting electrons from succinate and inhibiting its activity.",
+   "gold": [
+    "inhibitor"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_93",
+   "question": "Skeletal muscles are attached to the skeleton by tough connective tissues called what?",
+   "answer": "Skeletal muscles are attached to the skeleton by tough connective tissues called tendons.",
+   "gold": [
+    "tendons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_933",
+   "question": "What disease is unpreventable in the type one form but may be prevented by diet if it is of the second type?",
+   "answer": "Type 1 diabetes is unpreventable, as it is an autoimmune disease. Type 2 diabetes, however, can be prevented or delayed through a healthy diet and lifestyle choices.",
+   "gold": [
+    "diabetes"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_939",
+   "question": "Most of the energy used by living things comes either directly or indirectly from where?",
+   "answer": "Most of the energy used by living things comes from the sun. Through a complex process called photosynthesis, plants convert sunlight into chemical energy that can be consumed by other organisms. This energy flows through food chains and webs, ultimately sustaining life on Earth.",
+   "gold": [
+    "sun"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_941",
+   "question": "What prevents new ovarian follicles from developing and suppresses uterine contractility?",
+   "answer": "The hormone estrogen, produced by growing ovarian follicles, feeds back to the pituitary gland to inhibit the release of follicle-stimulating hormone (FSH) and luteinizing hormone (LH), preventing new follicles from developing.",
+   "gold": [
+    "progesterone"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_944",
+   "question": "What happens to water vapor as it rises?",
+   "answer": "As water vapor rises in the atmosphere, it encounters cooler temperatures and condenses into clouds, releasing heat in the process. This forms the water droplets or ice crystals that make up clouds. Eventually, these clouds may produce precipitation, such as rain or snow, when the water drople",
+   "gold": [
+    "it cools"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_949",
+   "question": "What is the organ system that brings oxygen into the body and releases carbon dioxide?",
+   "answer": "The respiratory system is responsible for bringing oxygen into the body through inhalation and releasing carbon dioxide through exhalation.",
+   "gold": [
+    "lungs"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_958",
+   "question": "How do animals obtain nitrogen?",
+   "answer": "Animals obtain nitrogen by consuming it in the form of proteins from other organisms or from the air through a symbiotic relationship with nitrogen-fixing bacteria. They cannot directly convert atmospheric nitrogen into a usable form.",
+   "gold": [
+    "eating plants or organisms"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_968",
+   "question": "The first two electrons in lithium fill the 1s orbital and have the same sets of four what as the two electrons in helium?",
+   "answer": "The first two electrons in lithium have the same sets of four quantum numbers as the two electrons in helium. Both have n=1, l=0, and ml=0. However, lithium has one more electron that occupies a higher energy level.",
+   "gold": [
+    "quantum numbers"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_994",
+   "question": "What do you call the ancient cores of continents, where the earliest continental crust is now found?",
+   "answer": "These ancient cores of continents are called cratons. They are the oldest, most stable parts of the continents, and the continental crust found there is typically over 3 billion years old. Cratons are characterized by their relatively flat and stable topography, and they often contain some of the",
+   "gold": [
+    "cratons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_995",
+   "question": "In the case of the moose, predation is an additional factor that regulates what?",
+   "answer": "The population of moose. Predation, or being hunted by other animals, is an additional factor that helps regulate the size of moose populations.",
+   "gold": [
+    "population"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_998",
+   "question": "What are atoms with unstable nuclei are considered to be?",
+   "answer": "Atoms with unstable nuclei are called radioactive isotopes or radioisotopes. These atoms undergo radioactive decay, emitting radiation in the process, until they reach a stable nuclear configuration.",
+   "gold": [
+    "radioactive"
+   ],
+   "incorrect_refs": []
+  }
+ ]
+}

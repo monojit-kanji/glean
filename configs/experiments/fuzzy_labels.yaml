@@ -1,0 +1,7 @@
+# Improved string labels for TriviaQA / SciQ (stemming + stopwords + all aliases).
+# Same cached features and split ids; only labels change, identically for train/val/test.
+labels:
+  set: fuzzy
+  method: fuzzy_match
+train:
+  run_name: fuzzy_labels

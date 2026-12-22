@@ -1,0 +1,88 @@
+#!/bin/bash
+# =============================================================================
+# §21 MLLM sealed stage (docs/beat_plan.md §21.2). A NEW script (run_experiment.pbs was not edited while
+# scripts/mllm_waiter.sh ran); same queue, fixed MIG slice (pbs_gpu_policy.sh), conda env and offline HF as run_experiment.pbs.
+# Every python step runs through src.plus.mllm_final (in-process registration of the "mllm" sealed sets).
+#   DATASET, LLM (preset), STAGES:
+#     sealed_gen   needs docs/final_config_mllm.md: opens the <ds>_mllm seal (prepare, logged), answers + labels (generation
+#                  time), FULL features, pooled states + signals in cache/<LLM>__mllm_sealed/<ds> (TriviaQA, SciQ, HaluEval)
+#     score        every method ONCE on the sealed test: G, R (src.evaluate --fresh) and SAPLMA / linear_last / linear_mean
+#                  (src.plus.fresh_linear), full arm and (TriviaQA, SciQ) the 400 arm; TruthfulQA: the 5 CV fold tests
+#                  (eval --splits val test and fresh_linear per fold). A configuration whose output exists is skipped.
+#   qsub -v DATASET=sciq,LLM=qwen2-7b-instruct,STAGES=sealed_gen run_mllm_final.pbs
+# =============================================================================
+#PBS -N tracklgd_mllmf
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+set -euo pipefail
+DATASET="${DATASET:?pass DATASET}"
+LLM="${LLM:?pass LLM (preset)}"
+STAGES="${STAGES:?pass STAGES (sealed_gen | score)}"
+FRESH_MIN_GB="${FRESH_MIN_GB:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+CFG=configs/experiments/mllm.yaml
+mkdir -p logs
+exec > "logs/mllmf_${LLM}_${DATASET}_${PBS_JOBID:-local}.out" 2> "logs/mllmf_${LLM}_${DATASET}_${PBS_JOBID:-local}.err"
+
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): dataset=$DATASET llm=$LLM stages=[$STAGES] CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+nvidia-smi -L || true
+df -h "$PROJECT_DIR" | tail -1
+
+W=(python -m src.plus.mllm_final run)
+OFF="llm.offload_gpu_gib=8 llm.offload_skip_if_free_gib=1000"
+PROBES=saplma+linear_last+linear_mean
+O="outputs/$LLM/$DATASET"
+
+for st in $STAGES; do
+  echo "== [$st] $(date +%T)"
+  case "$st" in
+    sealed_gen)
+      [ "$DATASET" != truthfulqa ] || { echo "TruthfulQA has no sealed pool here (CV folds)" >&2; exit 2; }
+      FREE_GB=$(df -BG --output=avail "$PROJECT_DIR" | tail -1 | tr -dc 0-9)
+      [ "$FREE_GB" -ge "$FRESH_MIN_GB" ] || { echo "sealed_gen: only ${FREE_GB} GB free (< ${FRESH_MIN_GB}); the seal is not opened" >&2; exit 3; }
+      FOV=$(python -m src.plus.mllm_final fov --dataset "$DATASET" --config "$CFG" --override llm.preset="$LLM")
+      F=(--dataset "$DATASET" --config "$CFG" --override llm.preset="$LLM" dataset.fresh_set=mllm $FOV
+         generation.batch_size=64 features.min_free_disk_gb=5 features.store_scope=all $OFF)
+      "${W[@]}" src.data.prepare "${F[@]}"          # opens the seal (protocol.require_unsealed, logged)
+      "${W[@]}" src.features.generate "${F[@]}"     # answers + generation-time labels (fuzzy / provided), §20 settings
+      "${W[@]}" src.features.extract "${F[@]}"      # FULL features
+      "${W[@]}" src.plus.pool_features "${F[@]}" ;; # pooled states + certainty signals
+    score)
+      B=(--dataset "$DATASET" --config "$CFG" --override llm.preset="$LLM")
+      if [ "$DATASET" = truthfulqa ]; then
+        for k in 0 1 2 3 4; do
+          CV="dataset.split.mode=cv dataset.split.cv_fold=$k"
+          for m in g r; do
+            MO=""; [ $m = g ] && MO="graph.token_scope=answer"
+            [ -e "$O/mllm_${m}_f$k/eval/truthfulqa/summary.json" ] && { echo "mllm_${m}_f$k: already scored"; continue; }
+            "${W[@]}" src.evaluate "${B[@]}" train.run_name=mllm_${m}_f$k $CV $MO --splits val test
+          done
+          [ -e "$O/mllm_probes_f$k/plus_probes/fresh/summary_test.json" ] && { echo "mllm_probes_f$k: already scored"; continue; }
+          "${W[@]}" src.plus.fresh_linear "${B[@]}" $CV --spec mllm_probes/plus_probes:$PROBES
+        done
+      else
+        ARMS="full"; { [ "$DATASET" = triviaqa ] || [ "$DATASET" = sciq ]; } && ARMS="full 400"
+        for arm in $ARMS; do
+          S=""; TAG=mllm; [ $arm = 400 ] && { S=400; TAG=mllm400; }
+          for m in g r; do
+            MO=""; [ $m = g ] && MO="graph.token_scope=answer"
+            [ -e "$O/mllm_$m$S/eval/${DATASET}_mllm/summary.json" ] && { echo "mllm_$m$S: already scored"; continue; }
+            "${W[@]}" src.evaluate "${B[@]}" cache_tag=$TAG train.run_name=mllm_$m$S dataset.fresh_set=mllm $MO --fresh
+          done
+          [ -e "$O/mllm_probes$S/plus_probes/mllm/summary_test.json" ] && { echo "mllm_probes$S: already scored"; continue; }
+          "${W[@]}" src.plus.fresh_linear "${B[@]}" cache_tag=$TAG dataset.fresh_set=mllm --spec mllm_probes$S/plus_probes:$PROBES
+        done
+      fi ;;
+    *) echo "unknown stage $st" >&2; exit 2 ;;
+  esac
+done
+echo "finished at $(date)"

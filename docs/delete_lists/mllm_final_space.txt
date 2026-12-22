@@ -1,0 +1,15 @@
+# §21.7 disk plan (2026-11-22): candidate deletions for scripts/mllm_final_waiter.sh. NOT RUN; the user runs them.
+# Only TRAINING feature files of a finished Mistral experiment (A16 TriviaQA data scaling, master cache
+# cache/mistral-7b-instruct__short_a16/triviaqa, compact features). Kept: the A16 validation block (2,000 files, 8.4 GB), every
+# view's real pooled_last.npy / signals.json (SAPLMA, Part B), every checkpoint, every prediction file and every final table.
+# Why safe: these files were read only to TRAIN G10k / G20k / G40k (finished 2026-11-19); evaluation never reads training features
+# (patch 01); the A16 views hold symlinks to them (training only); G40k's checkpoints (A18 / A20 / FT7k5 initialisation) are kept;
+# no test reads the real A16 cache (test_a16_pipeline builds synthetic caches); the A17/A20 hash checks cover the A17 caches only.
+# Each list holds absolute paths of regular files, checked when written (none in the val block).
+#
+# NEEDED (shortfall ~53 GB + gate margins + ~20 GB reserve): block t40k_add, 20,000 files, 85.4 GB
+xargs -d '\n' rm -f -- < "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/delete_lists/a16_master_t40k_add_features.txt"
+#
+# OPTIONAL (more headroom; same reasoning): block t20k_add, 10,000 files, 43.1 GB; block t10k, 10,000 files, 42.5 GB
+# xargs -d '\n' rm -f -- < "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/delete_lists/a16_master_t20k_add_features.txt"
+# xargs -d '\n' rm -f -- < "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/delete_lists/a16_master_t10k_features.txt"

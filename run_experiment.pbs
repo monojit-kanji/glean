@@ -1,0 +1,314 @@
+#!/bin/bash
+# =============================================================================
+# One TrackLGD experiment for one dataset. Same setup as run_tracklgd.pbs
+# (workq, the fixed MIG slice in pbs_gpu_policy.sh, conda env, offline HF), plus:
+#   EXP     experiment config in configs/experiments/<EXP>.yaml (required)
+#   STAGES  which steps to run (default: everything up to validation-only eval)
+#   RUN     output folder name (default: the run_name inside the EXP yaml)
+#
+#   qsub -v DATASET=sciq,EXP=lam001 run_experiment.pbs
+#   qsub -v DATASET=sciq,EXP=lam001,STAGES=eval_test run_experiment.pbs      # final, once
+#   qsub -v DATASET=halueval,EXP=baseline,STAGES=cross,EVAL_DATASET=sciq run_experiment.pbs
+#
+# Stages (run in this order, each one resumes / skips finished work):
+#   prepare generate extract   build answers + features (only new for tagged caches)
+#   relabel                    write labels/<set>.json (if the EXP defines labels.method)
+#   train                      5 seeds -> outputs/<llm>/<dataset>/<RUN>/seed*/
+#   eval_val                   validation-only metrics (test is NOT computed)
+#   eval_test                  final val + test metrics: run ONCE for configs chosen on val
+#   cross                      score the test split of EVAL_DATASET with this run's checkpoints
+#   cross_all                  same for every other dataset (CROSS_TARGETS overrides the list)
+# TrackLGD+ Step 5, sealed test (each needs the dataset's UNSEAL line in docs/final_config_plus.md):
+#   fresh_gen                  fresh pool (docs/fresh_test_ids/<ds>.json): prepare + generate (+ relabel)
+#                              + extract + plus_feats in cache <preset>__<tag>_fresh, same settings as the run
+#                              (refuses below FRESH_MIN_GB free, before anything is read)
+#   fresh_sample               sampling-consistency features for the fresh pool (src.plus.sampling --pool fresh)
+#   eval_fresh                 score the TrackLGD run RUN on the fresh pool, ONCE (src.evaluate --fresh)
+#   fresh_linear               score saved linear-family detectors ONCE: FRESH_SPECS="<run>/<folder>:<m>+<m> ..."
+#                              (src.plus.fresh_linear; TruthfulQA: with FOLDS, on each CV test fold)
+#   TruthfulQA TrackLGD runs:  eval_test with FOLDS (scores the sealed CV test folds, once)
+# A15 (2026-11-16), enlarged TriviaQA training pool (data/plus/triviaqa_pool5k_ids.json), cache <preset>__<tag>_pool5k:
+#   pool5k_gen                 prepare + generate (answers, fuzzy labels) + relabel_sets LABEL_SETS (--ids all)
+#   pool5k_feats               extract + plus_feats (~16 GB per 1,000 answers; refuses below POOL5K_MIN_GB free)
+#   a15_cache                  CPU: combined development cache <preset>__<tag>_a15 (old 700/150 + pool 4,500/500;
+#                              feature symlinks, merged labels/signals/pooled states); run with the base EXP only
+#   A15 runs then use EXTRA_OVERRIDES="cache_tag=<tag>_a15 nsr.anchor_setup=<tag> dataset.fresh_set=fresh2"
+#   STACK_ARGS                 extra arguments for the stack stage (e.g. --bases tracklgd linear_mean --oof-seeds 0)
+# A16 (2026-11-17), nested TriviaQA training pool (data/plus/triviaqa_a16_ids.json), master cache <preset>__<tag>_a16:
+#   a16_gen                    prepare + generate + relabel_sets LABEL_SETS (--ids all) for A16_BLOCKS (e.g. "val t10k")
+#   a16_feats                  COMPACT features (features.store_scope=answer, ~4.2 GB per 1,000 answers) of A16_BLOCKS;
+#                              refuses below A16_MIN_GB free
+# A20 (2026-11-21), SciQ fresh_a20 carved from the A17 block t7k5_add (src/plus/a20.py, beat_plan.md §19):
+#   a20_v2_gen                 V2: 3 sampled answers per 6k5 TRAINING question (generation settings), fuzzy labels -> <tag>_a20_v2s
+#   a20_fresh                  needs docs/final_config_a20.md: opens the seal, copies the master rows into <tag>_fresh_a20,
+#                              then FULL features + pool_features (refuses below FRESH_MIN_GB free)
+#   (views are built on the CPU: python -m src.plus.a20 view --kind b|v2|v1)
+#   a16_view                   CPU view <preset>__<tag>_a16_<A16_SIZE> (train blocks of that size + val; symlinks), then
+#                              its signals + pooled_last (pool_features --pools last); run with the base EXP only
+#   A16 runs then use EXTRA_OVERRIDES="cache_tag=<tag>_a16_<size> graph.token_scope=answer features.store_scope=answer
+#                              nsr.anchor_setup=<tag> dataset.fresh_set=fresh3"
+# A16c (2026-11-18), CPU offload of the LLM when the slice is short of memory: EXTRA_OVERRIDES="llm.offload_gpu_gib=8"
+#   (generate / extract / relabel judges load through src/features/llm.py; same answers and features, slower)
+#   offload_check              GPU: offloaded load vs the stored all-GPU pool5k answers + features (bit-exact), speed
+#   relabel_sets              several label sets in one job: LABEL_SETS="set=method ..."
+#                              (e.g. "strict_judge=strict_judge bleurt_diff=bleurt_diff");
+#                              LABEL_IDS=dev labels train + val only (TrackLGD+, A11)
+#   nsr_linear                 robust detection, linear backbone on cached features (A10-A12, N2):
+#                              NSR_VARIANTS="bce fam fam_adv ..." (default: all), NSR_INPUTS="state cons"
+#                              (+ "oof" with NSR_OOF_BASE=<run>), NSR_OUT=<folder> (default nsr_linear)
+#   xtest_gen                  extra held-out test pool (Step 5): prepare + generate (+ relabel) with
+#                              the run's settings; answers only, no features are written
+#   eval_xtest                 score the finished run on that pool, features computed on the fly;
+#                              run ONCE for a final configuration (like eval_test)
+# TrackLGD+ phase (EXP=plus_base, docs/improvement_plan.md; old test splits are refused):
+#   plus_feats                 per-answer signals + pooled hidden states from the existing cache
+#   probes                     baselines (signals, linear probe per layer, SAPLMA, HaloScope), val only
+#   trainx_gen                 item 7: answers + labels + features (+ signals) for the extra TRAINING pool
+#                              (data/plus/<ds>_train_extra_ids.json) in cache/<preset>__<tag>_trainx
+#   FOLDS="0 1 2 3 4"          TruthfulQA: repeat the stages for each fixed CV fold (RUN gets _f<k>)
+#   sample                     lever C: k sampled answers per development question (GPU, LLM; resumable)
+#   consistency                lever C: consistency features from the samples (CPU, label-free)
+#   stack                      lever A: stacking on out-of-fold train predictions (CPU); STACK_BASE=<run>
+#   OOF_FOLDS="0 1 2 3 4"      stacking: repeat the stages for each train fold (RUN gets _oof<k>;
+#                              dataset.split.oof_k=5 dataset.split.oof_fold=<k>); not with FOLDS
+# =============================================================================
+#PBS -N tracklgd_exp
+#PBS -q workq
+# ncpus=8: 6 DataLoader workers + main process + 1 spare; mem=32gb is the workq maximum.
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+# walltime: probe-only experiments take ~20-25 min (5 seeds); a new cache adds ~10 min.
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+DATASET="${DATASET:?pass DATASET, e.g. qsub -v DATASET=sciq,EXP=lam001 run_experiment.pbs}"
+EXP="${EXP:?pass EXP (a file name in configs/experiments without .yaml)}"
+STAGES="${STAGES:-prepare generate extract relabel train eval_val}"
+LLM="${LLM:-mistral-7b-instruct}"
+CONDA_ENV="${CONDA_ENV:-tracklgd}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+EVAL_DATASET="${EVAL_DATASET:-}"
+RUN="${RUN:-}"
+FOLDS="${FOLDS:-}"
+OOF_FOLDS="${OOF_FOLDS:-}"
+STACK_BASE="${STACK_BASE:-}"
+LABEL_IDS="${LABEL_IDS:-all}"       # relabel_sets: all | dev (dev = train + val only; old test not read)
+NSR_VARIANTS="${NSR_VARIANTS:-}"
+NSR_INPUTS="${NSR_INPUTS:-state cons}"
+NSR_OOF_BASE="${NSR_OOF_BASE:-}"
+NSR_OUT="${NSR_OUT:-nsr_linear}"
+PROBE_METHODS="${PROBE_METHODS:-}"   # probes: e.g. "sep" (default: the standard baseline list)
+PROBE_OUT="${PROBE_OUT:-}"           # probes: output folder (default plus_probes; use plus_sep for SEP)
+POOL5K_MIN_GB="${POOL5K_MIN_GB:-95}" # pool5k_feats: minimum free GB on the project disk
+FRESH_MIN_GB="${FRESH_MIN_GB:-0}"     # fresh_gen: minimum free GB (fresh2: 22; ~17 GB of features per 1,000)
+STACK_ARGS="${STACK_ARGS:-}"         # stack: extra arguments (A15)
+A16_BLOCKS="${A16_BLOCKS:-}"         # a16_gen / a16_feats: blocks of data/plus/triviaqa_a16_ids.json, e.g. "val t10k"
+A16_SIZE="${A16_SIZE:-}"             # a16_view: 10k | 20k | 40k
+A16_MIN_GB="${A16_MIN_GB:-0}"         # a16_feats: minimum free GB before extracting
+A16_POOL="${A16_POOL:-a16}"           # a16_gen / a16_feats / a16_view: a16 (TriviaQA, A16) | a17 (SciQ, A17, 2026-11-20)
+FRESH_SPECS="${FRESH_SPECS:-}"       # fresh_linear: "<run>/<folder>:<method>+<method> ..."
+EXTRA_OVERRIDES="${EXTRA_OVERRIDES:-}"
+
+cd "$PROJECT_DIR"
+CFG="configs/experiments/${EXP}.yaml"
+[ -f "$CFG" ] || { echo "missing $CFG" >&2; exit 2; }
+mkdir -p logs
+JOBTAG="${EXP}${RUN:+_$RUN}_${DATASET}_${PBS_JOBID:-local}"
+exec > "logs/${JOBTAG}.out" 2> "logs/${JOBTAG}.err"
+
+# GPU: one fixed MIG slice for all TrackLGD jobs, one job at a time (pbs_gpu_policy.sh).
+# PBS here only counts ngpus and never assigns a device, so the slice is set by that file only.
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "$CONDA_ENV"
+
+export HF_HOME="$PROJECT_DIR/hf_cache"
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8"
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS=2
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date)"
+echo "dataset=$DATASET exp=$EXP run=${RUN:-<from yaml>} stages=[$STAGES] llm=$LLM"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES} (fixed slice, pbs_gpu_policy.sh)"
+nvidia-smi -L || true
+df -h "$PROJECT_DIR" | tail -1
+
+OV=(llm.preset="$LLM")
+[ -n "$RUN" ] && OV+=(train.run_name="$RUN")
+[ -n "$EXTRA_OVERRIDES" ] && OV+=($EXTRA_OVERRIDES)
+COMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}")
+
+# does this experiment define a relabel method for this dataset?
+HAS_RELABEL=$(python -c "
+from src.utils.config import load_config
+import sys
+c = load_config('$CFG', '$DATASET', sys.argv[1:])
+print(1 if (c.get('labels') or {}).get('method') else 0)" "${OV[@]}")
+
+run_stages() {
+for st in $STAGES; do
+  echo "== [$st] $(date +%T)"
+  case "$st" in
+    prepare)   python -m src.data.prepare "${COMMON[@]}" ;;
+    generate)  python -m src.features.generate "${COMMON[@]}" ;;
+    extract)   python -m src.features.extract "${COMMON[@]}" ;;
+    relabel)   if [ "$HAS_RELABEL" = 1 ]; then python -m src.data.relabel "${COMMON[@]}";
+               else echo "no labels.method for this dataset: skipped"; fi ;;
+    train)     python -m src.train "${COMMON[@]}" ;;
+    eval_val)  python -m src.evaluate "${COMMON[@]}" --splits val ;;
+    eval_test) python -m src.evaluate "${COMMON[@]}" --splits val test ;;
+    cross)     python -m src.evaluate "${COMMON[@]}" --eval-dataset "${EVAL_DATASET:?set EVAL_DATASET}" ;;
+    relabel_sets) for pair in ${LABEL_SETS:?set LABEL_SETS=\"name=method ...\"}; do
+                 python -m src.data.relabel "${COMMON[@]}" labels.set="${pair%%=*}" labels.method="${pair#*=}" --ids "$LABEL_IDS"
+               done ;;
+    xtest_gen) XOV=($(python -c "
+from src.utils.config import load_config, xtest_overrides
+import sys
+print(' '.join(xtest_overrides(load_config('$CFG', '$DATASET', sys.argv[1:]))))" "${OV[@]}"))
+               XCOMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}" "${XOV[@]}")
+               python -m src.data.prepare "${XCOMMON[@]}"
+               python -m src.features.generate "${XCOMMON[@]}"
+               if [ "$HAS_RELABEL" = 1 ]; then python -m src.data.relabel "${XCOMMON[@]}"; fi ;;
+    eval_xtest) python -m src.eval_xtest "${COMMON[@]}" ;;
+    fresh_gen) FREE_GB=$(df -BG --output=avail "$PROJECT_DIR" | tail -1 | tr -dc 0-9)
+               if [ "$FREE_GB" -lt "$FRESH_MIN_GB" ]; then
+                 echo "fresh_gen: only ${FREE_GB} GB free (< ${FRESH_MIN_GB}); fresh pool not read" >&2; exit 3
+               fi
+               FOV=($(python -c "
+from src.utils.config import load_config, fresh_overrides
+import sys
+print(' '.join(fresh_overrides(load_config('$CFG', '$DATASET', sys.argv[1:]))))" "${OV[@]}"))
+               FCOMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}" "${FOV[@]}")
+               python -m src.data.prepare "${FCOMMON[@]}"
+               python -m src.features.generate "${FCOMMON[@]}"
+               if [ "$HAS_RELABEL" = 1 ]; then python -m src.data.relabel "${FCOMMON[@]}"; fi
+               python -m src.features.extract "${FCOMMON[@]}"
+               python -m src.plus.pool_features "${FCOMMON[@]}" ;;
+    fresh_sample) python -m src.plus.sampling "${COMMON[@]}" --pool fresh ;;
+    pool5k_gen|pool5k_feats) POV=($(python -c "
+from src.utils.config import load_config, pool5k_overrides
+import sys
+print(' '.join(pool5k_overrides(load_config('$CFG', '$DATASET', sys.argv[1:]))))" "${OV[@]}"))
+               PCOMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}" "${POV[@]}")
+               if [ "$st" = pool5k_gen ]; then
+                 python -m src.data.prepare "${PCOMMON[@]}"
+                 python -m src.features.generate "${PCOMMON[@]}"
+                 for pair in ${LABEL_SETS:?set LABEL_SETS=\"name=method ...\"}; do
+                   python -m src.data.relabel "${PCOMMON[@]}" labels.set="${pair%%=*}" labels.method="${pair#*=}" --ids all
+                 done
+               else
+                 FREE_GB=$(df -BG --output=avail "$PROJECT_DIR" | tail -1 | tr -dc 0-9)
+                 if [ "$FREE_GB" -lt "$POOL5K_MIN_GB" ]; then
+                   echo "pool5k_feats: only ${FREE_GB} GB free (< ${POOL5K_MIN_GB}); not extracting" >&2; exit 3
+                 fi
+                 python -m src.features.extract "${PCOMMON[@]}"
+                 python -m src.plus.pool_features "${PCOMMON[@]}"
+               fi ;;
+    eval_fresh) python -m src.evaluate "${COMMON[@]}" --fresh ;;
+    fresh_linear) python -m src.plus.fresh_linear "${COMMON[@]}" --spec ${FRESH_SPECS:?set FRESH_SPECS} ;;
+    cross_all) for T in ${CROSS_TARGETS:-truthfulqa triviaqa sciq halueval}; do
+                 [ "$T" = "$DATASET" ] && continue
+                 python -m src.evaluate "${COMMON[@]}" --eval-dataset "$T"
+               done ;;
+    plus_feats) python -m src.plus.pool_features "${COMMON[@]}" ;;
+    trainx_gen) TOV=($(python -c "
+from src.utils.config import load_config, trainx_overrides
+import sys
+print(' '.join(trainx_overrides(load_config('$CFG', '$DATASET', sys.argv[1:]))))" "${OV[@]}"))
+               TCOMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}" "${TOV[@]}")
+               python -m src.data.prepare "${TCOMMON[@]}"
+               python -m src.features.generate "${TCOMMON[@]}"
+               python -m src.features.extract "${TCOMMON[@]}"
+               python -m src.plus.pool_features "${TCOMMON[@]}" --pools ;;
+    probes)    python -m src.plus.probes "${COMMON[@]}" ${PROBE_METHODS:+--methods $PROBE_METHODS} \
+                 ${PROBE_OUT:+--out-name "$PROBE_OUT"} ;;
+    nsr_linear) python -m src.plus.nsr_linear "${COMMON[@]}" --inputs $NSR_INPUTS --out-name "$NSR_OUT" \
+                 ${NSR_VARIANTS:+--variants $NSR_VARIANTS} ${NSR_OOF_BASE:+--oof-base "$NSR_OOF_BASE"} ;;
+    sample)    python -m src.plus.sampling "${COMMON[@]}" ;;
+    consistency) python -m src.plus.sampling "${COMMON[@]}" --features-only ;;
+    stack)     python -m src.plus.stack "${COMMON[@]}" --base-run "${STACK_BASE:?set STACK_BASE=<TrackLGD run>}" $STACK_ARGS ;;
+    a15_cache) python -m src.plus.a15_cache "${COMMON[@]}" ;;
+    offload_check) python -m src.features.offload_check "${COMMON[@]}" ;;   # A16c: needs llm.offload_gpu_gib in EXTRA_OVERRIDES
+    a16_gen|a16_feats) AOV=($(python -c "
+from src.utils.config import load_config, a16_overrides, a17_overrides
+import sys
+f = {'a16': a16_overrides, 'a17': a17_overrides}['$A16_POOL']
+print(' '.join(f(load_config('$CFG', '$DATASET', sys.argv[1:]))))" "${OV[@]}"))
+               POOL_JSON=$([ "$A16_POOL" = a17 ] && echo data/plus/sciq_a17_ids.json || echo data/plus/triviaqa_a16_ids.json)
+               BL="${A16_BLOCKS:?set A16_BLOCKS, e.g. \"val t10k\"}"
+               ACOMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}" "${AOV[@]}"
+                        "dataset.a16_blocks=[${BL// /,}]" features.store_scope=answer)
+               if [ "$st" = a16_gen ]; then
+                 python -m src.data.prepare "${ACOMMON[@]}"
+                 python -m src.features.generate "${ACOMMON[@]}"
+                 for pair in ${LABEL_SETS:?set LABEL_SETS=\"name=method ...\"}; do
+                   python -m src.data.relabel "${ACOMMON[@]}" labels.set="${pair%%=*}" labels.method="${pair#*=}" --ids all
+                 done
+               else
+                 FREE_GB=$(df -BG --output=avail "$PROJECT_DIR" | tail -1 | tr -dc 0-9)
+                 if [ "$FREE_GB" -lt "$A16_MIN_GB" ]; then
+                   echo "a16_feats: only ${FREE_GB} GB free (< ${A16_MIN_GB}); not extracting" >&2; exit 3
+                 fi
+                 python -m src.features.extract "${ACOMMON[@]}" --ids-json "$POOL_JSON" --keys $BL
+               fi ;;
+    a16_view)  VT=$(python -m src.plus.a16_view "${COMMON[@]}" --size "${A16_SIZE:?set A16_SIZE}" --pool "$A16_POOL" --print-tag)
+               python -m src.plus.a16_view "${COMMON[@]}" --size "$A16_SIZE" --pool "$A16_POOL"
+               python -m src.plus.pool_features "${COMMON[@]}" cache_tag="$VT" features.store_scope=answer --pools last ;;
+    a20_v2_gen) python -m src.plus.a20 v2gen "${COMMON[@]}" ;;   # A20 V2: 3 samples per training question (GPU)
+    a20_fresh) FREE_GB=$(df -BG --output=avail "$PROJECT_DIR" | tail -1 | tr -dc 0-9)   # A20: the sealed fresh_a20 cache
+               if [ "$FREE_GB" -lt "$FRESH_MIN_GB" ]; then
+                 echo "a20_fresh: only ${FREE_GB} GB free (< ${FRESH_MIN_GB}); the sealed set is not opened" >&2; exit 3
+               fi
+               FOV=($(python -c "
+from src.utils.config import load_config, fresh_overrides
+import sys
+print(' '.join(fresh_overrides(load_config('$CFG', '$DATASET', sys.argv[1:]))))" "${OV[@]}"))
+               FCOMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}" "${FOV[@]}" features.store_scope=all)
+               python -m src.plus.a20 fresh "${COMMON[@]}"           # opens the seal (logged), copies the master rows
+               python -m src.features.extract "${FCOMMON[@]}"         # FULL features (V1 and the 13 Nov references need them)
+               python -m src.plus.pool_features "${FCOMMON[@]}" ;;   # pooled states + signals (SAPLMA)
+    *) echo "unknown stage $st" >&2; exit 2 ;;
+  esac
+done
+}
+
+if [ -n "$FOLDS" ] && [ -n "$OOF_FOLDS" ]; then
+  echo "FOLDS and OOF_FOLDS cannot be combined" >&2; exit 2
+fi
+if [ -n "$OOF_FOLDS" ]; then
+  # stacking: one training per train fold; run name <RUN or yaml run_name>_oof<k>
+  BASE_RUN="${RUN:-$(python -c "
+from src.utils.config import load_config
+import sys
+print(load_config('$CFG', '$DATASET', sys.argv[1:])['train']['run_name'])" "${OV[@]}")}"
+  BASE_OV=("${OV[@]}")
+  for K in $OOF_FOLDS; do
+    echo "==== train fold $K (out-of-fold): run ${BASE_RUN}_oof$K"
+    OV=("${BASE_OV[@]}" dataset.split.oof_k=5 dataset.split.oof_fold="$K" train.run_name="${BASE_RUN}_oof$K")
+    COMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}")
+    run_stages
+  done
+elif [ -z "$FOLDS" ]; then
+  run_stages
+else
+  # TruthfulQA+: one pass per fixed CV fold; run name <RUN or yaml run_name>_f<k>
+  BASE_RUN="${RUN:-$(python -c "
+from src.utils.config import load_config
+import sys
+print(load_config('$CFG', '$DATASET', sys.argv[1:])['train']['run_name'])" "${OV[@]}")}"
+  BASE_OV=("${OV[@]}")
+  for K in $FOLDS; do
+    echo "==== CV fold $K: run ${BASE_RUN}_f$K"
+    OV=("${BASE_OV[@]}" dataset.split.mode=cv dataset.split.cv_fold="$K" train.run_name="${BASE_RUN}_f$K")
+    COMMON=(--dataset "$DATASET" --config "$CFG" --override "${OV[@]}")
+    run_stages
+  done
+fi
+echo "finished at $(date)"

@@ -1,0 +1,107 @@
+{
+ "rules": "\u00a728 Part A (2026-11-29): Llama-2-13B SQuAD table (CPU; saved sealed-test predictions and signals only; refits nothing). Writes\ndocs/cwse13b_squad_comparison.md and .json. The statistics are those of scripts/cwse13b_table.py (cell(): imported, unchanged):\n  (a) AUROC seed mean \u00b1 std [paired question bootstrap 95% CI, 1,000 draws, seed 0; the same draws for every method];\n  (b) CWSE-style: mean \u00b1 std over 3 random 400-question subsets (sorted ids, default_rng(s), s = 0, 1, 2);\n  (c) length-only AUROC; (d) hallucination rate.\nClaims (docs/beat_plan.md \u00a728.A): C1 GLEAN \u2212 SAPLMA > 0 with the paired 95% CI lower end > 0; C2 (descriptive) GLEAN (b) vs the CWSE value\nfor LLaMA-2 13B SQuAD as CONFIRMED by the user in \u00a728 (line CWSE13B_SQUAD_CONFIRMED; recorded value 0.754).\n\n    python scripts/cwse13b_squad_table.py              # after the sealed scoring\n    python scripts/cwse13b_squad_table.py --dropped    # deadline missed: \"not run (compute)\"\n    python scripts/cwse13b_squad_table.py --dropped-2811   # \u00a728.11: dropped by the user's stopping rule after the \u00a728.10 gate timed out\n",
+ "status": "scored",
+ "result": {
+  "n": 1200,
+  "hallucination_rate": 0.0875,
+  "draws_sha16": "1f918d6c0dd92088",
+  "methods": {
+   "G": {
+    "auroc": 0.8739204174820614,
+    "auroc_seed_std": 0.008233122818012842,
+    "auroc_ci95": [
+     0.8457112407716124,
+     0.8993832155859186
+    ],
+    "cwse_style_auroc": 0.8618335747768864,
+    "cwse_style_std": 0.015435709295010272,
+    "cwse_style_subsets": [
+     0.84818018018018,
+     0.8834108752544344,
+     0.8539096688960448
+    ]
+   },
+   "SAPLMA": {
+    "auroc": 0.8042931071972168,
+    "auroc_seed_std": 0.008883240669925607,
+    "auroc_ci95": [
+     0.7580986035399706,
+     0.8436548869738373
+    ],
+    "cwse_style_auroc": 0.8033412910628849,
+    "cwse_style_std": 0.027191046217907817,
+    "cwse_style_subsets": [
+     0.7727567567567567,
+     0.8388194242512359,
+     0.7984476921806621
+    ]
+   },
+   "linear_mean": {
+    "auroc": 0.7803870406610134,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.7336881055961925,
+     0.8258488004934997
+    ],
+    "cwse_style_auroc": 0.7668505617212825,
+    "cwse_style_std": 0.016230518682725043,
+    "cwse_style_subsets": [
+     0.748018018018018,
+     0.7649025879616167,
+     0.7876310791842127
+    ]
+   },
+   "linear_last": {
+    "auroc": 0.8486192650576212,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.805767706447636,
+     0.8854313260133548
+    ],
+    "cwse_style_auroc": 0.8328669944890521,
+    "cwse_style_std": 0.01825431107137542,
+    "cwse_style_subsets": [
+     0.8441441441441441,
+     0.8473393428322187,
+     0.8071174964907936
+    ]
+   },
+   "certainty-only": {
+    "auroc": 0.5010480539247663,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.44253454235678763,
+     0.5630123263920284
+    ],
+    "cwse_style_auroc": 0.5418041880474959,
+    "cwse_style_std": 0.052897438440609804,
+    "cwse_style_subsets": [
+     0.6145945945945946,
+     0.5203547542890375,
+     0.4904632152588556
+    ]
+   }
+  },
+  "length_only_auroc": 0.5513807349423788,
+  "length_only_ci95": [
+   0.49104005208997814,
+   0.6154744987061203
+  ],
+  "claims": {
+   "C1": {
+    "G_minus_SAPLMA": 0.06962731028484459,
+    "ci95": [
+     0.040755809582141575,
+     0.10106854664416844
+    ],
+    "holds": true
+   },
+   "C2": {
+    "G_cwse_style": 0.8618335747768864,
+    "cwse_reported": 0.754,
+    "holds": true,
+    "note": "descriptive: reported CWSE value (LLaMA-2 13B, SQuAD), different questions / labels"
+   }
+  }
+ }
+}

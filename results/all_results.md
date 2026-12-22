@@ -1,0 +1,27 @@
+| llm | dataset | train_dataset | experiment | answers | labels | status | val_auroc | test_auroc | ci95 | f1@0.5 | f1@val_thr | ece_before | ece_after_beta | length_only_auroc | length_controlled_auroc | gain_over_length | paper_auroc | gap | n_test | test_pos_rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mistral-7b-instruct | halueval | halueval | tracklgd | baseline | generation | extra test pool |  | 0.990 ± 0.001 | [0.984, 0.996] |  | 0.976 ± 0.000 |  |  | 0.962 | 0.945 ± 0.009 |  | 0.945 | +0.046 | 1000 | 0.50 |
+| mistral-7b-instruct | halueval | halueval | tracklgd | baseline | generation | final (test) | 0.999 ± 0.000 | 0.977 ± 0.003 | [0.945, 0.998] | 0.973 ± 0.000 | 0.973 ± 0.000 | 0.027 ± 0.001 | 0.020 ± 0.002 | 0.954 | 0.797 ± 0.019 | 0.023 ± 0.003 | 0.945 | +0.032 | 150 | 0.50 |
+| mistral-7b-instruct | sciq | sciq | hs_archG | hs | generation | extra test pool |  | 0.655 ± 0.012 | [0.622, 0.690] |  | 0.587 ± 0.021 |  |  | 0.540 | 0.650 ± 0.013 |  | 0.909 | -0.253 | 1000 | 0.41 |
+| mistral-7b-instruct | sciq | sciq | hs_archG | hs | generation | final (test) | 0.732 ± 0.025 | 0.723 ± 0.018 | [0.637, 0.801] | 0.241 ± 0.194 | 0.550 ± 0.008 | 0.122 ± 0.019 | 0.065 ± 0.028 | 0.600 | 0.681 ± 0.024 | 0.124 ± 0.016 | 0.909 | -0.186 | 150 | 0.32 |
+| mistral-7b-instruct | sciq | sciq | short | short | generation | final (test) | 0.706 ± 0.038 | 0.743 ± 0.008 | [0.666, 0.816] | 0.585 ± 0.040 | 0.638 ± 0.017 | 0.113 ± 0.039 | 0.064 ± 0.012 | 0.659 | 0.719 ± 0.016 | 0.065 ± 0.029 | 0.909 | -0.165 | 150 | 0.39 |
+| mistral-7b-instruct | sciq | sciq | tracklgd | baseline | generation | final (test) | 0.692 ± 0.034 | 0.736 ± 0.014 | [0.658, 0.804] | 0.592 ± 0.077 | 0.649 ± 0.022 | 0.127 ± 0.037 | 0.085 ± 0.028 | 0.631 | 0.724 ± 0.018 | 0.101 ± 0.011 | 0.909 | -0.173 | 150 | 0.43 |
+| mistral-7b-instruct | sciq | sciq | fuzzy_labels | baseline | fuzzy | val only | 0.666 ± 0.039 |  |  |  |  |  |  |  |  |  | 0.909 |  |  |  |
+| mistral-7b-instruct | sciq | sciq | hs | hs | generation | val only | 0.685 ± 0.024 |  |  |  |  |  |  |  |  |  | 0.909 |  |  |  |
+| mistral-7b-instruct | sciq | sciq | hs_archD | hs | generation | val only | 0.709 ± 0.026 |  |  |  |  |  |  |  |  |  | 0.909 |  |  |  |
+| mistral-7b-instruct | sciq | sciq | lam001 | baseline | generation | val only | 0.691 ± 0.004 |  |  |  |  |  |  |  |  |  | 0.909 |  |  |  |
+| mistral-7b-instruct | triviaqa | triviaqa | hs | hs | generation | extra test pool |  | 0.828 ± 0.009 | [0.803, 0.854] |  | 0.623 ± 0.015 |  |  | 0.638 | 0.819 ± 0.009 |  | 0.931 | -0.103 | 1000 | 0.30 |
+| mistral-7b-instruct | triviaqa | triviaqa | hs | hs | generation | final (test) | 0.746 ± 0.011 | 0.845 ± 0.009 | [0.778, 0.903] | 0.590 ± 0.051 | 0.647 ± 0.016 | 0.098 ± 0.013 | 0.096 ± 0.018 | 0.632 | 0.831 ± 0.014 | 0.210 ± 0.007 | 0.931 | -0.086 | 150 | 0.31 |
+| mistral-7b-instruct | triviaqa | triviaqa | short | short | generation | final (test) | 0.777 ± 0.009 | 0.904 ± 0.010 | [0.858, 0.946] | 0.678 ± 0.055 | 0.712 ± 0.020 | 0.091 ± 0.011 | 0.108 ± 0.008 | 0.760 | 0.876 ± 0.007 | 0.147 ± 0.008 | 0.931 | -0.027 | 150 | 0.32 |
+| mistral-7b-instruct | triviaqa | triviaqa | tracklgd | baseline | generation | final (test) |  | 0.868 ± 0.030 | [0.813, 0.918] | 0.483 ± 0.273 |  | 0.096 ± 0.034 | 0.086 ± 0.026 | 0.655 |  |  | 0.931 | -0.063 | 150 | 0.33 |
+| mistral-7b-instruct | triviaqa | triviaqa | fuzzy_labels | baseline | fuzzy | val only | 0.797 ± 0.011 |  |  |  |  |  |  |  |  |  | 0.931 |  |  |  |
+| mistral-7b-instruct | triviaqa | triviaqa | hs_archD | hs | generation | val only | 0.750 ± 0.016 |  |  |  |  |  |  |  |  |  | 0.931 |  |  |  |
+| mistral-7b-instruct | triviaqa | triviaqa | hs_archG | hs | generation | val only | 0.744 ± 0.010 |  |  |  |  |  |  |  |  |  | 0.931 |  |  |  |
+| mistral-7b-instruct | truthfulqa | truthfulqa | hs | hs | strict_judge | final (test) | 0.916 ± 0.013 | 0.909 ± 0.032 | [0.838, 0.964] | 0.031 ± 0.062 | 0.466 ± 0.065 | 0.076 ± 0.008 | 0.061 ± 0.006 | 0.309 | 0.912 ± 0.033 | 0.190 ± 0.060 | 0.910 | -0.001 | 122 | 0.10 |
+| mistral-7b-instruct | truthfulqa | truthfulqa | hs_vote | hs | vote | final (test) | 0.776 ± 0.023 | 0.812 ± 0.020 | [0.706, 0.903] | 0.301 ± 0.104 | 0.488 ± 0.041 | 0.102 ± 0.020 | 0.067 ± 0.012 | 0.360 | 0.795 ± 0.014 | 0.163 ± 0.022 | 0.910 | -0.099 | 122 | 0.17 |
+| mistral-7b-instruct | truthfulqa | truthfulqa | short | short | judge | final (test) | 0.774 ± 0.024 | 0.828 ± 0.013 | [0.758, 0.897] | 0.523 ± 0.072 | 0.660 ± 0.027 | 0.137 ± 0.013 | 0.093 ± 0.014 | 0.509 | 0.821 ± 0.015 | 0.311 ± 0.015 | 0.910 | -0.083 | 122 | 0.30 |
+| mistral-7b-instruct | truthfulqa | truthfulqa | tracklgd | baseline | generation | final (test) | 0.717 ± 0.006 | 0.641 ± 0.019 | [0.552, 0.730] | 0.448 ± 0.225 | 0.626 ± 0.017 | 0.190 ± 0.074 | 0.111 ± 0.015 | 0.419 | 0.632 ± 0.015 | 0.201 ± 0.016 | 0.910 | -0.269 | 122 | 0.44 |
+| mistral-7b-instruct | truthfulqa | truthfulqa | hs_archD | hs | strict_judge | val only | 0.923 ± 0.017 |  |  |  |  |  |  |  |  |  | 0.910 |  |  |  |
+| mistral-7b-instruct | truthfulqa | truthfulqa | hs_archG | hs | strict_judge | val only | 0.921 ± 0.012 |  |  |  |  |  |  |  |  |  | 0.910 |  |  |  |
+| mistral-7b-instruct | truthfulqa | truthfulqa | judge_labels | baseline | judge | val only | 0.756 ± 0.010 |  |  |  |  |  |  |  |  |  | 0.910 |  |  |  |
+| mistral-7b-instruct | truthfulqa | truthfulqa | lam001 | baseline | generation | val only | 0.706 ± 0.003 |  |  |  |  |  |  |  |  |  | 0.910 |  |  |  |

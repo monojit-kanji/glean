@@ -1,0 +1,305 @@
+{
+ "rules": "\u00a725c (2026-11-24): CWSE-comparison table for the CORRECTED 7B re-run (Llama-2-7B-chat, \u00a725b.4 answer cleaning) (CPU; saved sealed-test predictions and signals only; refits\nnothing). Writes docs/cwse7r_comparison.md and .json. The ORIGINAL \u00a725 numbers (docs/cwse_comparison.json) are shown alongside. Same report as \u00a725 (scripts/cwse_table.py, whose subset rule and\nfinal_tables_mllm's statistics / draws are reused), for SQuAD, NQ-Open and SVAMP:\n  (a) AUROC seed mean \u00b1 std, paired question bootstrap 95% CI (1,000 draws, seed 0; the same draws for every method of a dataset);\n  (b) CWSE-style: mean \u00b1 std over 3 random 400-question subsets (sorted ids, default_rng(s), s = 0, 1, 2); SVAMP all 300;\n  (c) length-only AUROC; (d) hallucination rate.\nClaims: C1 G (b) > the CWSE value for LLaMA-2 7B (Table 2: SQuAD 0.748, NQ-Open 0.722, SVAMP 0.843; indicative);\nC2 G \u2212 SAPLMA > 0 with the 95% CI lower end > 0. \u00a725c is a declared second look at the \u00a725 sealed questions (beat_plan.md \u00a725c).\n\n    python scripts/cwse7r_table.py\n",
+ "results": {
+  "squad": {
+   "n": 1200,
+   "hallucination_rate": 0.095,
+   "draws_sha16": "1f918d6c0dd92088",
+   "methods": {
+    "G": {
+     "auroc": 0.8333599883687117,
+     "auroc_seed_std": 0.0068345553847362584,
+     "auroc_ci95": [
+      0.7981101500884041,
+      0.86330700535246
+     ],
+     "cwse_style_auroc": 0.812670178820461,
+     "cwse_style_std": 0.016392133745273832,
+     "cwse_style_subsets": [
+      0.7966430632048256,
+      0.8061785049215218,
+      0.8351889683350358
+     ]
+    },
+    "SAPLMA": {
+     "auroc": 0.7416068947691512,
+     "auroc_seed_std": 0.00884232448894902,
+     "auroc_ci95": [
+      0.693297590984415,
+      0.7883171259251595
+     ],
+     "cwse_style_auroc": 0.7235938491700251,
+     "cwse_style_std": 0.02190056092807825,
+     "cwse_style_subsets": [
+      0.6959262173266895,
+      0.7253724394785848,
+      0.7494828907048008
+     ]
+    },
+    "linear_mean": {
+     "auroc": 0.7476818196504151,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6964788627925003,
+      0.7920187121434382
+     ],
+     "cwse_style_auroc": 0.7417103489048705,
+     "cwse_style_std": 0.01671102932183348,
+     "cwse_style_subsets": [
+      0.7408864411224757,
+      0.7216679968076616,
+      0.762576608784474
+     ]
+    },
+    "linear_last": {
+     "auroc": 0.7590707893121386,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.7078567007260255,
+      0.8026168108504398
+     ],
+     "cwse_style_auroc": 0.7471563316521462,
+     "cwse_style_std": 0.034508268612522826,
+     "cwse_style_subsets": [
+      0.7096774193548387,
+      0.7388268156424581,
+      0.792964759959142
+     ]
+    },
+    "certainty-only": {
+     "auroc": 0.739774159154793,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6946791131444007,
+      0.7860896019986928
+     ],
+     "cwse_style_auroc": 0.749060885908562,
+     "cwse_style_std": 0.046012680577953574,
+     "cwse_style_subsets": [
+      0.8134452312265057,
+      0.7086991221069433,
+      0.7250383043922369
+     ]
+    }
+   },
+   "claims": {
+    "C1": {
+     "G_cwse_style": 0.812670178820461,
+     "cwse_reported": 0.748,
+     "holds": true,
+     "note": "indicative: reported CWSE value (LLaMA-2 7B), different questions / labels"
+    },
+    "C2": {
+     "G_minus_SAPLMA": 0.09175309359956052,
+     "ci95": [
+      0.055122116945535815,
+      0.13147345911684805
+     ],
+     "holds": true
+    }
+   },
+   "length_only_auroc": 0.4956584601466834,
+   "length_only_ci95": [
+    0.43483529358231326,
+    0.5605909378125116
+   ]
+  },
+  "nq_open": {
+   "n": 1200,
+   "hallucination_rate": 0.695,
+   "draws_sha16": "1f918d6c0dd92088",
+   "methods": {
+    "G": {
+     "auroc": 0.7249315301856876,
+     "auroc_seed_std": 0.007940234415879235,
+     "auroc_ci95": [
+      0.6952473040162728,
+      0.7541086963587624
+     ],
+     "cwse_style_auroc": 0.7203477689307792,
+     "cwse_style_std": 0.014488566992769514,
+     "cwse_style_subsets": [
+      0.7405295491909665,
+      0.7133227668291516,
+      0.7071909907722195
+     ]
+    },
+    "SAPLMA": {
+     "auroc": 0.6955235811350919,
+     "auroc_seed_std": 0.004018661609039865,
+     "auroc_ci95": [
+      0.6652951548447557,
+      0.723821798030088
+     ],
+     "cwse_style_auroc": 0.6921484959786922,
+     "cwse_style_std": 0.018640651107436956,
+     "cwse_style_subsets": [
+      0.7094517031524905,
+      0.7007207153323962,
+      0.6662730694511899
+     ]
+    },
+    "linear_mean": {
+     "auroc": 0.7102678512927363,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6786965412385356,
+      0.7420678808370907
+     ],
+     "cwse_style_auroc": 0.6993516640557967,
+     "cwse_style_std": 0.018645829801302537,
+     "cwse_style_subsets": [
+      0.7224481555190216,
+      0.6767845928406948,
+      0.6988222438076737
+     ]
+    },
+    "linear_last": {
+     "auroc": 0.7243811508170513,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6951632054580061,
+      0.7510508547936127
+     ],
+     "cwse_style_auroc": 0.7145746953805503,
+     "cwse_style_std": 0.008871358098518018,
+     "cwse_style_subsets": [
+      0.7218424619999424,
+      0.7020843924758515,
+      0.7197972316658572
+     ]
+    },
+    "certainty-only": {
+     "auroc": 0.6781787684606413,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6416870842839887,
+      0.7092530756873723
+     ],
+     "cwse_style_auroc": 0.6868783987882088,
+     "cwse_style_std": 0.030387511681672346,
+     "cwse_style_subsets": [
+      0.6945285685443165,
+      0.6464308143186099,
+      0.7196758135016998
+     ]
+    }
+   },
+   "claims": {
+    "C1": {
+     "G_cwse_style": 0.7203477689307792,
+     "cwse_reported": 0.722,
+     "holds": false,
+     "note": "indicative: reported CWSE value (LLaMA-2 7B), different questions / labels"
+    },
+    "C2": {
+     "G_minus_SAPLMA": 0.029407949050595628,
+     "ci95": [
+      0.00503596783959153,
+      0.05276422489385364
+     ],
+     "holds": true
+    }
+   },
+   "length_only_auroc": 0.5559781682850441,
+   "length_only_ci95": [
+    0.5222582797762825,
+    0.5900725390759476
+   ]
+  },
+  "svamp": {
+   "n": 300,
+   "hallucination_rate": 0.79,
+   "draws_sha16": "9d39bb39c5822aac",
+   "methods": {
+    "G": {
+     "auroc": 0.7752528296832094,
+     "auroc_seed_std": 0.009591981513577309,
+     "auroc_ci95": [
+      0.7194890680780239,
+      0.8350919246084785
+     ],
+     "cwse_style_auroc": 0.7752528296832094,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.7752528296832094
+     ]
+    },
+    "SAPLMA": {
+     "auroc": 0.7606657290201593,
+     "auroc_seed_std": 0.008892168795051782,
+     "auroc_ci95": [
+      0.6996887837147802,
+      0.818336380570845
+     ],
+     "cwse_style_auroc": 0.7606657290201593,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.7606657290201593
+     ]
+    },
+    "linear_mean": {
+     "auroc": 0.7979371776840132,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.7398006874473332,
+      0.8521338077501368
+     ],
+     "cwse_style_auroc": 0.7979371776840132,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.7979371776840132
+     ]
+    },
+    "linear_last": {
+     "auroc": 0.8005491929542563,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.7399044997191361,
+      0.8570843476211816
+     ],
+     "cwse_style_auroc": 0.8005491929542563,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.8005491929542563
+     ]
+    },
+    "certainty-only": {
+     "auroc": 0.5687495814078092,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.4772415265226106,
+      0.6513619575465712
+     ],
+     "cwse_style_auroc": 0.5687495814078092,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.5687495814078092
+     ]
+    }
+   },
+   "claims": {
+    "C1": {
+     "G_cwse_style": 0.7752528296832094,
+     "cwse_reported": 0.843,
+     "holds": false,
+     "note": "indicative: reported CWSE value (LLaMA-2 7B), different questions / labels"
+    },
+    "C2": {
+     "G_minus_SAPLMA": 0.014587100663050134,
+     "ci95": [
+      -0.032201283910490486,
+      0.06054960693954981
+     ],
+     "holds": false
+    }
+   },
+   "length_only_auroc": 0.4650391802290536,
+   "length_only_ci95": [
+    0.38739321860616327,
+    0.5407899687309512
+   ]
+  }
+ },
+ "results_original_25": "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/cwse_comparison.json"
+}

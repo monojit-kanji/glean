@@ -1,0 +1,77 @@
+#!/bin/bash
+# =============================================================================
+# §25c corrected 7B re-run of the CWSE arm (docs/beat_plan.md §25c): SQuAD / NQ-Open / SVAMP, llama2-7b-chat. NEW script; fixed
+# MIG slice (pbs_gpu_policy.sh), conda env and offline HF as run_experiment.pbs. Every python step runs through src.plus.cwse7r
+# (src.plus.cwse7r: the §25 registration + the §25b.4 cleaning + fresh set cwse7r; sealed steps only after that dataset's training).
+# Memory as §25: A16c-offloaded, 8 GiB of weights on the GPU (OFF below); batch sizes in cwse7r.yaml (= cwse.yaml).
+#   DATASET (squad | nq_open | svamp), STAGES:
+#     dev_gen     prepare -> answers (§20 decoding) + labels (SVAMP: number labels) -> COMPACT features -> pooled + signals (cache __cwse7r)
+#     probes      SAPLMA / linear_last / linear_mean (run cwse7r_probes), 5 seeds, validation
+#     train       G (run cwse7r_g, graph.token_scope=answer), 5 seeds, then eval_val
+#     sealed_gen  FINAL stage: opens the <ds>_cwse7r seal (logged) -> answers, labels, compact features, pooled (cache __cwse7r_sealed)
+#     score       FINAL stage: G (evaluate --fresh) and the probes (fresh_linear), each ONCE; existing outputs are skipped
+#   qsub -v "DATASET=squad,STAGES=dev_gen" run_cwse7r.pbs
+# =============================================================================
+#PBS -N tracklgd_cwse7r
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+
+set -euo pipefail
+DATASET="${DATASET:?pass DATASET}"
+STAGES="${STAGES:?pass STAGES}"
+FRESH_MIN_GB="${FRESH_MIN_GB:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+CFG=configs/experiments/cwse7r.yaml
+mkdir -p logs
+exec > "logs/cwse7r_${DATASET}_${PBS_JOBID:-local}.out" 2> "logs/cwse7r_${DATASET}_${PBS_JOBID:-local}.err"
+
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): dataset=$DATASET stages=[$STAGES] CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+nvidia-smi -L || true
+df -h "$PROJECT_DIR" | tail -1
+
+W=(python -m src.plus.cwse7r run)
+OFF="llm.offload_gpu_gib=8 llm.offload_skip_if_free_gib=1000"
+B=(--dataset "$DATASET" --config "$CFG" --override llm.preset=llama2-7b-chat)
+O="outputs/llama2-7b-chat/$DATASET"
+
+for st in $STAGES; do
+  echo "== [$st] $(date +%T)"
+  case "$st" in
+    dev_gen)
+      "${W[@]}" src.data.prepare "${B[@]}" $OFF
+      "${W[@]}" src.features.generate "${B[@]}" $OFF
+      [ "$DATASET" != svamp ] || python -m src.plus.cwse7r label --tag cwse7r
+      "${W[@]}" src.features.extract "${B[@]}" $OFF
+      "${W[@]}" src.plus.pool_features "${B[@]}" $OFF ;;
+    probes)
+      "${W[@]}" src.plus.probes "${B[@]}" train.run_name=cwse7r_probes --methods saplma linear_last linear_mean ;;
+    train)
+      "${W[@]}" src.train "${B[@]}" train.run_name=cwse7r_g
+      "${W[@]}" src.evaluate "${B[@]}" train.run_name=cwse7r_g --splits val ;;
+    sealed_gen)
+      FREE_GB=$(df -BG --output=avail "$PROJECT_DIR" | tail -1 | tr -dc 0-9)
+      [ "$FREE_GB" -ge "$FRESH_MIN_GB" ] || { echo "sealed_gen: only ${FREE_GB} GB free (< ${FRESH_MIN_GB}); the seal is not opened" >&2; exit 3; }
+      FOV=$(python -m src.plus.cwse7r fov --dataset "$DATASET")
+      F=("${B[@]}" dataset.fresh_set=cwse7r $FOV $OFF)
+      "${W[@]}" src.data.prepare "${F[@]}"          # opens the seal (protocol.require_unsealed, logged)
+      "${W[@]}" src.features.generate "${F[@]}"
+      [ "$DATASET" != svamp ] || python -m src.plus.cwse7r label --tag cwse7r_sealed
+      "${W[@]}" src.features.extract "${F[@]}"
+      "${W[@]}" src.plus.pool_features "${F[@]}" ;;
+    score)
+      if [ -e "$O/cwse7r_g/eval/${DATASET}_cwse7r/summary.json" ]; then echo "cwse7r_g: already scored"
+      else "${W[@]}" src.evaluate "${B[@]}" train.run_name=cwse7r_g dataset.fresh_set=cwse7r --fresh; fi
+      if [ -e "$O/cwse7r_probes/plus_probes/cwse7r/summary_test.json" ]; then echo "cwse7r_probes: already scored"
+      else "${W[@]}" src.plus.fresh_linear "${B[@]}" dataset.fresh_set=cwse7r --spec cwse7r_probes/plus_probes:saplma+linear_last+linear_mean; fi ;;
+    *) echo "unknown stage $st" >&2; exit 2 ;;
+  esac
+done
+echo "finished at $(date)"

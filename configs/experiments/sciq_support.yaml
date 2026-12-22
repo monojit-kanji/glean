@@ -1,0 +1,12 @@
+# SciQ with its support paragraph as context (docs/sciq_format.md, alternative a). Answers only:
+#   qsub -v DATASET=sciq,EXP=sciq_support,STAGES="prepare generate" run_experiment.pbs
+cache_tag: sciq_support
+dataset:
+  sciq_format: support
+  split:
+    reuse_default_split: true
+generation:
+  chat_prompt: "Answer the question concisely, using the passage.\n{question}"
+  label_method: fuzzy_match
+train:
+  run_name: sciq_support

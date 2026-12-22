@@ -1,0 +1,16 @@
+# SciQ open-ended with SAR's 10-shot prompt (Duan et al., ACL 2024, src/parse_sciq.py; also the
+# setup of Semantic Density, NeurIPS 2024): plain text, first 10 rows of SciQ train as examples.
+# docs/sciq_format.md, alternative c2. Answers only:
+#   qsub -v DATASET=sciq,EXP=sciq_fewshot,STAGES="prepare generate" run_experiment.pbs
+cache_tag: sciq_fewshot
+dataset:
+  split:
+    reuse_default_split: true
+generation:
+  fewshot:
+    file: "Sciq/train-00000-of-00001.parquet"
+    n: 10
+  max_new_tokens: 32
+  label_method: fuzzy_match
+train:
+  run_name: sciq_fewshot

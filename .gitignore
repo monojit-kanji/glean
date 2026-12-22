@@ -1,0 +1,29 @@
+# --- user-specified exclusions (2026-12-22) ---
+cache/
+outputs*/
+hf_cache/
+logs/
+.claude*
+.codex*
+*.tgz
+*.pt
+data/cwse/
+
+# --- tokens / credentials ---
+hf_token*
+*.token
+.huggingface/
+.env
+.env.*
+*.env
+.netrc
+*secret*
+*credential*
+*.pem
+*.key
+id_rsa*
+
+# --- build / runtime noise ---
+__pycache__/
+*.pyc
+.tracklgd_gpu.lock

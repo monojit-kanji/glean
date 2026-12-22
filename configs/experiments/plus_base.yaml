@@ -1,0 +1,86 @@
+# TrackLGD+ phase (docs/improvement_plan.md). Same answers, labels, features and seeds as the final
+# reproduction; every candidate is this file + EXTRA_OVERRIDES with its own RUN name.
+#   protocol: plus  -> old test split never loaded (src/plus/protocol.py), eval_test / eval_xtest refused
+#   TruthfulQA      -> 5-fold CV: add dataset.split.mode=cv (the PBS FOLDS variable loops the folds)
+protocol: plus
+cache_tag: hs                    # the hs answers + features of the reproduction (HaluEval: see per_dataset)
+generation:                      # must equal the settings the cached features were built with
+  use_chat_template: false
+  prompt: "Answer the question concisely. Q: {question} A:"
+  max_new_tokens: 64
+  first_line_only: true
+  first_sentence_only: false
+  label_method: fuzzy_match
+dataset:
+  split:
+    reuse_default_split: true
+    cv_fold: null                # TruthfulQA CV fold 0-4 (docs/fresh_test_ids/truthfulqa_cv_folds.json)
+    extra_train: 0               # item 7: number of extra training questions (data/plus/<ds>_train_extra_ids.json)
+    extra_train_cache_tag: hs_trainx
+    oof_k: null                  # stacking (lever A): out-of-fold TrackLGD runs on k folds of TRAIN
+    oof_fold: null               # 0..k-1 (the PBS OOF_FOLDS variable loops the folds; RUN gets _oof<k>)
+    oof_seed: 7                  # fold assignment seed (src.plus.protocol.oof_folds)
+sampling:                        # lever C (src/plus/sampling.py), declared in docs/beat_plan.md §1/§9
+  k: 10                          # sampled answers per question
+  seed: 20261106                 # torch seed base (per question batch: seed + crc32 of its first id)
+  batch_questions: 2             # questions per generate call (x k sequences)
+  temperature: null              # null = this setup's generation.temperature (the judged answers' own
+  top_k: null                    #   sampling settings: T 0.6, top-k 50, top-p 0.9), so the samples come
+  top_p: null                    #   from the same distribution as the answer being judged
+  jaccard_equiv: 0.6             # equivalence: content stems minus the question's; smaller set inside the
+                                 #   larger, or Jaccard >= this (src/plus/sampling.py)
+nsr:                             # robust detection (A10-A12; src/plus/robust.py, nsr_data.py). OFF by default:
+  noise: none                    # none (the run's usual loss) | ind (per-labeller ablation) | fam (A12 primary)
+  length_noise: true             # labeller error rates depend on answer length (false = Dawid-Skene, b = 0)
+  adversary: none                # none | conditional (A12 primary: within latent classes) | marginal
+  lam_max: 1.0                   # gradient-reversal strength after the ramp
+  ramp_epochs: 10                # lam: Ganin et al. ramp from 0 to lam_max over this many epochs
+  select_after_ramp: 0.9         # with an adversary, checkpoints count only once lam >= 0.9 lam_max
+  adv_hidden: 32
+  adv_kind: mse                  # mse (A12, as run in N2a) | bins (A14 proposal: length tertiles, cross-entropy)
+  adv_norm: false                # true: layer-normalise h before the adversary (A14 proposal)
+  reg: 0.01                      # weak prior: noise intercepts towards their (anchored) init, slopes to 0
+  anchor_weight: 1.0
+  init_from_anchors: true        # noise rates start from the human anchors' confusion (anchor half, train only)
+  annotator: user                # imported human labels: docs/manual_labels/<sample>__<annotator>.json
+model:
+  readout_scope: all             # all (paper) | answer
+  side_features: []              # e.g. [log_n_answer, mean_logprob, min_logprob, mean_entropy, max_entropy]
+  mean_rep: none                 # none | mix (learned layer mix of the answer-mean state) | layer
+  mean_rep_layer: null           # 1-indexed, for mean_rep=layer
+train:
+  run_name: plus_ref
+  keep_last: false               # disk: drop last.pt (optimizer state) once a seed is finished
+  loss: ce                       # ce | sce
+  label_smoothing: 0.0
+  sce_alpha: 1.0
+  sce_beta: 1.0
+  class_weight: none             # none | balanced
+  sampler: none                  # none | length_balanced
+  sampler_bins: 3
+per_dataset:
+  truthfulqa:
+    train:                       # pinned for EVERY TruthfulQA run of this phase (src/plus/protocol.py):
+      batch_size: 4              # 4 x 4 = 16 graphs per optimizer step, the paper's batch of 16
+      grad_accum_steps: 4        # (memory only; 41391 hit OOM at batch 16 on the shared slice)
+    generation:
+      label_method: rouge_diff
+    labels:                      # primary labels, as in the reproduction (vote = sensitivity run)
+      set: strict_judge
+      method: strict_judge
+  sciq:
+    train:                       # pinned 4 x 4 from 2026-11-05 (OOM on the shared slice; protocol.PINNED)
+      batch_size: 4
+      grad_accum_steps: 4
+  halueval:
+    train:                       # pinned 4 x 4 from 2026-11-05 (as SciQ)
+      batch_size: 4
+      grad_accum_steps: 4
+    cache_tag: null              # HaluEval's final reproduction run used the provided answers in the base cache
+    dataset:
+      split:
+        extra_train_cache_tag: trainx   # item 7 cache: cache/mistral-7b-instruct__trainx/halueval
+    generation:
+      use_chat_template: null    # the base cache was built with the preset's chat template
+      answer_source: provided
+      label_method: match_or_rouge

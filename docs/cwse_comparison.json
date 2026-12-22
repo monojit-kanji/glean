@@ -1,0 +1,396 @@
+{
+ "rules": "\u00a725.4 / \u00a725.5 (2026-11-24): CWSE-comparison table (CPU; saved sealed-test predictions and signals only; refits nothing).\nWrites docs/cwse_comparison.md and .json.\n\n    python scripts/cwse_table.py\n\nPer dataset (SQuAD, NQ-Open, SVAMP; llama2-7b-chat) and method (G, SAPLMA, linear_mean, linear_last, certainty-only =\n\u2212mean token log-probability):\n  (a) AUROC on the full sealed test: seed mean \u00b1 std, paired question bootstrap 95% CI (1,000 draws, seed 0, the SAME draws for\n      every method of a dataset; scripts/final_tables_mllm.draws), cross-checked against each scoring job;\n  (b) CWSE-style: SQuAD / NQ-Open mean \u00b1 std over 3 random 400-question subsets (subset s = sorted test ids,\n      default_rng(s).choice(n, 400, no replacement), s = 0, 1, 2; seed-mean AUROC per subset); SVAMP all 300;\n  (c) length-only AUROC (answer tokens); (d) hallucination rate.\nClaims: C1 G (b) > the CWSE value reported for Llama-2 7B (indicative only); C2 G \u2212 SAPLMA > 0 with the 95% CI lower end > 0.\nTriviaQA rows: \u00a720 (1.2k train; docs/final_results_mllm.json) and \u00a722 (5k; docs/final_results_mllm5k.json), labelled; no claim.\n",
+ "results": {
+  "squad": {
+   "n": 1200,
+   "hallucination_rate": 0.11416666666666667,
+   "draws_sha16": "1f918d6c0dd92088",
+   "methods": {
+    "G": {
+     "auroc": 0.8059897961285716,
+     "auroc_seed_std": 0.020199539494611514,
+     "auroc_ci95": [
+      0.7697968697086987,
+      0.8391192215801622
+     ],
+     "cwse_style_auroc": 0.7955507840848615,
+     "cwse_style_std": 0.02745239899232466,
+     "cwse_style_subsets": [
+      0.7624618225726258,
+      0.829681958253387,
+      0.7945085714285715
+     ],
+     "n_seeds": 5
+    },
+    "SAPLMA": {
+     "auroc": 0.7911344425294066,
+     "auroc_seed_std": 0.02027121888231427,
+     "auroc_ci95": [
+      0.7536825559986526,
+      0.8297813439885852
+     ],
+     "cwse_style_auroc": 0.7652197750722799,
+     "cwse_style_std": 0.026886525733741905,
+     "cwse_style_subsets": [
+      0.7599829533347539,
+      0.8004535147392291,
+      0.7352228571428572
+     ],
+     "n_seeds": 5
+    },
+    "linear_mean": {
+     "auroc": 0.752841084659173,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.7072070586678194,
+      0.7939386351846625
+     ],
+     "cwse_style_auroc": 0.7473227461043844,
+     "cwse_style_std": 0.04067014710903608,
+     "cwse_style_subsets": [
+      0.7022515803679239,
+      0.8008023722309436,
+      0.7389142857142856
+     ],
+     "n_seeds": 5
+    },
+    "linear_last": {
+     "auroc": 0.7625642891966683,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.7165993380418701,
+      0.8099186328287742
+     ],
+     "cwse_style_auroc": 0.7273182281797504,
+     "cwse_style_std": 0.02785946627750796,
+     "cwse_style_subsets": [
+      0.7202926344200581,
+      0.7644049072620501,
+      0.6972571428571428
+     ],
+     "n_seeds": 5
+    },
+    "certainty-only": {
+     "auroc": 0.6545859054734227,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6050068621295219,
+      0.7016637747125061
+     ],
+     "cwse_style_auroc": 0.6441016939881997,
+     "cwse_style_std": 0.003508720218111984,
+     "cwse_style_subsets": [
+      0.6485545848426735,
+      0.6399790685504971,
+      0.6437714285714287
+     ],
+     "n_seeds": 1
+    }
+   },
+   "claims": {
+    "C1": {
+     "G_cwse_style": 0.7955507840848615,
+     "cwse_reported": 0.748,
+     "holds": true,
+     "note": "indicative: reported CWSE value, different questions / labels / decoding"
+    },
+    "C2": {
+     "G_minus_SAPLMA": 0.014855353599165011,
+     "ci95": [
+      -0.01064405150138026,
+      0.04229848518354716
+     ],
+     "holds": false
+    }
+   },
+   "length_only_auroc": 0.5802267374391441,
+   "length_only_ci95": [
+    0.523883363958784,
+    0.6402103150167836
+   ]
+  },
+  "nq_open": {
+   "n": 1200,
+   "hallucination_rate": 0.6933333333333334,
+   "draws_sha16": "1f918d6c0dd92088",
+   "methods": {
+    "G": {
+     "auroc": 0.7081185331312709,
+     "auroc_seed_std": 0.0065567170100716225,
+     "auroc_ci95": [
+      0.6753615703916904,
+      0.7390332515096149
+     ],
+     "cwse_style_auroc": 0.706813729991763,
+     "cwse_style_std": 0.01720222741560791,
+     "cwse_style_subsets": [
+      0.7310513090229079,
+      0.6965059523809524,
+      0.6928839285714286
+     ],
+     "n_seeds": 5
+    },
+    "SAPLMA": {
+     "auroc": 0.7322768603678929,
+     "auroc_seed_std": 0.008920318155395821,
+     "auroc_ci95": [
+      0.7034654603827761,
+      0.7577075259242155
+     ],
+     "cwse_style_auroc": 0.7303893118724817,
+     "cwse_style_std": 0.016129108918418997,
+     "cwse_style_subsets": [
+      0.7339060308555402,
+      0.7481488095238096,
+      0.7091130952380952
+     ],
+     "n_seeds": 5
+    },
+    "linear_mean": {
+     "auroc": 0.6969749425167223,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6642685960002792,
+      0.7276324973058531
+     ],
+     "cwse_style_auroc": 0.6825487683385649,
+     "cwse_style_std": 0.028186068108829652,
+     "cwse_style_subsets": [
+      0.7148784478728378,
+      0.6461904761904762,
+      0.686577380952381
+     ],
+     "n_seeds": 5
+    },
+    "linear_last": {
+     "auroc": 0.7324871969063546,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6987507774375016,
+      0.7621181806335864
+     ],
+     "cwse_style_auroc": 0.7281505320688351,
+     "cwse_style_std": 0.012906581385497162,
+     "cwse_style_subsets": [
+      0.7442730247779337,
+      0.7275,
+      0.7126785714285715
+     ],
+     "n_seeds": 5
+    },
+    "certainty-only": {
+     "auroc": 0.6679524195234114,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.6345483509735492,
+      0.6994881104423201
+     ],
+     "cwse_style_auroc": 0.673276397515528,
+     "cwse_style_std": 0.027808396803510892,
+     "cwse_style_subsets": [
+      0.6838768115942029,
+      0.6351785714285715,
+      0.7007738095238096
+     ],
+     "n_seeds": 1
+    }
+   },
+   "claims": {
+    "C1": {
+     "G_cwse_style": 0.706813729991763,
+     "cwse_reported": 0.722,
+     "holds": false,
+     "note": "indicative: reported CWSE value, different questions / labels / decoding"
+    },
+    "C2": {
+     "G_minus_SAPLMA": -0.024158327236621924,
+     "ci95": [
+      -0.04872151229978129,
+      0.002880841314044216
+     ],
+     "holds": false
+    }
+   },
+   "length_only_auroc": 0.5467525214255853,
+   "length_only_ci95": [
+    0.5118516175854857,
+    0.5815744865862463
+   ]
+  },
+  "svamp": {
+   "n": 300,
+   "hallucination_rate": 0.8,
+   "draws_sha16": "9d39bb39c5822aac",
+   "methods": {
+    "G": {
+     "auroc": 0.8590069444444446,
+     "auroc_seed_std": 0.007203856188284271,
+     "auroc_ci95": [
+      0.8062167725309747,
+      0.905254854583051
+     ],
+     "cwse_style_auroc": 0.8590069444444446,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.8590069444444446
+     ],
+     "n_seeds": 5
+    },
+    "SAPLMA": {
+     "auroc": 0.8273819444444446,
+     "auroc_seed_std": 0.006537802586062156,
+     "auroc_ci95": [
+      0.7795315748523717,
+      0.8733427957866376
+     ],
+     "cwse_style_auroc": 0.8273819444444446,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.8273819444444446
+     ],
+     "n_seeds": 5
+    },
+    "linear_mean": {
+     "auroc": 0.8634722222222223,
+     "auroc_seed_std": 1.1102230246251565e-16,
+     "auroc_ci95": [
+      0.8091757263734749,
+      0.9077079260199858
+     ],
+     "cwse_style_auroc": 0.8634722222222223,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.8634722222222223
+     ],
+     "n_seeds": 5
+    },
+    "linear_last": {
+     "auroc": 0.8446527777777778,
+     "auroc_seed_std": 1.1102230246251565e-16,
+     "auroc_ci95": [
+      0.7939447930423204,
+      0.8924857793245573
+     ],
+     "cwse_style_auroc": 0.8446527777777778,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.8446527777777778
+     ],
+     "n_seeds": 5
+    },
+    "certainty-only": {
+     "auroc": 0.6631250000000001,
+     "auroc_seed_std": 0.0,
+     "auroc_ci95": [
+      0.5871185192938222,
+      0.727635735686087
+     ],
+     "cwse_style_auroc": 0.6631250000000001,
+     "cwse_style_std": 0.0,
+     "cwse_style_subsets": [
+      0.6631250000000001
+     ],
+     "n_seeds": 1
+    }
+   },
+   "claims": {
+    "C1": {
+     "G_cwse_style": 0.8590069444444446,
+     "cwse_reported": 0.843,
+     "holds": true,
+     "note": "indicative: reported CWSE value, different questions / labels / decoding"
+    },
+    "C2": {
+     "G_minus_SAPLMA": 0.031625000000000014,
+     "ci95": [
+      -0.007887013673817111,
+      0.0691192344555154
+     ],
+     "holds": false
+    }
+   },
+   "length_only_auroc": 0.4798611111111112,
+   "length_only_ci95": [
+    0.40659961940552297,
+    0.5523455925114298
+   ]
+  }
+ },
+ "triviaqa": {
+  "\u00a720 (1.2k train)": {
+   "n": 500,
+   "hallucination_rate": 0.372,
+   "methods": {
+    "G": {
+     "auroc": 0.841658105609205,
+     "auroc_ci95": [
+      0.8052750194651411,
+      0.8743727573073645
+     ]
+    },
+    "R": {
+     "auroc": 0.8244366824190124,
+     "auroc_ci95": [
+      0.7867619428246652,
+      0.8571327658516955
+     ]
+    },
+    "SAPLMA": {
+     "auroc": 0.8356345455790699,
+     "auroc_ci95": [
+      0.8018382823088513,
+      0.8646703741132037
+     ]
+    },
+    "linear_mean": {
+     "auroc": 0.8274262036846791,
+     "auroc_ci95": [
+      0.7855698365054351,
+      0.8625535725119386
+     ]
+    },
+    "linear_last": {
+     "auroc": 0.830713649750017,
+     "auroc_ci95": [
+      0.7922530000021359,
+      0.8645511116796609
+     ]
+    }
+   },
+   "length_only_auroc": 0.5200928018628861
+  },
+  "\u00a722 (5k train)": {
+   "n": 500,
+   "methods": {
+    "G": {
+     "auroc": 0.8826775563317583,
+     "auroc_ci95": [
+      0.8502968750804113,
+      0.9092518199389711
+     ]
+    },
+    "SAPLMA": {
+     "auroc": 0.8590747209095267,
+     "auroc_ci95": [
+      0.8249358984323395,
+      0.8875757340371409
+     ]
+    },
+    "linear_last": {
+     "auroc": 0.8004588726799534,
+     "auroc_ci95": [
+      0.7548538546549068,
+      0.839103753005254
+     ]
+    },
+    "linear_mean": {
+     "auroc": 0.8420313677145401,
+     "auroc_ci95": [
+      0.8083549624642542,
+      0.8751294721818054
+     ]
+    }
+   }
+  }
+ }
+}

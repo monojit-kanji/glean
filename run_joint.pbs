@@ -1,0 +1,30 @@
+#!/bin/bash
+# =============================================================================
+# §24 KILL TEST (docs/beat_plan.md §24): one JOINT detector run (5 seeds) + joint SAPLMA for one LLM and one TruthfulQA fold.
+# VALIDATION ONLY: reads the §20 development caches cache/<LLM>__mllm only; no sealed set. A NEW script (run_experiment.pbs
+# cannot run a new module and is not edited); same queue, fixed MIG slice (pbs_gpu_policy.sh), conda env, offline HF.
+#   qsub -v "LLM=qwen2-7b-instruct,FOLD=0" run_joint.pbs
+# =============================================================================
+#PBS -N tracklgd_joint
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+
+set -euo pipefail
+LLM="${LLM:?pass LLM (preset)}"
+FOLD="${FOLD:?pass FOLD (0-4)}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+mkdir -p logs
+exec > "logs/joint_${LLM}_f${FOLD}_${PBS_JOBID:-local}.out" 2> "logs/joint_${LLM}_f${FOLD}_${PBS_JOBID:-local}.err"
+
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): llm=$LLM fold=$FOLD CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+nvidia-smi -L || true
+python -m src.plus.joint run --preset "$LLM" --fold "$FOLD"
+echo "finished at $(date)"

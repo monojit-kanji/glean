@@ -1,0 +1,902 @@
+{
+ "written": "2026-11-23 05:30",
+ "presets": [
+  "qwen2-7b-instruct",
+  "llama2-7b-chat",
+  "mistral-7b-instruct"
+ ],
+ "results": {
+  "qwen2-7b-instruct": {
+   "triviaqa": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.8750266714082503,
+       "std": 0.005530475838695378,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.8868821123755332,
+       "std": 0.0015228157007399106,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.8762002133712661,
+       "std": 0.005864947731303358,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.8776671408250355,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.8738442389758179,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     },
+     "400": {
+      "G": {
+       "mean": 0.8337215504978662,
+       "std": 0.009351229275646047,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.8246354907539117,
+       "std": 0.017246204544992687,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.8803253911806544,
+       "std": 0.002849031345530928,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.8902916073968706,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.8949591038406828,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "R",
+     "tolerance": 0.0015228157007399106,
+     "tied": [
+      "R"
+     ],
+     "final": "R"
+    }
+   },
+   "sciq": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.7508887760284408,
+       "std": 0.007300774745727076,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7430813980331502,
+       "std": 0.014904793554524284,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7635347892331132,
+       "std": 0.00613146987467364,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7339212336672977,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7577912184311371,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     },
+     "400": {
+      "G": {
+       "mean": 0.7302045339119997,
+       "std": 0.015669265076524917,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.6549656032134447,
+       "std": 0.043489304146572115,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7628884066669744,
+       "std": 0.0073765216269801115,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7521584560690705,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7594533450297798,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "SAPLMA",
+     "tolerance": 0.00613146987467364,
+     "tied": [
+      "SAPLMA",
+      "linear_last"
+     ],
+     "final": "SAPLMA"
+    }
+   },
+   "halueval": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.9770892857142858,
+       "std": 0.0037340647819659287,
+       "n_val": 150,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.9763214285714286,
+       "std": 0.0027271780286588928,
+       "n_val": 150,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.9853392857142858,
+       "std": 0.0012543292377740285,
+       "n_val": 150,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.9819642857142858,
+       "std": 1.1102230246251565e-16,
+       "n_val": 150,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.9919642857142857,
+       "std": 0.0,
+       "n_val": 150,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "linear_last",
+     "tolerance": 0.0,
+     "tied": [
+      "linear_last"
+     ],
+     "final": "linear_last"
+    }
+   },
+   "truthfulqa": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.7168702502205694,
+       "std": 0.01597607517612886,
+       "n_val": 490,
+       "folds": 5
+      },
+      "R": {
+       "mean": 0.6998692404534881,
+       "std": 0.021433997720223107,
+       "n_val": 490,
+       "folds": 5
+      },
+      "SAPLMA": {
+       "mean": 0.7820947206775276,
+       "std": 0.010751515352132989,
+       "n_val": 490,
+       "folds": 5
+      },
+      "linear_mean": {
+       "mean": 0.7630966633791412,
+       "std": 0.0,
+       "n_val": 490,
+       "folds": 5
+      },
+      "linear_last": {
+       "mean": 0.772053344555902,
+       "std": 0.0,
+       "n_val": 490,
+       "folds": 5
+      }
+     }
+    },
+    "rule1": {
+     "leader": "SAPLMA",
+     "tolerance": 0.010751515352132989,
+     "tied": [
+      "SAPLMA",
+      "linear_last"
+     ],
+     "final": "SAPLMA"
+    }
+   }
+  },
+  "llama2-7b-chat": {
+   "triviaqa": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.7892916666666666,
+       "std": 0.005463131667200492,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7815092592592593,
+       "std": 0.022602444535297365,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7608194444444444,
+       "std": 0.008910534986456017,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7797222222222223,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7510185185185184,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     },
+     "400": {
+      "G": {
+       "mean": 0.7719768518518519,
+       "std": 0.004615130072163777,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7459490740740741,
+       "std": 0.014663631080827952,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.720425925925926,
+       "std": 0.009073242592290049,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7746759259259258,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7447222222222222,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "G",
+     "tolerance": 0.005463131667200492,
+     "tied": [
+      "G"
+     ],
+     "final": "G"
+    }
+   },
+   "sciq": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.7580775911986104,
+       "std": 0.008431278032913544,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7392989176428666,
+       "std": 0.020922691685103283,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7480557658901608,
+       "std": 0.004092832966474617,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7346220658322571,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7486080798182709,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     },
+     "400": {
+      "G": {
+       "mean": 0.7116698588036167,
+       "std": 0.016601658669406365,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7137588526123558,
+       "std": 0.026170665257068956,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7334639882410584,
+       "std": 0.004816987989138596,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7247784063070688,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7474945436728877,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "G",
+     "tolerance": 0.008431278032913544,
+     "tied": [
+      "G"
+     ],
+     "final": "G"
+    }
+   },
+   "halueval": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.9734464285714287,
+       "std": 0.0017610800837055893,
+       "n_val": 150,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.9723750000000001,
+       "std": 0.004532901264924127,
+       "n_val": 150,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.9831071428571428,
+       "std": 0.0034623521850125545,
+       "n_val": 150,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.9841071428571428,
+       "std": 0.0,
+       "n_val": 150,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.9751785714285715,
+       "std": 0.0,
+       "n_val": 150,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "linear_mean",
+     "tolerance": 0.0,
+     "tied": [
+      "linear_mean"
+     ],
+     "final": "linear_mean"
+    }
+   },
+   "truthfulqa": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.791054176405194,
+       "std": 0.009709375315954002,
+       "n_val": 490,
+       "folds": 5
+      },
+      "R": {
+       "mean": 0.7912439502146681,
+       "std": 0.013547722101314169,
+       "n_val": 490,
+       "folds": 5
+      },
+      "SAPLMA": {
+       "mean": 0.7927009939895185,
+       "std": 0.01277300149638887,
+       "n_val": 490,
+       "folds": 5
+      },
+      "linear_mean": {
+       "mean": 0.8016768368656442,
+       "std": 4.4408920985006264e-17,
+       "n_val": 490,
+       "folds": 5
+      },
+      "linear_last": {
+       "mean": 0.8147155931433773,
+       "std": 4.4408920985006264e-17,
+       "n_val": 490,
+       "folds": 5
+      }
+     }
+    },
+    "rule1": {
+     "leader": "linear_last",
+     "tolerance": 4.4408920985006264e-17,
+     "tied": [
+      "linear_last"
+     ],
+     "final": "linear_last"
+    }
+   }
+  },
+  "mistral-7b-instruct": {
+   "triviaqa": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.8238938053097344,
+       "std": 0.006234376263324207,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.8250910983862572,
+       "std": 0.007967512933257025,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7983957219251338,
+       "std": 0.007651408354279985,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7942359566513653,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.8196961809663528,
+       "std": 1.1102230246251565e-16,
+       "n_val": 300,
+       "folds": 1
+      }
+     },
+     "400": {
+      "G": {
+       "mean": 0.7924707775306422,
+       "std": 0.009917382731644553,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7872130992380862,
+       "std": 0.017189932862307775,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7757228716104303,
+       "std": 0.001923619382938351,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7837773886706734,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7824523212342057,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "R",
+     "tolerance": 0.007967512933257025,
+     "tied": [
+      "G",
+      "R",
+      "linear_last"
+     ],
+     "final": "G"
+    }
+   },
+   "sciq": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.7653393541324576,
+       "std": 0.0026625756895528605,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7539636927567962,
+       "std": 0.011913238196741685,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7593413610654989,
+       "std": 0.0028064463586852054,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7342638204707169,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7454844006568144,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     },
+     "400": {
+      "G": {
+       "mean": 0.7489554825761722,
+       "std": 0.004217046586591831,
+       "n_val": 300,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.7318874293012223,
+       "std": 0.014832267178075667,
+       "n_val": 300,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.7499315818281336,
+       "std": 0.0029753646250524164,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.7349936143039592,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.7314358693669039,
+       "std": 0.0,
+       "n_val": 300,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "G",
+     "tolerance": 0.0026625756895528605,
+     "tied": [
+      "G"
+     ],
+     "final": "G"
+    }
+   },
+   "halueval": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.9656071428571428,
+       "std": 0.0033930451075752733,
+       "n_val": 150,
+       "folds": 1
+      },
+      "R": {
+       "mean": 0.9657857142857142,
+       "std": 0.0020237745095010593,
+       "n_val": 150,
+       "folds": 1
+      },
+      "SAPLMA": {
+       "mean": 0.9769285714285715,
+       "std": 0.0037971525314291813,
+       "n_val": 150,
+       "folds": 1
+      },
+      "linear_mean": {
+       "mean": 0.9730357142857142,
+       "std": 1.1102230246251565e-16,
+       "n_val": 150,
+       "folds": 1
+      },
+      "linear_last": {
+       "mean": 0.9842857142857142,
+       "std": 0.0,
+       "n_val": 150,
+       "folds": 1
+      }
+     }
+    },
+    "rule1": {
+     "leader": "linear_last",
+     "tolerance": 0.0,
+     "tied": [
+      "linear_last"
+     ],
+     "final": "linear_last"
+    }
+   },
+   "truthfulqa": {
+    "arms": {
+     "full": {
+      "G": {
+       "mean": 0.7674174778722274,
+       "std": 0.013772361816023482,
+       "n_val": 490,
+       "folds": 5
+      },
+      "R": {
+       "mean": 0.7854057251210547,
+       "std": 0.0137092357927251,
+       "n_val": 490,
+       "folds": 5
+      },
+      "SAPLMA": {
+       "mean": 0.7890881712338282,
+       "std": 0.010366933509930476,
+       "n_val": 490,
+       "folds": 5
+      },
+      "linear_mean": {
+       "mean": 0.8059577991042349,
+       "std": 4.4408920985006264e-17,
+       "n_val": 490,
+       "folds": 5
+      },
+      "linear_last": {
+       "mean": 0.7958420758770528,
+       "std": 2.2204460492503132e-17,
+       "n_val": 490,
+       "folds": 5
+      }
+     }
+    },
+    "rule1": {
+     "leader": "linear_mean",
+     "tolerance": 4.4408920985006264e-17,
+     "tied": [
+      "linear_mean"
+     ],
+     "final": "linear_mean"
+    }
+   }
+  }
+ },
+ "unseal": {
+  "triviaqa_mllm": "ff55368b2090260e",
+  "sciq_mllm": "70128ed84e841899",
+  "halueval_mllm": "72fd97a8ca31a774"
+ },
+ "files_read": [
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/fresh_test_ids/access_log.jsonl",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/logs/mllm_stage2_choice.txt",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_g/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_r/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_g400/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_r400/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_g/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_r/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_g400/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_r400/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/halueval/mllm_g/eval/halueval/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/halueval/mllm_r/eval/halueval/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f0/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f1/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f2/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f3/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_g_f4/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f0/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f1/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f2/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f3/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_r_f4/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/qwen2-7b-instruct/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_g/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_r/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_g400/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_r400/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_g/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_r/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_g400/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_r400/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/halueval/mllm_g/eval/halueval/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/halueval/mllm_r/eval/halueval/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_g_f0/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_g_f1/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_g_f2/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_g_f3/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_g_f4/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_r_f0/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_r_f1/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_r_f2/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_r_f3/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_r_f4/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/llama2-7b-chat/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_g/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_r/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_g400/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_r400/eval/triviaqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/triviaqa/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_g/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_r/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_g400/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_r400/eval/sciq/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/mllm_probes400/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/halueval/mllm_g/eval/halueval/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/halueval/mllm_r/eval/halueval/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/halueval/mllm_probes/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_g_f0/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_g_f1/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_g_f2/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_g_f3/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_g_f4/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_r_f0/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_r_f1/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_r_f2/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_r_f3/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_r_f4/eval/truthfulqa/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f0/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f1/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f2/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f3/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/truthfulqa/mllm_probes_f4/plus_probes/summary_val.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/data/plus/triviaqa_mllm_ids.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/data/plus/sciq_mllm_ids.json",
+  "/Data4/da_25201811/M.Tech Project/TrackLGD/data/plus/halueval_mllm_ids.json"
+ ]
+}

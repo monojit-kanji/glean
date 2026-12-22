@@ -1,0 +1,65 @@
+#!/bin/bash
+# =============================================================================
+# §28.13 (docs/beat_plan.md §28.B, §28.13): SVAMP Part B TRAINING ONLY on the number_eq labels, post-hoc (number_eq relabelling; test
+# results under the first-number rule were already seen). NEW script. The SVAMP test is NOT opened or scored here: only the stages probes
+# and train exist, and every python step runs through `python -m src.plus.svamp28 run`, which refuses any fresh / sealed / test argument.
+# Same settings as the original SVAMP runs (13B: run_cwse13b.pbs + cwse13b.yaml; 7B: run_cwse7r.pbs + cwse7r.yaml) except two overrides:
+# labels.set=number_eq and the run names (13B cwse_probes_eq / cwse_g_eq; 7B cwse7r_probes_eq / cwse7r_g_eq). No LLM is loaded.
+#   LLM (13B | 7B), STAGES (default "probes train"):
+#     probes   SAPLMA / linear_last / linear_mean, 5 seeds, validation
+#     train    G (graph.token_scope=answer), 5 seeds, then eval_val (--splits val)
+#   qsub -v "LLM=13B,STAGES=probes train" run_svamp28.pbs         (submitted by scripts/svamp28_waiter.sh)
+#   DRY=1 LLM=13B bash run_svamp28.pbs                            (CPU dry run: the guard + config resolution only; runs nothing)
+# =============================================================================
+#PBS -N tracklgd_svamp28
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+set -euo pipefail
+LLM="${LLM:?pass LLM (13B or 7B)}"
+STAGES="${STAGES:-probes train}"
+DRY="${DRY:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+case "$LLM" in
+  13B) PRESET=llama2-13b-chat; CFG=configs/experiments/cwse13b.yaml; RP=cwse_probes_eq;   RG=cwse_g_eq ;;
+  7B)  PRESET=llama2-7b-chat;  CFG=configs/experiments/cwse7r.yaml;  RP=cwse7r_probes_eq; RG=cwse7r_g_eq ;;
+  *) echo "run_svamp28.pbs: LLM must be 13B or 7B (got $LLM)" >&2; exit 2 ;;
+esac
+for st in $STAGES; do
+  case "$st" in probes|train) ;; *) echo "run_svamp28.pbs: stage '$st' REFUSED (§28.13: training only; the test is held)" >&2; exit 2 ;; esac
+done
+
+if [ "$DRY" = 1 ]; then
+  W=(python -m src.plus.svamp28 guardcheck "$LLM")
+  echo "DRY RUN (§28.13) LLM=$LLM stages=[$STAGES]: guard + config resolution only; nothing is trained, nothing is opened"
+else
+  mkdir -p logs
+  exec > "logs/svamp28_${LLM}_${PBS_JOBID:-local}.out" 2> "logs/svamp28_${LLM}_${PBS_JOBID:-local}.err"
+  source "$PROJECT_DIR/pbs_gpu_policy.sh"
+  tracklgd_gpu_setup
+  source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+  export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+  export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+  echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): §28.13 LLM=$LLM stages=[$STAGES] CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+  nvidia-smi -L || true
+  df -h "$PROJECT_DIR" | tail -1
+  echo "access log lines at start: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+  W=(python -m src.plus.svamp28 run "$LLM")
+fi
+B=(--dataset svamp --config "$CFG" --override "llm.preset=$PRESET" labels.set=number_eq)
+
+for st in $STAGES; do
+  echo "== [$st] $(date +%T)"
+  case "$st" in
+    probes)
+      "${W[@]}" src.plus.probes "${B[@]}" "train.run_name=$RP" --methods saplma linear_last linear_mean ;;
+    train)
+      "${W[@]}" src.train "${B[@]}" "train.run_name=$RG"
+      "${W[@]}" src.evaluate "${B[@]}" "train.run_name=$RG" --splits val ;;
+  esac
+done
+[ "$DRY" = 1 ] || echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+echo "finished at $(date)"

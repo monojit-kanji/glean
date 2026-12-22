@@ -1,0 +1,24 @@
+# Short answers. Evidence: the paper's Table 7 example is a TriviaQA QA pair of N = 38 tokens
+# (chat template + question + answer); our long answers give ~80 tokens on TriviaQA.
+# Needs new generations + features (cache/mistral-7b-instruct__short/). Test questions are the
+# same as the baseline (split ids reused); labels are recomputed with the improved labelers.
+cache_tag: short
+generation:
+  chat_prompt: "Answer the following question with a short answer of a few words. Do not explain.\nQ: {question}"
+  max_new_tokens: 32
+  first_sentence_only: true
+  label_method: fuzzy_match
+dataset:
+  split:
+    reuse_default_split: true
+train:
+  run_name: short
+per_dataset:
+  truthfulqa:
+    generation:
+      label_method: rouge_diff
+    labels:              # TruthfulQA: judge labels on top (relabel stage)
+      set: judge
+      method: llm_judge
+  halueval:
+    cache_tag: null      # HaluEval uses its provided answers; nothing to regenerate

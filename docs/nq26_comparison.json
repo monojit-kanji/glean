@@ -1,0 +1,176 @@
+{
+ "rules": "\u00a726 (2026-11-25): NQ-Open 5k vs 1.2k on the FRESH sealed NQ-Open test (nq_open_fresh26), llama2-7b-chat (CPU; saved\nfresh-test predictions and signals only; refits nothing). Writes docs/nq26_comparison.md and .json. Report as \u00a725.4\n(scripts/cwse_table.py's subset rule and final_tables_mllm's statistics / draws are reused), for the 5k models (nq26_g,\nnq26_probes) and the \u00a725c 1.2k models (cwse7r_g, cwse7r_probes), all on the same 1,200 questions:\n  (a) AUROC seed mean \u00b1 std, paired question bootstrap 95% CI (1,000 draws, seed 0; the same draws for every method);\n  (b) CWSE-style: mean \u00b1 std over 3 random 400-question subsets (sorted ids, default_rng(s), s = 0, 1, 2);\n  (c) length-only AUROC; (d) hallucination rate.\nClaims (docs/beat_plan.md \u00a726.5): C1 G5k (b) > 0.722 (CWSE 7B, indicative); C2 G5k \u2212 SAPLMA5k > 0 with the paired 95% CI lower\nend > 0; C3 G5k \u2212 G1.2k > 0 with the paired 95% CI lower end > 0.\n\n    python scripts/nq26_table.py\n",
+ "result": {
+  "n": 1200,
+  "hallucination_rate": 0.6741666666666667,
+  "draws_sha16": "1f918d6c0dd92088",
+  "methods": {
+   "G5k": {
+    "auroc": 0.7789310790689147,
+    "auroc_seed_std": 0.005360207788043381,
+    "auroc_ci95": [
+     0.7532437506533922,
+     0.8046730827500143
+    ],
+    "cwse_style_auroc": 0.7722708845730617,
+    "cwse_style_std": 0.01109318701839967,
+    "cwse_style_subsets": [
+     0.757359176256814,
+     0.7839479842412393,
+     0.7755054932211316
+    ]
+   },
+   "SAPLMA5k": {
+    "auroc": 0.7192429161700689,
+    "auroc_seed_std": 0.005993428031862948,
+    "auroc_ci95": [
+     0.6919431467841346,
+     0.747663701010101
+    ],
+    "cwse_style_auroc": 0.7194569127473902,
+    "cwse_style_std": 0.007813566787257708,
+    "cwse_style_subsets": [
+     0.7210377548960226,
+     0.728137681803371,
+     0.709195301542777
+    ]
+   },
+   "linear_mean5k": {
+    "auroc": 0.738814298224261,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.7097867521987141,
+     0.7703101625353943
+    ],
+    "cwse_style_auroc": 0.7376218018359287,
+    "cwse_style_std": 0.007343593717661764,
+    "cwse_style_subsets": [
+     0.7407920163825674,
+     0.7446014396161024,
+     0.7274719495091164
+    ]
+   },
+   "linear_last5k": {
+    "auroc": 0.7335601086245216,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.7044909059028748,
+     0.7634192604098791
+    ],
+    "cwse_style_auroc": 0.7313874622306912,
+    "cwse_style_std": 0.009135460102429629,
+    "cwse_style_subsets": [
+     0.7381385019180294,
+     0.7375514677567464,
+     0.7184724170172978
+    ]
+   },
+   "G1.2k": {
+    "auroc": 0.7417913561942218,
+    "auroc_seed_std": 0.004691613578202743,
+    "auroc_ci95": [
+     0.7131626012175313,
+     0.7693309561615621
+    ],
+    "cwse_style_auroc": 0.730338013534556,
+    "cwse_style_std": 0.021312290204044803,
+    "cwse_style_subsets": [
+     0.7072221741513081,
+     0.7251458870227198,
+     0.7586459794296401
+    ]
+   },
+   "SAPLMA1.2k": {
+    "auroc": 0.6950948251606764,
+    "auroc_seed_std": 0.007473661984141401,
+    "auroc_ci95": [
+     0.6675068295032973,
+     0.7231461237060718
+    ],
+    "cwse_style_auroc": 0.6866873036801384,
+    "cwse_style_std": 0.010084010885663023,
+    "cwse_style_subsets": [
+     0.6830953823079807,
+     0.7004354394383718,
+     0.6765310892940627
+    ]
+   },
+   "linear_mean1.2k": {
+    "auroc": 0.7061036485320199,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.6735863748574763,
+     0.7361532995825562
+    ],
+    "cwse_style_auroc": 0.6924554268685301,
+    "cwse_style_std": 0.02097252028466004,
+    "cwse_style_subsets": [
+     0.6635516714256873,
+     0.7126692141354898,
+     0.7011453950444133
+    ]
+   },
+   "linear_last1.2k": {
+    "auroc": 0.6892409245097512,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.6566992905634976,
+     0.7193736231246639
+    ],
+    "cwse_style_auroc": 0.6749360844685454,
+    "cwse_style_std": 0.00656647917960258,
+    "cwse_style_subsets": [
+     0.6774537798159845,
+     0.6814182884564117,
+     0.6659361851332397
+    ]
+   },
+   "certainty-only": {
+    "auroc": 0.6662325057932024,
+    "auroc_seed_std": 0.0,
+    "auroc_ci95": [
+     0.6319135562991771,
+     0.6987400043782859
+    ],
+    "cwse_style_auroc": 0.6512328977809254,
+    "cwse_style_std": 0.017244196127090945,
+    "cwse_style_subsets": [
+     0.636958841683251,
+     0.6754939423561124,
+     0.6412459093034127
+    ]
+   }
+  },
+  "claims": {
+   "C1": {
+    "G5k_cwse_style": 0.7722708845730617,
+    "cwse_reported": 0.722,
+    "holds": true,
+    "note": "indicative: reported CWSE value (LLaMA-2 7B), different questions / labels"
+   },
+   "C2": {
+    "vs": "SAPLMA5k",
+    "G5k_minus": 0.05968816289884582,
+    "ci95": [
+     0.04230751961281795,
+     0.08001896846610461
+    ],
+    "holds": true
+   },
+   "C3": {
+    "vs": "G1.2k",
+    "G5k_minus": 0.037139722874692915,
+    "ci95": [
+     0.01825423293734414,
+     0.05705047896616725
+    ],
+    "holds": true
+   }
+  },
+  "length_only_auroc": 0.5297057717051457,
+  "length_only_ci95": [
+   0.49384683216228764,
+   0.5665204908650084
+  ]
+ }
+}

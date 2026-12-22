@@ -1,0 +1,37 @@
+#!/bin/bash
+# =============================================================================
+# §28 Part A (docs/beat_plan.md §28.A): Llama-2-13B SQuAD, sealed. A thin wrapper: it runs the UNCHANGED §25b job script
+# run_cwse13b.pbs with DATASET=squad (same stages, same config configs/experiments/cwse13b.yaml, offload 10 GiB, SQuAD generation
+# batch 4, extraction batch 1; logs logs/cwse13b_squad_<jobid>.out / .err). Submitted by scripts/cwse13b_squad_waiter.sh.
+#   qsub -v "STAGES=dev_gen" run_cwse13b_squad.pbs
+# §28.9 (2026-11-29, memory setting only): for STAGES=sealed_gen the generation batch is 2 (the remaining 632 sealed answers; batch 4
+# ran out of memory on the longest sealed prompt). It is a command-line override: the wrapper runs a per-job copy of run_cwse13b.pbs in
+# which exactly ONE line differs (the OFF overrides line gets " generation.batch_size=2"), saved as
+# logs/cwse13b_squad_sealedgen_b2_<jobid>.sh for the record. run_cwse13b.pbs itself is not changed. Other stages: unchanged script.
+# =============================================================================
+#PBS -N tracklgd_c13squad
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+set -euo pipefail
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+[ "${DATASET:-squad}" = squad ] || { echo "run_cwse13b_squad.pbs runs SQuAD only (got DATASET=$DATASET)" >&2; exit 2; }
+export DATASET=squad STAGES="${STAGES:?pass STAGES}" PROJECT_DIR
+SEALED_GEN_BATCH=2                                                     # §28.9
+OFF_LINE='OFF="llm.offload_gpu_gib=10 llm.offload_skip_if_free_gib=1000"'
+case " $STAGES " in
+  *" sealed_gen "*)
+    [ "$STAGES" = sealed_gen ] || { echo "run_cwse13b_squad.pbs: sealed_gen (batch $SEALED_GEN_BATCH, §28.9) must be its own job (got STAGES=$STAGES)" >&2; exit 2; }
+    SRC="$PROJECT_DIR/run_cwse13b.pbs"
+    [ "$(grep -cxF -- "$OFF_LINE" "$SRC")" = 1 ] || { echo "run_cwse13b_squad.pbs: the OFF line of run_cwse13b.pbs is not found exactly once" >&2; exit 2; }
+    mkdir -p "$PROJECT_DIR/logs"
+    P="$PROJECT_DIR/logs/cwse13b_squad_sealedgen_b${SEALED_GEN_BATCH}_${PBS_JOBID:-local}.sh"
+    NEW_LINE="${OFF_LINE%\"} generation.batch_size=${SEALED_GEN_BATCH}\""
+    while IFS= read -r l || [ -n "$l" ]; do
+      if [ "$l" = "$OFF_LINE" ]; then printf '%s\n' "$NEW_LINE"; else printf '%s\n' "$l"; fi
+    done < "$SRC" > "$P"
+    [ "$(diff "$SRC" "$P" | grep -c '^[<>]')" = 2 ] || { echo "run_cwse13b_squad.pbs: the copy differs from run_cwse13b.pbs in more than one line" >&2; exit 2; }
+    exec bash "$P" ;;
+esac
+exec bash "$PROJECT_DIR/run_cwse13b.pbs"

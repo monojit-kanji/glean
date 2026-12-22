@@ -1,0 +1,337 @@
+{
+ "rule": "\u00a724.5 (2026-11-23): KILL-TEST table and PASS rule (CPU; stored validation JSONs only). Writes docs/joint_killtest.md / .json.\n\n    python scripts/joint_table.py\n\nPer LLM and dataset: JOINT and joint SAPLMA validation AUROC (TriviaQA / SciQ / HaluEval: mean over the 5 fold runs of the\nseed-mean AUROC, std = mean of the seed stds; TruthfulQA: mean over folds of the fold-k val AUROC), next to the per-dataset\nG and SAPLMA of docs/mllm_validation_<preset>.json (full-train arm).\nPASS rule (\u00a724.5, fixed before any result): base = max(per-dataset G, per-dataset SAPLMA); an LLM passes if JOINT >= base + 0.02\non SciQ OR TruthfulQA; overall PASS if >= 2 of 3 LLMs pass AND JOINT TriviaQA >= per-dataset G \u2212 0.01 in EVERY LLM.\n",
+ "joint": {
+  "qwen2-7b-instruct": {
+   "triviaqa": {
+    "mean": 0.8492780938833571,
+    "std": 0.005625961305447221
+   },
+   "sciq": {
+    "mean": 0.7405614294288749,
+    "std": 0.010343616933168934
+   },
+   "halueval": {
+    "mean": 0.9798642857142857,
+    "std": 0.0024698695240934127
+   },
+   "truthfulqa": {
+    "mean": 0.6761942363935942,
+    "std": 0.021446219851217276
+   }
+  },
+  "llama2-7b-chat": {
+   "triviaqa": {
+    "mean": 0.7703814814814816,
+    "std": 0.010339560226848819
+   },
+   "sciq": {
+    "mean": 0.7368250857422831,
+    "std": 0.009392269670151807
+   },
+   "halueval": {
+    "mean": 0.9781214285714286,
+    "std": 0.001989554978200793
+   },
+   "truthfulqa": {
+    "mean": 0.7092248431264401,
+    "std": 0.017709214087891063
+   }
+  },
+  "mistral-7b-instruct": {
+   "triviaqa": {
+    "mean": 0.7794340069092802,
+    "std": 0.015381189641163228
+   },
+   "sciq": {
+    "mean": 0.722754971720489,
+    "std": 0.012289231057217114
+   },
+   "halueval": {
+    "mean": 0.9682714285714284,
+    "std": 0.006254788940441585
+   },
+   "truthfulqa": {
+    "mean": 0.7627803763296364,
+    "std": 0.013897099864567847
+   }
+  }
+ },
+ "joint_saplma": {
+  "qwen2-7b-instruct": {
+   "triviaqa": {
+    "mean": 0.8420154694167852,
+    "std": 0.013154280761047642
+   },
+   "sciq": {
+    "mean": 0.74969389168475,
+    "std": 0.013231908122608377
+   },
+   "halueval": {
+    "mean": 0.972425,
+    "std": 0.005096485875531454
+   },
+   "truthfulqa": {
+    "mean": 0.718602325641329,
+    "std": 0.0251427768456803
+   }
+  },
+  "llama2-7b-chat": {
+   "triviaqa": {
+    "mean": 0.7560351851851852,
+    "std": 0.012005664029153236
+   },
+   "sciq": {
+    "mean": 0.7284539664157499,
+    "std": 0.012679461868140413
+   },
+   "halueval": {
+    "mean": 0.9714392857142858,
+    "std": 0.005423327987905616
+   },
+   "truthfulqa": {
+    "mean": 0.7392798826165701,
+    "std": 0.021610842132423085
+   }
+  },
+  "mistral-7b-instruct": {
+   "triviaqa": {
+    "mean": 0.7613790166106669,
+    "std": 0.014011203722595844
+   },
+   "sciq": {
+    "mean": 0.7216429483670863,
+    "std": 0.013872975054369185
+   },
+   "halueval": {
+    "mean": 0.9691535714285713,
+    "std": 0.0039319921440126825
+   },
+   "truthfulqa": {
+    "mean": 0.7568819135742887,
+    "std": 0.020697210532280203
+   }
+  }
+ },
+ "per_dataset": {
+  "qwen2-7b-instruct": {
+   "triviaqa": {
+    "G": {
+     "mean": 0.8750266714082503,
+     "std": 0.005530475838695378,
+     "n_val": 300,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.8762002133712661,
+     "std": 0.005864947731303358,
+     "n_val": 300,
+     "folds": 1
+    }
+   },
+   "sciq": {
+    "G": {
+     "mean": 0.7508887760284408,
+     "std": 0.007300774745727076,
+     "n_val": 300,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.7635347892331132,
+     "std": 0.00613146987467364,
+     "n_val": 300,
+     "folds": 1
+    }
+   },
+   "halueval": {
+    "G": {
+     "mean": 0.9770892857142858,
+     "std": 0.0037340647819659287,
+     "n_val": 150,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.9853392857142858,
+     "std": 0.0012543292377740285,
+     "n_val": 150,
+     "folds": 1
+    }
+   },
+   "truthfulqa": {
+    "G": {
+     "mean": 0.7168702502205694,
+     "std": 0.01597607517612886,
+     "n_val": 490,
+     "folds": 5
+    },
+    "SAPLMA": {
+     "mean": 0.7820947206775276,
+     "std": 0.010751515352132989,
+     "n_val": 490,
+     "folds": 5
+    }
+   }
+  },
+  "llama2-7b-chat": {
+   "triviaqa": {
+    "G": {
+     "mean": 0.7892916666666666,
+     "std": 0.005463131667200492,
+     "n_val": 300,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.7608194444444444,
+     "std": 0.008910534986456017,
+     "n_val": 300,
+     "folds": 1
+    }
+   },
+   "sciq": {
+    "G": {
+     "mean": 0.7580775911986104,
+     "std": 0.008431278032913544,
+     "n_val": 300,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.7480557658901608,
+     "std": 0.004092832966474617,
+     "n_val": 300,
+     "folds": 1
+    }
+   },
+   "halueval": {
+    "G": {
+     "mean": 0.9734464285714287,
+     "std": 0.0017610800837055893,
+     "n_val": 150,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.9831071428571428,
+     "std": 0.0034623521850125545,
+     "n_val": 150,
+     "folds": 1
+    }
+   },
+   "truthfulqa": {
+    "G": {
+     "mean": 0.791054176405194,
+     "std": 0.009709375315954002,
+     "n_val": 490,
+     "folds": 5
+    },
+    "SAPLMA": {
+     "mean": 0.7927009939895185,
+     "std": 0.01277300149638887,
+     "n_val": 490,
+     "folds": 5
+    }
+   }
+  },
+  "mistral-7b-instruct": {
+   "triviaqa": {
+    "G": {
+     "mean": 0.8238938053097344,
+     "std": 0.006234376263324207,
+     "n_val": 300,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.7983957219251338,
+     "std": 0.007651408354279985,
+     "n_val": 300,
+     "folds": 1
+    }
+   },
+   "sciq": {
+    "G": {
+     "mean": 0.7653393541324576,
+     "std": 0.0026625756895528605,
+     "n_val": 300,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.7593413610654989,
+     "std": 0.0028064463586852054,
+     "n_val": 300,
+     "folds": 1
+    }
+   },
+   "halueval": {
+    "G": {
+     "mean": 0.9656071428571428,
+     "std": 0.0033930451075752733,
+     "n_val": 150,
+     "folds": 1
+    },
+    "SAPLMA": {
+     "mean": 0.9769285714285715,
+     "std": 0.0037971525314291813,
+     "n_val": 150,
+     "folds": 1
+    }
+   },
+   "truthfulqa": {
+    "G": {
+     "mean": 0.7674174778722274,
+     "std": 0.013772361816023482,
+     "n_val": 490,
+     "folds": 5
+    },
+    "SAPLMA": {
+     "mean": 0.7890881712338282,
+     "std": 0.010366933509930476,
+     "n_val": 490,
+     "folds": 5
+    }
+   }
+  }
+ },
+ "decision": {
+  "per_llm": {
+   "qwen2-7b-instruct": {
+    "base": {
+     "triviaqa": 0.8762002133712661,
+     "sciq": 0.7635347892331132,
+     "halueval": 0.9853392857142858,
+     "truthfulqa": 0.7820947206775276
+    },
+    "gain_sciq": -0.022973359804238314,
+    "gain_truthfulqa": -0.1059004842839334,
+    "pass": false,
+    "triviaqa_minus_G": -0.025748577524893235,
+    "triviaqa_ok": false
+   },
+   "llama2-7b-chat": {
+    "base": {
+     "triviaqa": 0.7892916666666666,
+     "sciq": 0.7580775911986104,
+     "halueval": 0.9831071428571428,
+     "truthfulqa": 0.7927009939895185
+    },
+    "gain_sciq": -0.021252505456327286,
+    "gain_truthfulqa": -0.08347615086307847,
+    "pass": false,
+    "triviaqa_minus_G": -0.018910185185185058,
+    "triviaqa_ok": false
+   },
+   "mistral-7b-instruct": {
+    "base": {
+     "triviaqa": 0.8238938053097344,
+     "sciq": 0.7653393541324576,
+     "halueval": 0.9769285714285715,
+     "truthfulqa": 0.7890881712338282
+    },
+    "gain_sciq": -0.0425843824119686,
+    "gain_truthfulqa": -0.026307794904191883,
+    "pass": false,
+    "triviaqa_minus_G": -0.04445979840045422,
+    "triviaqa_ok": false
+   }
+  },
+  "n_llms_pass": 0,
+  "all_triviaqa_ok": false,
+  "overall": "FAIL"
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "written": "2026-11-20 04:36",
+ "rule1": {
+  "leader": "G40k",
+  "tolerance_leader_std": 0.001696068261716881,
+  "tied": [
+   "G40k"
+  ],
+  "final": "G40k",
+  "why": "G40k leads (0.9189 \u00b1 0.0017); tied within one std of the leader: G40k (0.9189, gap 0.0000); G preferred over F -> G40k"
+ },
+ "candidates": {
+  "G10k": {
+   "type": "G",
+   "N": 10,
+   "mean": 0.9035309110871456,
+   "std": 0.001828328646331926
+  },
+  "F10k": {
+   "type": "F",
+   "N": 10,
+   "mean": 0.9037710116657938,
+   "std": 0.0022051925533994226
+  },
+  "G40k": {
+   "type": "G",
+   "N": 40,
+   "mean": 0.9188959728428483,
+   "std": 0.001696068261716881
+  }
+ },
+ "saplma_comparator": "SP40k",
+ "final": "G40k",
+ "excluded_from_rule1_and_fresh3": {
+  "configs": [
+   "G20k"
+  ],
+  "reason": "A16g: time; trained afterwards for validation only"
+ },
+ "validation": {
+  "G10k": {
+   "mean": 0.9035309110871456,
+   "std": 0.001828328646331926,
+   "values": [
+    0.9028767372910008,
+    0.9019787955088011,
+    0.9070444019891101,
+    0.9034595112491992,
+    0.902295109397617
+   ],
+   "n_val": 2000,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a16_g10k/eval/triviaqa/summary_val.json",
+   "lc": null
+  },
+  "F10k": {
+   "mean": 0.9037710116657938,
+   "std": 0.0022051925533994226,
+   "values": [
+    0.9016894141431273,
+    0.9015003134487267,
+    0.9071125928455758,
+    0.9055310234014975,
+    0.9030217144900413
+   ],
+   "n_val": 2000,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a16_f10k/eval/triviaqa/summary_val.json",
+   "lc": null
+  },
+  "G40k": {
+   "mean": 0.9188959728428483,
+   "std": 0.001696068261716881,
+   "values": [
+    0.9192585877501717,
+    0.9181067926115494,
+    0.9171807722413934,
+    0.9220154466615704,
+    0.9179182649495559
+   ],
+   "n_val": 2000,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa/summary_val.json",
+   "lc": null
+  },
+  "SP10k": {
+   "mean": 0.876638958639667,
+   "std": 0.0026582364413027275,
+   "values": null,
+   "n_val": 2000,
+   "layer": 16,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a16_baselines10k/plus_probes/summary_val.json",
+   "lc": 0.864630505769971
+  },
+  "SP20k": {
+   "mean": 0.8881630987758882,
+   "std": 0.0017075837461962208,
+   "values": null,
+   "n_val": 2000,
+   "layer": 16,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a16_baselines20k/plus_probes/summary_val.json",
+   "lc": 0.8789865987776302
+  },
+  "SP40k": {
+   "mean": 0.8918569802796628,
+   "std": 0.00126791909640358,
+   "values": null,
+   "n_val": 2000,
+   "layer": 16,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a16_baselines40k/plus_probes/summary_val.json",
+   "lc": 0.883453543138742
+  },
+  "G5k": {
+   "mean": 0.8885942394709364,
+   "std": 0.002640652227754607,
+   "values": [
+    0.884354333449356,
+    0.8892272885485555,
+    0.8926427079707623,
+    0.8883788722589627,
+    0.8883679951270449
+   ],
+   "n_val": 650,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a15_g5k/eval/triviaqa/summary_val.json",
+   "lc": null
+  },
+  "F5k": {
+   "mean": 0.8898396710755309,
+   "std": 0.0024774840289109867,
+   "values": [
+    0.8862034458753916,
+    0.8878513313609466,
+    0.8931213017751479,
+    0.891000261051166,
+    0.8910220153150018
+   ],
+   "n_val": 650,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a15_g5k_fam/eval/triviaqa/summary_val.json",
+   "lc": null
+  },
+  "SP5k": {
+   "mean": 0.8518904455273233,
+   "std": 0.006310471363898955,
+   "values": null,
+   "n_val": 650,
+   "layer": 16,
+   "file": "outputs/mistral-7b-instruct/triviaqa/a15_baselines/plus_probes/summary_val.json",
+   "lc": 0.8389769304345751
+  }
+ },
+ "configs": {
+  "G10k": [
+   "G",
+   10,
+   "t",
+   "a16_g10k",
+   "cache_tag=short_a16_10k graph.token_scope=answer features.store_scope=answer nsr.anchor_setup=short dataset.fresh_set=fresh3"
+  ],
+  "F10k": [
+   "F",
+   10,
+   "t",
+   "a16_f10k",
+   "cache_tag=short_a16_10k graph.token_scope=answer features.store_scope=answer nsr.anchor_setup=short dataset.fresh_set=fresh3 nsr.noise=fam"
+  ],
+  "G40k": [
+   "G",
+   40,
+   "t",
+   "a16_g40k",
+   "cache_tag=short_a16_40k graph.token_scope=answer features.store_scope=answer nsr.anchor_setup=short dataset.fresh_set=fresh3"
+  ],
+  "SP10k": [
+   "SP",
+   10,
+   "l",
+   "a16_baselines10k",
+   "cache_tag=short_a16_10k graph.token_scope=answer features.store_scope=answer nsr.anchor_setup=short dataset.fresh_set=fresh3"
+  ],
+  "SP20k": [
+   "SP",
+   20,
+   "l",
+   "a16_baselines20k",
+   "cache_tag=short_a16_20k graph.token_scope=answer features.store_scope=answer nsr.anchor_setup=short dataset.fresh_set=fresh3"
+  ],
+  "SP40k": [
+   "SP",
+   40,
+   "l",
+   "a16_baselines40k",
+   "cache_tag=short_a16_40k graph.token_scope=answer features.store_scope=answer nsr.anchor_setup=short dataset.fresh_set=fresh3"
+  ],
+  "G5k": [
+   "G",
+   5,
+   "t",
+   "a15_g5k",
+   "cache_tag=short_a15 nsr.anchor_setup=short dataset.fresh_set=fresh3 graph.token_scope=answer"
+  ],
+  "F5k": [
+   "F",
+   5,
+   "t",
+   "a15_g5k_fam",
+   "cache_tag=short_a15 nsr.anchor_setup=short dataset.fresh_set=fresh3 graph.token_scope=answer nsr.noise=fam"
+  ],
+  "SP5k": [
+   "SP",
+   5,
+   "l",
+   "a15_baselines",
+   "cache_tag=short_a15 nsr.anchor_setup=short dataset.fresh_set=fresh3"
+  ]
+ }
+}

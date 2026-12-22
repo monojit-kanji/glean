@@ -1,0 +1,35 @@
+# §25b disk plan (2026-11-24 21:30 IST). NOT RUN; the user runs it. /Data4 is SHARED; 10 GB free now.
+# Need for §25b ≈ 86 GB: 13B safetensors ~26 GB, then compact features + pooled for 4 datasets x (dev + sealed)
+# ≈ 50 GB (the §25 7B caches, 24.5 GB for 3 datasets, x 1.56 for 40 x 5120 vs 32 x 4096, plus TriviaQA 2,000 answers ≈ 12 GB),
+# plus ~10 GB margin for the gates. So free at least ~76 GB BEFORE the download.
+# SAFE candidates only: FEATURE folders (or a superseded folder) of FINISHED experiments. Their results, predictions, tables,
+# generations, labels, index, split and signals/pooled files are KEPT, and nothing in §20-§25b reads these features.
+# Caveat for C-G: the real-data parts of the OLDER regression tests (test_fresh_pipeline, test_a15_pipeline, test_a17_a18,
+# test_a19_e1, test_a20, a20_hashes check) read some of these caches and will no longer run in full; no reported number needs them.
+#
+# RECOMMENDED (A-E, 78.6 GB -> ~89 GB free):
+# A  6.0 GB  §25 SQuAD DEV artifacts of the OLD answer cleaner (amendment 2); superseded and regenerated; README inside.
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/_to_delete/cwse_squad_dev_oldcleaner_20261124"
+# B 26.5 GB  §22 TRAINING features of the 3,800 added TriviaQA questions (Mistral 15.4, Llama-2 7.6, Qwen2 3.5). §22 is ALL DONE
+#            (docs/final_results_mllm5k.md); evaluation never reads training features; the __mllm5k views' symlinks to them were
+#            used for training only; their answers, labels, pooled states and signals are kept.
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__mllm5kadd/triviaqa/features"
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-7b-chat__mllm5kadd/triviaqa/features"
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/qwen2-7b-instruct__mllm5kadd/triviaqa/features"
+# C 15.3 GB  features of the FIRST SciQ sealed set (Mistral, fresh): CLOSED since §19 ("nothing reads them again"); scored and
+#            reported; predictions, generations and signals kept.
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__short_fresh/sciq/features"
+# D 15.2 GB  features of the fresh_a17 SciQ sealed set: CLOSED since §19; scored and reported.
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__short_fresh_a17/sciq/features"
+# E 15.6 GB  features of the fresh_a20 SciQ sealed set: A20 finished 2026-11-21 (ALL DONE), every configuration scored once and
+#            reported; a sealed set is never re-scored.
+rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__short_fresh_a20/sciq/features"
+#
+# OPTIONAL (more headroom, same reasoning; 12.2 GB):
+# F  8.1 GB  A15 pool5k features (TriviaQA, Mistral; A15 finished 2026-11-16, results reported).
+# rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__short_pool5k/triviaqa/features"
+# G  4.1 GB  features of the fresh3 TriviaQA sealed set (A16; scored and reported).
+# rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__short_fresh3/triviaqa/features"
+#
+# NOT listed (kept on purpose): the §20 caches <preset>__mllm (§24 read them), the §21 / §25 sealed caches, the A17 master
+# (a20_hashes), the A16 val block and views, the A20 V1 validation features, the base mistral-7b-instruct__short cache, hf_cache models.

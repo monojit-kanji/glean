@@ -1,0 +1,26 @@
+{
+ "purpose": "\u00a728 Part A: files it runs unchanged (sha256, 2026-11-29)",
+ "files": {
+  "run_cwse13b.pbs": "ff4fd10ff57e0dc2ccfc2949b82b6ce9e4312f44b65f6f58cf50eb35d3b30104",
+  "src/plus/cwse13b.py": "a821c5575a97e03f00af3fb73a67f4b8a8891d039e3771ce85b037acd63419a1",
+  "src/plus/cwse.py": "bc655be2c73e7bcb76d66810baafd9fd0c4a43013aea7dbe9b38e0baac1129fa",
+  "configs/experiments/cwse13b.yaml": "dd22e49a69b522fdc04dbaff0501d654cc295961bd45b7f39ec5765e892f5ac4",
+  "scripts/cwse13b_table.py": "1aa5391543ba073ea78e9765d70f81edfca8ced7e842389f6e16cc050bdd830c",
+  "scripts/cwse_table.py": "5f3b41fd4816256c99b7087ad9f351620e94b85ef1925a124f66b7075948b840",
+  "scripts/final_tables_mllm.py": "abceece439f54e821d71b6c6e2b174c86158d9a74f26df95a5747ebbc57fd667",
+  "src/features/generate.py": "775e3b915b0de7f939d3e6289da796b636ce149140c5b1fd390067aad1d7edb2",
+  "src/features/extract.py": "6f51da3a1a79b819241a0960b83cb5baeac7c582eb6ae6b35dc11cf4c81c1aca",
+  "src/features/llm.py": "53a5c97111af147fe553510e76f4560545698aec5ea66bc5db4a01a2035a74ff",
+  "src/plus/probes.py": "d8b37c984597e017d4096444f2e565289f29b92d461a988d62be9904be0de397",
+  "src/train.py": "4ab70dafe39dfe2bf4f2fd6fc7c8379462dcb358c51ff360337e51c8aac52b85",
+  "src/evaluate.py": "8873fa6a3a36a7927e49fd6c4981bfab9343a8de4cb9417775f8ce0438b89895",
+  "src/plus/fresh_linear.py": "99f4ca8b087d67b25a353a4c08bd1ea5abad7403c80b3d4bc2ffb25e3cdcf856",
+  "src/plus/pool_features.py": "871b9863639e818b2572256857df5c165bf535e27be44894d5f84b8eaf4a0693",
+  "src/plus/protocol.py": "f09f497b7e6cf86ca333ca318a3270f48b2da810c4416d238c4e41546a806aab",
+  "src/data/prepare.py": "6f814412ef142dcb9b69e0f06e1455ad28bcbbf8a896fa4f633a2b7ede2a8299",
+  "src/data/loaders.py": "8bcddcfa18815e9ea8af1b69942d5650ae1ef4df3ddd5754dd76969db837f01c",
+  "src/utils/config.py": "50ab2421f0b25fbea5a3416ff1856ad820cf65eaaae1a5aca49ea680fbcd9f87",
+  "docs/fresh_test_ids/squad_cwse13b.json": "fe72915df2bfed5e1af28529282b945e706b7e3fd94a72932b0620a7552f5e91",
+  "pbs_gpu_policy.sh": "2da0a743251a51691a7e806744886afe300cb8c56b14c38febb8ea5362842cae"
+ }
+}

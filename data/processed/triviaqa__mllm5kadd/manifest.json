@@ -1,0 +1,16 @@
+{
+  "dataset": "triviaqa",
+  "n": 3800,
+  "n_samples": 1000,
+  "sample_seed": 42,
+  "sources": [
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/Trivia dataset/trivia rc/qa/web-dev.json",
+      "sha256": "00ed19ff59f7d2517f9a12b6a4f2e7f84d9efb3ccb7f5984ca0ac777982f057f"
+    },
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/Trivia dataset/trivia rc/qa/wikipedia-dev.json",
+      "sha256": "50657773739c723846bb7538c51ea41f7c8d0d8b68d029e95a03dd00541effdf"
+    }
+  ]
+}

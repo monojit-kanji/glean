@@ -1,0 +1,318 @@
+{
+ "rules": "A15 final tables: TriviaQA fresh2 (CPU; reads saved predictions and summaries only, refits nothing).\n\n    python scripts/final_tables_a15.py [out.json]   # default docs/final_results_a15.json; prints the tables\n\nRules (docs/final_config_a15.md \u00a74 / beat_plan A15.3.5, fixed before any fresh2 result):\n  * AUROC = mean over the 5 seeds; 95% CI = question bootstrap, 1,000 draws (seed 0), the SAME draws for every\n    seed and every configuration (paired); cross-checked against each scoring job's own point estimate and CI.\n  * F1 = each seed's validation max-F1 threshold (recomputed here from the saved validation predictions with\n    src.evaluate.val_thresholds and asserted to reproduce the scoring job's F1) applied to fresh2; seed mean;\n    CI from the same draws.\n  * Length-controlled AUROC: taken from the scoring jobs (validation bin edges).\n  * Claims: \"beats R5k\" = CI of (G5k - R5k) above 0; \"beats best baseline\" = CI of (G5k - SP5k) above 0\n    (SP5k = better of LM5k/SP5k on validation); \"beats the paper\" = AUROC CI low > 0.9308 AND F1 CI low > 0.8338;\n    \"+5% goal\" = > 0.977 / 0.875. Data size (R700 vs R5k, F700 vs F5k) is descriptive.\n",
+ "n_test": 1000,
+ "pos_rate": 0.31,
+ "label_accuracy": "fuzzy: 1/50 = 2% [0.4, 10.5] vs user (dev, adjudicated); 2/50 on the first fresh set (D4)",
+ "paper": [
+  0.9308,
+  0.8338
+ ],
+ "target": [
+  0.977,
+  0.875
+ ],
+ "headline": "G5k",
+ "best_baseline_on_val": "SP5k",
+ "table": {
+  "R5k": {
+   "auroc": 0.884593267882188,
+   "auroc_seed_std": 0.003279524407577011,
+   "auroc_ci95": [
+    0.8619151094243951,
+    0.9048153007088369
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8619151094243951,
+    0.9048153007088369
+   ],
+   "f1_valthr": 0.7166934267224884,
+   "f1_seed_std": 0.008708208637195862,
+   "f1_ci95": [
+    0.6796681833510825,
+    0.751535279851857
+   ],
+   "length_controlled_auroc": 0.8705239353622709,
+   "n_val_for_thresholds": 650,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  },
+  "G5k": {
+   "auroc": 0.8842318840579712,
+   "auroc_seed_std": 0.00830340642659388,
+   "auroc_ci95": [
+    0.862114976717083,
+    0.9042552368733902
+   ],
+   "auroc_ci95_scoring_job": [
+    0.862114976717083,
+    0.9042552368733902
+   ],
+   "f1_valthr": 0.7127037031763789,
+   "f1_seed_std": 0.011801663997553282,
+   "f1_ci95": [
+    0.675521285779498,
+    0.7462734624710088
+   ],
+   "length_controlled_auroc": 0.8716976253378823,
+   "n_val_for_thresholds": 650,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  },
+  "F5k": {
+   "auroc": 0.8838097241701728,
+   "auroc_seed_std": 0.005031472481740181,
+   "auroc_ci95": [
+    0.8615675500225242,
+    0.9040657534367296
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8615675500225242,
+    0.9040657534367296
+   ],
+   "f1_valthr": 0.7188202094296894,
+   "f1_seed_std": 0.007220429201899176,
+   "f1_ci95": [
+    0.6828092634375615,
+    0.7527149847433594
+   ],
+   "length_controlled_auroc": 0.8710549351648054,
+   "n_val_for_thresholds": 650,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  },
+  "LM5k": {
+   "auroc": 0.8371528751753156,
+   "auroc_seed_std": 0.0,
+   "auroc_ci95": [
+    0.810621354038656,
+    0.8632892506269664
+   ],
+   "auroc_ci95_scoring_job": [
+    0.810621354038656,
+    0.8632892506269664
+   ],
+   "f1_valthr": 0.6648501362397821,
+   "f1_seed_std": 0.0,
+   "f1_ci95": [
+    0.6244950116724458,
+    0.7057619236160558
+   ],
+   "length_controlled_auroc": 0.8217584970681251,
+   "n_val_for_thresholds": 650,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  },
+  "SP5k": {
+   "auroc": 0.8608359046283309,
+   "auroc_seed_std": 0.005515922495092396,
+   "auroc_ci95": [
+    0.8367009596246398,
+    0.8834872344392111
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8367009596246398,
+    0.8834872344392111
+   ],
+   "f1_valthr": 0.7010239274862701,
+   "f1_seed_std": 0.01314324244463461,
+   "f1_ci95": [
+    0.6671732777675515,
+    0.7347018630053809
+   ],
+   "length_controlled_auroc": 0.845782020091147,
+   "n_val_for_thresholds": 650,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  },
+  "R700": {
+   "auroc": 0.8338588125292192,
+   "auroc_seed_std": 0.0077228056144537415,
+   "auroc_ci95": [
+    0.8049386157431914,
+    0.8586218730444423
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8049386157431914,
+    0.8586218730444423
+   ],
+   "f1_valthr": 0.6400550075574294,
+   "f1_seed_std": 0.012649725417844725,
+   "f1_ci95": [
+    0.6026239661804298,
+    0.6757020301186625
+   ],
+   "length_controlled_auroc": 0.8129057197023182,
+   "n_val_for_thresholds": 150,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  },
+  "F700": {
+   "auroc": 0.8373875642823749,
+   "auroc_seed_std": 0.0055603491160626465,
+   "auroc_ci95": [
+    0.808948522138097,
+    0.8635086386282007
+   ],
+   "auroc_ci95_scoring_job": [
+    0.808948522138097,
+    0.8635086386282007
+   ],
+   "f1_valthr": 0.6551957150099196,
+   "f1_seed_std": 0.016601672858043304,
+   "f1_ci95": [
+    0.6193110080492139,
+    0.6914305070546392
+   ],
+   "length_controlled_auroc": 0.8174773522893906,
+   "n_val_for_thresholds": 150,
+   "auroc_ci_low_above_paper": false,
+   "f1_ci_low_above_paper": false,
+   "auroc_ci_low_above_target": false,
+   "f1_ci_low_above_target": false
+  }
+ },
+ "paired": {
+  "G5k - R5k": {
+   "auroc_diff": -0.0003613838242167988,
+   "auroc_ci95": [
+    -0.008449201938314263,
+    0.007232583763047256
+   ],
+   "f1_diff": -0.0039897235461094915,
+   "f1_ci95": [
+    -0.02087189395981641,
+    0.010696045343439332
+   ]
+  },
+  "G5k - SP5k": {
+   "auroc_diff": 0.023395979429640223,
+   "auroc_ci95": [
+    0.00895471370827371,
+    0.03841256461399351
+   ],
+   "f1_diff": 0.011679775690108807,
+   "f1_ci95": [
+    -0.013039025899439519,
+    0.035331910613298906
+   ]
+  },
+  "F5k - R5k": {
+   "auroc_diff": -0.0007835437120151667,
+   "auroc_ci95": [
+    -0.009525271775571569,
+    0.007538586603818904
+   ],
+   "f1_diff": 0.0021267827072010137,
+   "f1_ci95": [
+    -0.015119546929696864,
+    0.017604137383552976
+   ]
+  },
+  "F5k - G5k": {
+   "auroc_diff": -0.0004221598877983679,
+   "auroc_ci95": [
+    -0.002701139123119101,
+    0.002235766507232803
+   ],
+   "f1_diff": 0.006116506253310505,
+   "f1_ci95": [
+    -0.0030640737390384976,
+    0.015292378961368196
+   ]
+  },
+  "G5k - LM5k": {
+   "auroc_diff": 0.04707900888265559,
+   "auroc_ci95": [
+    0.02787863406947439,
+    0.06575252290478553
+   ],
+   "f1_diff": 0.047853566936596814,
+   "f1_ci95": [
+    0.01752939717020723,
+    0.07697263844872886
+   ]
+  },
+  "R5k - SP5k": {
+   "auroc_diff": 0.023757363253857022,
+   "auroc_ci95": [
+    0.008327261920086985,
+    0.03899406611534261
+   ],
+   "f1_diff": 0.0156694992362183,
+   "f1_ci95": [
+    -0.009635982428994605,
+    0.04133355825205601
+   ]
+  },
+  "R5k - R700": {
+   "auroc_diff": 0.05073445535296872,
+   "auroc_ci95": [
+    0.03499548924405095,
+    0.06781757547271368
+   ],
+   "f1_diff": 0.07663841916505898,
+   "f1_ci95": [
+    0.05173296388584453,
+    0.10275302637642918
+   ]
+  },
+  "F5k - F700": {
+   "auroc_diff": 0.046422159887797854,
+   "auroc_ci95": [
+    0.027977268730990722,
+    0.06448381261393082
+   ],
+   "f1_diff": 0.0636244944197698,
+   "f1_ci95": [
+    0.03780949162693024,
+    0.09214961260876532
+   ]
+  },
+  "SP5k - LM5k": {
+   "auroc_diff": 0.02368302945301537,
+   "auroc_ci95": [
+    0.0027414557402945187,
+    0.04397802353593699
+   ],
+   "f1_diff": 0.03617379124648801,
+   "f1_ci95": [
+    0.002701458536772797,
+    0.06474492585508122
+   ]
+  }
+ },
+ "claims": {
+  "beats_reproduced_tracklgd (G5k - R5k CI > 0)": false,
+  "beats_best_baseline (G5k - SP5k CI > 0)": true,
+  "beats_paper (AUROC CI low > 0.9308 and F1 CI low > 0.8338)": {
+   "R5k": false,
+   "G5k": false,
+   "F5k": false,
+   "LM5k": false,
+   "SP5k": false,
+   "R700": false,
+   "F700": false
+  },
+  "plus5_goal (> 0.977 / 0.875)": {
+   "R5k": false,
+   "G5k": false,
+   "F5k": false,
+   "LM5k": false,
+   "SP5k": false,
+   "R700": false,
+   "F700": false
+  }
+ }
+}

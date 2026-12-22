@@ -1,0 +1,205 @@
+{
+ "written": "2026-11-20 17:30",
+ "rule1": {
+  "leader": "FT7k5",
+  "tolerance_leader_std": 0.0019830879239403944,
+  "tied": [
+   "FT7k5"
+  ],
+  "final": "FT7k5",
+  "why": "FT7k5 leads (0.7943 \u00b1 0.0020); tied within one std of the leader: FT7k5 (0.7943, gap 0.0000); preference G (largest N) > FT > ENS > ZS -> FT7k5"
+ },
+ "candidates": {
+  "G5k": {
+   "type": "G",
+   "N": 5.0,
+   "mean": 0.7813215339233038,
+   "std": 0.004536910115497445
+  },
+  "G7k5": {
+   "type": "G",
+   "N": 7.5,
+   "mean": 0.7870507578069372,
+   "std": 0.002258737785842545
+  },
+  "FT7k5": {
+   "type": "FT",
+   "N": 7.5,
+   "mean": 0.7942601973349609,
+   "std": 0.0019830879239403944
+  },
+  "ZS": {
+   "type": "ZS",
+   "N": 0.0,
+   "mean": 0.7407128471162651,
+   "std": 0.004950770251642304
+  },
+  "ENS": {
+   "type": "ENS",
+   "N": 7.5,
+   "mean": 0.7781824839792492,
+   "std": 0.0007002404552976153
+  }
+ },
+ "saplma_comparator": "SP7k5",
+ "final": "FT7k5",
+ "validation": {
+  "G5k": {
+   "mean": 0.7813215339233038,
+   "std": 0.004536910115497445,
+   "values": [
+    0.7756138744786899,
+    0.7808646119418168,
+    0.7874519377479402,
+    0.7773044451225714,
+    0.785372800325501
+   ],
+   "n_val": 1000,
+   "file": "outputs/mistral-7b-instruct/sciq/a17_g5k/eval/sciq/summary_val.json"
+  },
+  "G7k5": {
+   "mean": 0.7870507578069372,
+   "std": 0.002258737785842545,
+   "values": [
+    0.7912338521004983,
+    0.7854256942325297,
+    0.7869087580103753,
+    0.7869453768690875,
+    0.784740107822195
+   ],
+   "n_val": 1000,
+   "file": "outputs/mistral-7b-instruct/sciq/a17_g7k5/eval/sciq/summary_val.json"
+  },
+  "FT7k5": {
+   "mean": 0.7942601973349609,
+   "std": 0.0019830879239403944,
+   "values": [
+    0.7942081171803479,
+    0.7944420709998983,
+    0.7970704913030211,
+    0.7947146780592005,
+    0.7908656291323366
+   ],
+   "n_val": 1000,
+   "file": "outputs/mistral-7b-instruct/sciq/a18_ft_g40k_7k5/eval/sciq/summary_val.json"
+  },
+  "ZS": {
+   "mean": 0.7407128471162651,
+   "std": 0.004950770251642304,
+   "values": [
+    0.7354450208524057,
+    0.7364947614688232,
+    0.7391191130098667,
+    0.7436944359678568,
+    0.7488109042823721
+   ],
+   "n_val": 1000,
+   "file": "outputs/mistral-7b-instruct/sciq/a18_zs_g40k/eval/sciq/summary_val.json"
+  },
+  "SP5k": {
+   "mean": 0.7344554979147595,
+   "std": 0.00661057944350943,
+   "values": null,
+   "n_val": 1000,
+   "layer": 16,
+   "file": "outputs/mistral-7b-instruct/sciq/a17_baselines5k/plus_probes/summary_val.json"
+  },
+  "SP7k5": {
+   "mean": 0.7458675617943241,
+   "std": 0.0012181947049202686,
+   "values": null,
+   "n_val": 1000,
+   "layer": 16,
+   "file": "outputs/mistral-7b-instruct/sciq/a17_baselines7k5/plus_probes/summary_val.json"
+  },
+  "ENS": {
+   "mean": 0.7781824839792492,
+   "std": 0.0007002404552976153,
+   "values": [
+    0.7789360187163055,
+    0.7780856474417658,
+    0.7779269657206794,
+    0.7789116061438308,
+    0.777052181873665
+   ],
+   "n_val": 1000,
+   "file": "derived from outputs/mistral-7b-instruct/sciq/a17_g7k5/eval/sciq/val_predictions.csv + outputs/mistral-7b-instruct/sciq/a17_baselines7k5/plus_probes/val_predictions.csv"
+  }
+ },
+ "configs": {
+  "G5k": [
+   "G",
+   5.0,
+   "t",
+   "a17_g5k",
+   "cache_tag=short_a17_5k graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a17"
+  ],
+  "G7k5": [
+   "G",
+   7.5,
+   "t",
+   "a17_g7k5",
+   "cache_tag=short_a17_7k5 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a17"
+  ],
+  "FT7k5": [
+   "FT",
+   7.5,
+   "t",
+   "a18_ft_g40k_7k5",
+   "cache_tag=short_a17_7k5 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a17"
+  ],
+  "ZS": [
+   "ZS",
+   0.0,
+   "t",
+   "a18_zs_g40k",
+   "cache_tag=short_a17_7k5 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a17"
+  ],
+  "SP5k": [
+   "SP",
+   5.0,
+   "l",
+   "a17_baselines5k",
+   "cache_tag=short_a17_5k graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a17"
+  ],
+  "SP7k5": [
+   "SP",
+   7.5,
+   "l",
+   "a17_baselines7k5",
+   "cache_tag=short_a17_7k5 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a17"
+  ]
+ },
+ "refs": {
+  "R0.7k": [
+   "R",
+   0.7,
+   "t",
+   "plus_short_ref",
+   "dataset.fresh_set=fresh_a17"
+  ],
+  "SCE0.7k": [
+   "T+",
+   0.7,
+   "t",
+   "plus_short_sce",
+   "train.loss=sce train.sce_alpha=0.1 train.sce_beta=1.0 dataset.fresh_set=fresh_a17"
+  ],
+  "PROP0.7k": [
+   "P",
+   0.7,
+   "t",
+   "plus_short_sce_nsrfam",
+   "train.loss=sce train.sce_alpha=0.1 train.sce_beta=1.0 nsr.noise=fam dataset.fresh_set=fresh_a17"
+  ]
+ },
+ "derived": {
+  "ENS": [
+   "ENS",
+   7.5,
+   "e",
+   "a17_g7k5+a17_baselines7k5",
+   "per seed: mean of the validation-standardised G7k5 and SP7k5 scores (A17b); no GPU job"
+  ]
+ }
+}

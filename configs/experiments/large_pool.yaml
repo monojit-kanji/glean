@@ -1,0 +1,21 @@
+# NOT a paper setting (the paper uses 1,000 samples, 700/150/150 - the same as ours).
+# Larger pools reduce the test-set noise (n = 150 -> 450). Short answers to save disk.
+# TriviaQA: 3,000 of the 9,961 dev questions. SciQ: 3,000 from the train split.
+# TruthfulQA cannot grow (817). Disk: ~35 GB per dataset.
+cache_tag: large_short
+generation:
+  chat_prompt: "Answer the following question with a short answer of a few words. Do not explain.\nQ: {question}"
+  max_new_tokens: 32
+  first_sentence_only: true
+  label_method: fuzzy_match
+dataset:
+  n_samples: 3000
+  split:
+    mode: ratios
+    ratios: [0.70, 0.15, 0.15]
+train:
+  run_name: large_pool
+per_dataset:
+  sciq:
+    dataset:
+      file: "Sciq/train-00000-of-00001.parquet"

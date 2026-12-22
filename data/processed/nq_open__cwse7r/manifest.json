@@ -1,0 +1,12 @@
+{
+  "dataset": "nq_open",
+  "n": 1500,
+  "n_samples": null,
+  "sample_seed": 42,
+  "sources": [
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/../../TrackLGD/data/cwse/nq_open/nq_open/train-00000-of-00001.parquet",
+      "sha256": "25d3a544324f900b31ebc05a3a5686bdd5b9b42738133500675c3f20eee7d83a"
+    }
+  ]
+}

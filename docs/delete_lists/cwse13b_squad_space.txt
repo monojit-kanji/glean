@@ -1,0 +1,17 @@
+§28 Part A disk: OPTIONAL deletions (listed by Claude 2026-11-29; the USER decides and runs them; nothing here is needed by §28).
+Part A needs ~15 GB (14-17); free on /Data4 was 19-21 GB on 2026-11-29 (shared disk, it moves). Extraction stops below
+features.min_free_disk_gb = 5, so ~5 GB of extra margin is advisable. Each line: size, what it is, what is lost.
+
+A. Old 13B smoke scratch (§25b smoke test, 2026-11-24; superseded by the new scratch tag cwse13b28_smoke). Loses nothing reported.
+   149M  rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b_smoke"
+
+B. 13B TriviaQA / NQ-Open compact per-token FEATURES only (the §25b results are DONE; predictions, answers, labels, pooled states and
+   signals stay). Loses only the ability to retrain or re-score G on those two 13B datasets. Probes (pooled) can still be retrained.
+   5.1G  rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b/triviaqa/features"
+   6.7G  rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b/nq_open/features"
+   1.6G  rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b_sealed/triviaqa/features"
+   5.6G  rm -rf "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/llama2-13b-chat__cwse13b_sealed/nq_open/features"
+   (each cache's index.json still lists the deleted files; any later job that needs them would fail loudly, not silently)
+
+DO NOT delete: the 13B weights (Part A needs them), any svamp cache (Part B retrains on them), cache/llama2-13b-chat__cwse13b/squad
+(the 520 reused answers), anything of §25c / §26.

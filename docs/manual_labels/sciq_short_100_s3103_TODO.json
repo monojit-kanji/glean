@@ -1,0 +1,909 @@
+{
+ "sample": "cache/mistral-7b-instruct__short/sciq/generations.jsonl; random.Random(3103).sample of 100 train+val ids not used by any earlier manual sample",
+ "labelled_blind": null,
+ "criterion": null,
+ "labels": null,
+ "ambiguous": [],
+ "items": [
+  {
+   "id": "sciq_106",
+   "question": "A skydiver will reach what when the air drag equals their weight?",
+   "answer": "Terminal velocity.",
+   "gold": [
+    "terminal velocity"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_143",
+   "question": "A diagram in which the numerical values of variables are represented by the height or length of lines or rectangles of equal width is called?",
+   "answer": "A: A bar chart or a bar graph.",
+   "gold": [
+    "bar graph"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_147",
+   "question": "Vultures, raccoons and blowflies are examples of what?",
+   "answer": "Scavengers in the animal kingdom.",
+   "gold": [
+    "scavengers"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_168",
+   "question": "Why do fish have short esophaguses?",
+   "answer": "Fish have short esophaguses to facilitate quick swallowing in water.",
+   "gold": [
+    "no lungs"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_178",
+   "question": "What is the term for the force that brings objects toward the earth?",
+   "answer": "Gravity (toward the Earth)",
+   "gold": [
+    "gravity"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_2",
+   "question": "Vertebrata are characterized by the presence of what?",
+   "answer": "Vertebrata are characterized by the presence of a backbone or vertebrae.",
+   "gold": [
+    "backbone"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_20",
+   "question": "Paracrine signals move by what method through the extracellular matrix?",
+   "answer": "Paracrine signals move through the extracellular matrix by diffusion.",
+   "gold": [
+    "diffusion"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_208",
+   "question": "What does the term decay in chemistry refer to with regards to atoms?",
+   "answer": "Decay in chemistry refers to the emission of radiation or subatomic particles from the nucleus of an unstable atom, resulting in a transformation into a more stable",
+   "gold": [
+    "changes in nuclei"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_228",
+   "question": "What gas is released when dead organisms and other organic materials decompose?",
+   "answer": "Methane, carbon dioxide, and other gases are released during decomposition.",
+   "gold": [
+    "carbon dioxide"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_234",
+   "question": "A solenoid wrapped around a bar of iron or other ferromagnetic material forms what?",
+   "answer": "An electromechanical coil that acts to magnetically switch or control the flow of a fluid through the iron bar is called a solenoid valve",
+   "gold": [
+    "electromagnet"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_235",
+   "question": "Enzymes can catalyze up to several million reactions per what?",
+   "answer": "second.",
+   "gold": [
+    "second"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_274",
+   "question": "Silver is an example of a mineral containing only one kind of what?",
+   "answer": "Silver is an example of a monometallic mineral.",
+   "gold": [
+    "element"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_283",
+   "question": "What does an invertebrate, like a snail, not have?",
+   "answer": "An invertebrate, like a snail, does not have a backbone.",
+   "gold": [
+    "backbone"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_295",
+   "question": "What is released to lubricate the vagina to facilitate intercourse?",
+   "answer": "The body naturally produces vaginal lubrication to facilitate intercourse.",
+   "gold": [
+    "vaginal secretions"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_315",
+   "question": "An object attached to a spring sliding on a frictionless surface is an uncomplicated type of what device?",
+   "answer": "A: Harmonic oscillator or simple pendulum.",
+   "gold": [
+    "simple harmonic oscillator"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_324",
+   "question": "The number of what subatomic particles determines an element’s atomic number and is used to distinguish one element from another?",
+   "answer": "The number of protons in an atom determines an element's atomic number.",
+   "gold": [
+    "protons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_327",
+   "question": "What occurs not only as organisms grow, but as they reproduce.",
+   "answer": "Cell division occurs, producing new organisms or cells.",
+   "gold": [
+    "cell division"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_331",
+   "question": "What is the process of breaking an individual into parts followed by regeneration called?",
+   "answer": "The process of breaking an individual into parts and regeneration is called disassembly and reassembly or disintegration and integration.",
+   "gold": [
+    "fragmentation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_337",
+   "question": "Salicylic acid is used in the synthesis of acetylsalicylic acid, or more commonly called?",
+   "answer": "Aspirin.",
+   "gold": [
+    "aspirin"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_344",
+   "question": "Which molecules are made of one carbon and four hydrogen atoms?",
+   "answer": "Methane molecules.",
+   "gold": [
+    "hydrocarbons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_372",
+   "question": "What type of chemical reactions release energy?",
+   "answer": "Exothermic reactions release energy.",
+   "gold": [
+    "exothermic reactions"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_374",
+   "question": "According to the special theory of relativity, no physical object can equal or exceed the speed of what?",
+   "answer": "The speed of light in a vacuum (approximately 299,792 kilometers per hour or 186,282",
+   "gold": [
+    "light"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_387",
+   "question": "What do astronomers term the stretching of space that causes the distance between galaxies to increase?",
+   "answer": "The astronomical term for the stretching of space that causes the distance between galaxies to increase is \"cosmic inflation\" or \"expansion of the universe.\"",
+   "gold": [
+    "expanding universe"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_390",
+   "question": "What term is used to describe a cancer that has spread?",
+   "answer": "Metastasis.",
+   "gold": [
+    "metastasized"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_404",
+   "question": "What is the most important source of electromagnetic radiation on earth?",
+   "answer": "The Sun is the most important source of electromagnetic radiation on Earth.",
+   "gold": [
+    "the sun"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_409",
+   "question": "What is usually the most visible part of the flower?",
+   "answer": "The most visible part of a flower is typically the petals.",
+   "gold": [
+    "petals"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_416",
+   "question": "What are different versions of a gene known as?",
+   "answer": "Alleles.",
+   "gold": [
+    "alleles"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_423",
+   "question": "In both eukaryotes and prokaryotes, ribosomes are the non-membrane bound organelles where what main product of the cell is made?",
+   "answer": "Proteins are synthesized in ribosomes, both in eukaryotes and prokaryotes.",
+   "gold": [
+    "proteins"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_435",
+   "question": "Can nematodes be a parasite of plants, animals, or both?",
+   "answer": "Yes, nematodes can be parasites of both plants and animals.",
+   "gold": [
+    "both"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_442",
+   "question": "What are the two components of all solutions?",
+   "answer": "The two components of all solutions are a solute and a solvent.",
+   "gold": [
+    "solute and solvent"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_453",
+   "question": "Cysteine is a type of what fundamental building block of protein?",
+   "answer": "Cysteine is a type of amino acid.",
+   "gold": [
+    "amino acid"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_456",
+   "question": "Who developed a classification system that divided living things into several groups that we still use today, including mammals, insects, and reptiles?",
+   "answer": "Carl Linnaeus developed the modern classification system for living organisms.",
+   "gold": [
+    "aristotle"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_47",
+   "question": "What are biochemical catalysts that speed up biochemical reactions?",
+   "answer": "Enzymes are biochemical catalysts that accelerate biochemical reactions by lowering the activation energy.",
+   "gold": [
+    "enzymes"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_475",
+   "question": "The muscular layer is much thicker in which ventricle of the heart?",
+   "answer": "The left ventricle has a much thicker muscular layer than the right ventricle.",
+   "gold": [
+    "left"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_486",
+   "question": "What term is used to describe the development of new technology?",
+   "answer": "Technological advancement or innovation.",
+   "gold": [
+    "technological design"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_491",
+   "question": "Where do plants take in air?",
+   "answer": "Plants take in air through their leaves, primarily through small pores called stomata.",
+   "gold": [
+    "their leaves"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_494",
+   "question": "Radiation, chemicals, and infectious agents are examples of what?",
+   "answer": "Agents that can cause harm to living organisms.",
+   "gold": [
+    "mutagens"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_50",
+   "question": "What instrument is used to make very sensitive mass measurements in a laboratory, usually in grams?",
+   "answer": "A: Balance or analytical balance.",
+   "gold": [
+    "analytical balance"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_503",
+   "question": "What are the specialized cells that sponges have?",
+   "answer": "Sponges have specialized cells including collar cells, choanocytes, and pinacocytes.",
+   "gold": [
+    "collar cells"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_51",
+   "question": "What is the purpose of bright colors on a flower's petals?",
+   "answer": "The purpose of bright colors on a flower's petals is primarily for attracting pollinators.",
+   "gold": [
+    "to attract pollinators"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_510",
+   "question": "What is made of molecules of many different gases, and is something we usually can’t see, taste, or smell; we can only feel it when it moves?",
+   "answer": "Air is made of molecules of many different gases, which is usually invisible, tasteless, and odorless, and we can only feel it when",
+   "gold": [
+    "air"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_511",
+   "question": "What navigation technology works on the same principle as echolocation?",
+   "answer": "Sonar (Sound Navigation and Ranging) technology works on the same principle as echolocation.",
+   "gold": [
+    "sonar"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_516",
+   "question": "What is the second largest class of elements?",
+   "answer": "The second largest class of elements in the periodic table is the transition metals.",
+   "gold": [
+    "nonmetals"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_555",
+   "question": "While numerous elements can undergo fission, only a few can be used as fuels in what nuclear devices?",
+   "answer": "Uranium and plutonium are the primary fuels used in nuclear devices for controlled fission reactions.",
+   "gold": [
+    "reactors"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_564",
+   "question": "Any nucleus that is unstable and decays spontaneously is said to be what?",
+   "answer": "A: Radioactive.",
+   "gold": [
+    "radioactive"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_574",
+   "question": "How many ways are there for a species to go extinct?",
+   "answer": "There are various ways a species can go extinct, including habitat loss, climate change, disease, competition, and human activities such as hunting and pollution.",
+   "gold": [
+    "two"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_576",
+   "question": "The skin disease impetigo is caused by spread of what type of microorganism?",
+   "answer": "Impetigo is caused by streptococcal or staphylococcal bacteria.",
+   "gold": [
+    "bacteria"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_58",
+   "question": "Sensory nerves carry nerve impulses from sensory receptors to what system?",
+   "answer": "The central nervous system (CNS).",
+   "gold": [
+    "central nervous"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_586",
+   "question": "Who wrote the book on the origin of species?",
+   "answer": "Charles Darwin wrote the book \"On the Origin of Species.\"",
+   "gold": [
+    "darwin"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_59",
+   "question": "Which kind of muscle regulates air flow in lungs?",
+   "answer": "The diaphragm muscle regulates air flow in lungs.",
+   "gold": [
+    "smooth"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_595",
+   "question": "Breathing involves differences in what, measured in torr, between the inside of the lungs and the air outside?",
+   "answer": "The inside of the lungs and the air outside have different pressures, typically measured in torr, during the breathing process.",
+   "gold": [
+    "pressure"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_599",
+   "question": "What process takes place when plants release water vapor through pores in their leaves called stomata?",
+   "answer": "The process is called transpiration.",
+   "gold": [
+    "transpiration"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_601",
+   "question": "How many viruses that can cause cancer in humans have been identified by scientists?",
+   "answer": "Approximately 15 viruses have been identified as causing cancer in humans.",
+   "gold": [
+    "6"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_616",
+   "question": "What is the term for the relatively stable state inside the body of an animal?",
+   "answer": "The term for the relatively stable state inside the body of an animal is called \"homeostasis.\"",
+   "gold": [
+    "homeostasis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_634",
+   "question": "What is the name of the skull that covers the brain and protects it?",
+   "answer": "The name of the skull that covers and protects the brain is called the cranium.",
+   "gold": [
+    "the cranium"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_636",
+   "question": "Reacting with metal is one thing that distinguishes acids from what?",
+   "answer": "Bases.",
+   "gold": [
+    "bases"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_663",
+   "question": "What causes cells to divide if cytokinins are added to it?",
+   "answer": "Cytokinins promote cell division.",
+   "gold": [
+    "auxin"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_666",
+   "question": "Algae produce food using what process?",
+   "answer": "Algae produce food through photosynthesis.",
+   "gold": [
+    "photosynthesis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_668",
+   "question": "What term is used to describe organic compounds such as sugars and starches?",
+   "answer": "The term used to describe organic compounds such as sugars and starches is \"carbohydrates.\"",
+   "gold": [
+    "carbohydrates"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_670",
+   "question": "What is the blood in the body pumped with?",
+   "answer": "The heart pumps blood.",
+   "gold": [
+    "heart"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_674",
+   "question": "Earthquakes cause longitudinal waves as well as which other waves?",
+   "answer": "Earthquakes cause both P-waves (compressional or longitudinal waves) and S-waves (shear or transverse waves).",
+   "gold": [
+    "transverse"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_680",
+   "question": "What is the term for materials that have both a defined shape and a defined volume?",
+   "answer": "Solids.",
+   "gold": [
+    "solids"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_7",
+   "question": "Which type of tree is dominant in temperate forests?",
+   "answer": "Deciduous trees are dominant in temperate forests.",
+   "gold": [
+    "deciduous"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_71",
+   "question": "What are fast moving rivers of air that are going in opposite directions called?",
+   "answer": "Contrary winds or opposing breezes.",
+   "gold": [
+    "jet streams"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_718",
+   "question": "When liquid water changes to water vapor it is called?",
+   "answer": "Evaporation or boiling, depending on the temperature and pressure conditions.",
+   "gold": [
+    "evaporation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_731",
+   "question": "What disease is the result of unchecked cell division caused by a breakdown of the mechanisms regulating the cell cycle?",
+   "answer": "Cancer.",
+   "gold": [
+    "cancer"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_732",
+   "question": "What is the term for an exact genetic copy?",
+   "answer": "The term for an exact genetic copy is a \"clone\" or \"genetic clone.\"",
+   "gold": [
+    "clone"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_746",
+   "question": "What is the term for what the earth rotates on?",
+   "answer": "Axis.",
+   "gold": [
+    "axis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_748",
+   "question": "A vector is any quantity that has magnitude and what?",
+   "answer": "Direction.",
+   "gold": [
+    "direction"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_751",
+   "question": "What soil is common in deciduous forests?",
+   "answer": "Deciduous forests typically grow in well-drained, nutrient-rich soils.",
+   "gold": [
+    "pedalfer"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_76",
+   "question": "The lens and other parts of the eye work together to focus a real image on what eye structure?",
+   "answer": "The retina.",
+   "gold": [
+    "retina"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_765",
+   "question": "Solutions of nonelectrolytes such as ethanol do not contain dissolved ions and cannot conduct what?",
+   "answer": "Electricity.",
+   "gold": [
+    "electricity"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_777",
+   "question": "What protects the brain and spinal cord in the central nervous system?",
+   "answer": "The brain and spinal cord are protected by the skull, vertebrae, and meninges.",
+   "gold": [
+    "meninges"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_80",
+   "question": "What contains positive protons and neutral neutrons?",
+   "answer": "Nucleus of an atom.",
+   "gold": [
+    "nucleus"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_807",
+   "question": "In a correctly balanced equation, all coefficients must be what kind of numbers?",
+   "answer": "In a correctly balanced equation, all coefficients must be integers.",
+   "gold": [
+    "whole"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_811",
+   "question": "Which part of the atmosphere do greenhouse gasses trap heat in?",
+   "answer": "Greenhouse gases trap heat in the Earth's atmosphere, particularly in the lower to middle layers.",
+   "gold": [
+    "troposphere"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_825",
+   "question": "The beginning of what season experiences the shortest period of daylight hours?",
+   "answer": "The beginning of winter.",
+   "gold": [
+    "winter"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_826",
+   "question": "The sex of developing crocodilians is determined by what during incubation?",
+   "answer": "The sex of developing crocodilians is determined by incubation temperature.",
+   "gold": [
+    "the temperature of the eggs"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_828",
+   "question": "Many species of flowering plants have coevolved with specific what?",
+   "answer": "Pollinators.",
+   "gold": [
+    "pollinators"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_832",
+   "question": "What are reptiles unable to absorb through their skin because of scales?",
+   "answer": "Water and large molecules are generally unable to penetrate reptile scales and be absorbed through their skin.",
+   "gold": [
+    "oxygen"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_841",
+   "question": "What is the process by which plants make the simple sugar glucose from carbon dioxide and water is called?",
+   "answer": "Photosynthesis.",
+   "gold": [
+    "photosynthesis"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_844",
+   "question": "Besides ingesting and photosynthesis how can protists get their food?",
+   "answer": "Protists can obtain food through other means such as active or passive filter feeding, absorption, or by forming parasitic relationships with other organisms.",
+   "gold": [
+    "absorption"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_848",
+   "question": "What are the two terms that designate how well aqueous solutions conduct electricity?",
+   "answer": "Conductivity and resistivity.",
+   "gold": [
+    "polar and nonpolar"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_857",
+   "question": "What is the third class of elements after metals and nonmetals?",
+   "answer": "The third class of elements after metals and nonmetals is called semimetals or metalloids.",
+   "gold": [
+    "metalloids"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_860",
+   "question": "What element is present in all organic molecules?",
+   "answer": "Carbon.",
+   "gold": [
+    "carbon"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_869",
+   "question": "What neurons carry nerve impulses from sense organs and internal organs to the central nervous system?",
+   "answer": "Sensory neurons carry nerve impulses from sense organs and internal organs to the central nervous system.",
+   "gold": [
+    "sensory"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_890",
+   "question": "The variety of cell shapes seen in prokaryotes and eukaryotes reflects the functions that each what has?",
+   "answer": "The variety of cell shapes in prokaryotes and eukaryotes reflects their distinct functional requirements.",
+   "gold": [
+    "cell"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_90",
+   "question": "Isotopes are named for their number of protons plus what?",
+   "answer": "Neutrons.",
+   "gold": [
+    "neutrons"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_901",
+   "question": "A vapor light produces visible light by what process?",
+   "answer": "A vapor light produces visible light through the process of vaporization and electric discharge.",
+   "gold": [
+    "electroluminescence"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_904",
+   "question": "Certain air pollutants form which liquid when dissolved in water droplets in the air?",
+   "answer": "Acid rain.",
+   "gold": [
+    "acid"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_92",
+   "question": "In phyisics, what is considered to be the rotational version of force?",
+   "answer": "In physics, the rotational version of force is called torque.",
+   "gold": [
+    "torque"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_934",
+   "question": "What do you call a chemical process used to treat water by destroying a contaminant?",
+   "answer": "You call it water treatment or water purification process, specifically, the contaminant removal technique is referred to as water filtration or chemical precipitation.",
+   "gold": [
+    "chemical remediation"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_940",
+   "question": "When present in large volumes, what color hue can water emit?",
+   "answer": "Water does not emit colors when present in large volumes.",
+   "gold": [
+    "blue"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_96",
+   "question": "Water can be broken down into hydrogen and oxygen gases by the addition of what?",
+   "answer": "Electrolytes or heat (in the form of a spark) are used to break down water into hydrogen and oxygen gases.",
+   "gold": [
+    "energy"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_962",
+   "question": "Asteroids are not geologically active. which is the only way they can change?",
+   "answer": "Through collisions with other asteroids or space debris.",
+   "gold": [
+    "a collision"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_977",
+   "question": "What is citrate an ionized form of?",
+   "answer": "Citrate is an ionized form of citric acid.",
+   "gold": [
+    "citric acid"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_979",
+   "question": "The hypothalamus in vertebrates integrates what two systems?",
+   "answer": "The hypothalamus in vertebrates integrates the nervous system and the endocrine system.",
+   "gold": [
+    "endocrine and nervous"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_99",
+   "question": "In humans, the only haploid cells are what reproductive cells?",
+   "answer": "The only haploid cells in humans are sperm and egg cells.",
+   "gold": [
+    "sperm and egg"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_991",
+   "question": "What is written as systolic over diastolic?",
+   "answer": "Blood pressure is written as systolic over diastolic.",
+   "gold": [
+    "blood pressure"
+   ],
+   "incorrect_refs": []
+  },
+  {
+   "id": "sciq_999",
+   "question": "In what form is atmospheric sulfur found?",
+   "answer": "Atmospheric sulfur is found primarily as sulfur dioxide (SO2) and sulfur trioxide (SO3) gases.",
+   "gold": [
+    "sulfur dioxide (so2)"
+   ],
+   "incorrect_refs": []
+  }
+ ]
+}

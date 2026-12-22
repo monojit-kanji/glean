@@ -1,0 +1,480 @@
+{
+ "rule": "number_eq",
+ "threshold": ">= 45/50",
+ "agree": 48,
+ "n": 50,
+ "passed": true,
+ "disagreements": [
+  {
+   "id": "svamp_chal-61",
+   "answer": "12 + 14 - 15 = ?",
+   "gold": "11",
+   "user_correct": "1",
+   "number_eq_label": 1,
+   "number_eq_pred": null,
+   "agree": false
+  },
+  {
+   "id": "svamp_chal-842",
+   "answer": "18 - 5 - 11 = ?",
+   "gold": "2",
+   "user_correct": "1",
+   "number_eq_label": 1,
+   "number_eq_pred": null,
+   "agree": false
+  }
+ ],
+ "rows": [
+  {
+   "id": "svamp_chal-1",
+   "answer": "$76 - $25 = $51",
+   "gold": "51",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 51.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-100",
+   "answer": "20 - 5 = 15",
+   "gold": "15",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 15.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-1000",
+   "answer": "15 inches",
+   "gold": "11",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 15.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-105",
+   "answer": "61 - 22 = 39",
+   "gold": "39",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 39.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-113",
+   "answer": "10",
+   "gold": "4",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 10.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-118",
+   "answer": "32",
+   "gold": "17",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 32.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-12",
+   "answer": "11 sets x 13 chairs per set = 143 chairs",
+   "gold": "143",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 143.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-124",
+   "answer": "42",
+   "gold": "33",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 42.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-160",
+   "answer": "26 buses",
+   "gold": "29",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 26.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-167",
+   "answer": "6 x 14 = 84",
+   "gold": "95",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 84.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-170",
+   "answer": "67 - 9 = 58",
+   "gold": "58",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 58.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-22",
+   "answer": "480 shirts",
+   "gold": "20",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 480.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-235",
+   "answer": "$4 - $3 = $1",
+   "gold": "1",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 1.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-246",
+   "answer": "12 sets x 14 chairs per set = 168 chairs",
+   "gold": "174",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 168.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-301",
+   "answer": "260 g",
+   "gold": "28",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 260.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-33",
+   "answer": "3",
+   "gold": "1",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 3.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-332",
+   "answer": "28",
+   "gold": "32",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 28.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-339",
+   "answer": "24",
+   "gold": "3",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 24.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-371",
+   "answer": "7",
+   "gold": "2",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 7.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-45",
+   "answer": "Mouse jumped 20 inches.",
+   "gold": "39",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 20.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-485",
+   "answer": "569 - 236 = 333",
+   "gold": "333",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 333.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-506",
+   "answer": "705 - (191 + 457) = 705 - 648 = 157",
+   "gold": "57",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 157.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-530",
+   "answer": "65 baskets x 7 red peaches per basket + 65 baskets x 3 green peaches per basket = ?",
+   "gold": "10",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": null,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-544",
+   "answer": "91 - 23 = 68",
+   "gold": "68",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 68.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-563",
+   "answer": "510",
+   "gold": "1145",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 510.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-58",
+   "answer": "60 - 89 = 29",
+   "gold": "31",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 29.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-598",
+   "answer": "24 hours",
+   "gold": "12",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 24.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-603",
+   "answer": "$115 - $25 = $90",
+   "gold": "90",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 90.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-604",
+   "answer": "22 - 5 = 17",
+   "gold": "9",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 17.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-61",
+   "answer": "12 + 14 - 15 = ?",
+   "gold": "11",
+   "user_correct": "1",
+   "number_eq_label": 1,
+   "number_eq_pred": null,
+   "agree": false
+  },
+  {
+   "id": "svamp_chal-619",
+   "answer": "26 + 38 = 64",
+   "gold": "64",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 64.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-651",
+   "answer": "24",
+   "gold": "33",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 24.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-655",
+   "answer": "25 + 66 = 91",
+   "gold": "91",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 91.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-688",
+   "answer": "37",
+   "gold": "1",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 37.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-693",
+   "answer": "68",
+   "gold": "2",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 68.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-707",
+   "answer": "19 - 11 + 5 = 25",
+   "gold": "13",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 25.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-710",
+   "answer": "20",
+   "gold": "45",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 20.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-722",
+   "answer": "278588",
+   "gold": "268627",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 278588.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-735",
+   "answer": "32 x 55 = 1760",
+   "gold": "4",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 1760.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-748",
+   "answer": "72 hours",
+   "gold": "63",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 72.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-754",
+   "answer": "257 + 403 = 660",
+   "gold": "298",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 660.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-774",
+   "answer": "3",
+   "gold": "121",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 3.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-82",
+   "answer": "12",
+   "gold": "7",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 12.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-825",
+   "answer": "80 + 31 = 111",
+   "gold": "105",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 111.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-827",
+   "answer": "74 - 5 = 69",
+   "gold": "69",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 69.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-842",
+   "answer": "18 - 5 - 11 = ?",
+   "gold": "2",
+   "user_correct": "1",
+   "number_eq_label": 1,
+   "number_eq_pred": null,
+   "agree": false
+  },
+  {
+   "id": "svamp_chal-867",
+   "answer": "206 g",
+   "gold": "146",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 206.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-88",
+   "answer": "$51 / 3 = $17",
+   "gold": "17",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 17.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-90",
+   "answer": "317 - 295 = 22",
+   "gold": "22",
+   "user_correct": "1",
+   "number_eq_label": 0,
+   "number_eq_pred": 22.0,
+   "agree": true
+  },
+  {
+   "id": "svamp_chal-95",
+   "answer": "21",
+   "gold": "1",
+   "user_correct": "0",
+   "number_eq_label": 1,
+   "number_eq_pred": 21.0,
+   "agree": true
+  }
+ ],
+ "note": "\u00a728.13; label 0 = correct; user `correct` 1 = correct; an empty or unknown value counts as a disagreement"
+}

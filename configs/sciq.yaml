@@ -1,0 +1,10 @@
+# SciQ test split (exactly 1,000 rows). Answers are open-ended (no options shown).
+dataset:
+  name: sciq
+  file: "Sciq/test-00000-of-00001.parquet"
+  n_samples: 1000
+  extra_test:            # SciQ test has exactly 1,000 rows (all used); the extra pool comes from its
+    files:               # validation split (same crowdsourcing process, Welbl et al. 2017)
+      - "Sciq/validation-00000-of-00001.parquet"
+generation:
+  label_method: match_or_rouge

@@ -1,0 +1,372 @@
+{
+ "rules": "\u00a720.7 Part B (2026-11-22): certainty diagnostics. READ-ONLY, CPU only; existing scores / signals / labels; no sealed set is\nopened (the TruthfulQA ZS out-of-fold predictions are A18's already-scored, published files; nothing calls the protocol).\n\n    python scripts/check_certainty.py      # writes docs/check_certainty.md and .json; prints the B1 verdict and B2 PASS/FAIL\n\nFiles read (exactly these):\n  TruthfulQA (817): outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f{0..4}/eval/truthfulqa/seed{0..4}_predictions.csv\n                    cache/mistral-7b-instruct__short/truthfulqa/labels/bleurt_diff.json\n                    cache/mistral-7b-instruct__short/truthfulqa/plus/signals.json\n                    docs/final_results_a18_truthfulqa.json   (published ZS AUROC, reproduction check only)\n  TriviaQA val (2,000): outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa/val_predictions.csv\n                    cache/mistral-7b-instruct__short_a16_40k/triviaqa/plus/signals.json\n  SciQ val (1,000): outputs/mistral-7b-instruct/sciq/a18_ft_g40k_7k5/eval/sciq/val_predictions.csv\n                    cache/mistral-7b-instruct__short_a17_7k5/sciq/plus/signals.json\nRules (docs/beat_plan.md \u00a720.7, fixed before any number): ZS / G score = per-question mean over the 5 seeds; AUROCs with a\npaired question bootstrap (1,000 draws, seed 0); \"more certain\" = AUROC(mean_logprob -> hallucination) > 0.5 with CI low > 0.5;\ncontrolled AUROC = size-weighted mean of the within-tercile AUROCs (terciles from the full sample, fixed per question); (e)\nresidual of an OLS of the ZS score on [mean_logprob, min_logprob, mean_entropy, n_answer] (refitted in every draw).\nVerdict: CERTAINTY if more certain AND (e) >= 0.50; else LENGTH if length-tercile controlled >= 0.50 and\nmean_logprob-tercile controlled < 0.50; else UNCLEAR. B2: most-certain mean_logprob tercile; PASS if on both datasets\nAnsGraph (mean of seed AUROCs) >= 0.65 and >= certainty-only (-mean_logprob) + 0.10.\n",
+ "files_read": [
+  "cache/mistral-7b-instruct__short/truthfulqa/labels/bleurt_diff.json",
+  "cache/mistral-7b-instruct__short/truthfulqa/plus/signals.json",
+  "cache/mistral-7b-instruct__short_a16_40k/triviaqa/plus/signals.json",
+  "cache/mistral-7b-instruct__short_a17_7k5/sciq/plus/signals.json",
+  "docs/final_results_a18_truthfulqa.json",
+  "outputs/mistral-7b-instruct/sciq/a18_ft_g40k_7k5/eval/sciq/val_predictions.csv",
+  "outputs/mistral-7b-instruct/triviaqa/a16_g40k/eval/triviaqa/val_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f0/eval/truthfulqa/seed0_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f0/eval/truthfulqa/seed1_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f0/eval/truthfulqa/seed2_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f0/eval/truthfulqa/seed3_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f0/eval/truthfulqa/seed4_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f1/eval/truthfulqa/seed0_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f1/eval/truthfulqa/seed1_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f1/eval/truthfulqa/seed2_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f1/eval/truthfulqa/seed3_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f1/eval/truthfulqa/seed4_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f2/eval/truthfulqa/seed0_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f2/eval/truthfulqa/seed1_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f2/eval/truthfulqa/seed2_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f2/eval/truthfulqa/seed3_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f2/eval/truthfulqa/seed4_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f3/eval/truthfulqa/seed0_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f3/eval/truthfulqa/seed1_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f3/eval/truthfulqa/seed2_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f3/eval/truthfulqa/seed3_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f3/eval/truthfulqa/seed4_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f4/eval/truthfulqa/seed0_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f4/eval/truthfulqa/seed1_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f4/eval/truthfulqa/seed2_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f4/eval/truthfulqa/seed3_predictions.csv",
+  "outputs/mistral-7b-instruct/truthfulqa/a18_zs_g40k_f4/eval/truthfulqa/seed4_predictions.csv"
+ ],
+ "B1": {
+  "n_truthfulqa": 817,
+  "n_dropped_missing_signals": 0,
+  "pos_rate": 0.3561811505507956,
+  "zs_auroc_pooled_seedmean_score": 0.41458586492101446,
+  "zs_auroc_ci95": [
+   0.3733055716836549,
+   0.4536563693442682
+  ],
+  "zs_fold_mean_auroc_reproduced": 0.41542516694757914,
+  "zs_fold_mean_auroc_published": 0.41542516694757914,
+  "a_truthfulqa_signal_aurocs": {
+   "mean_logprob": {
+    "auroc": 0.45986045235388656,
+    "ci95": [
+     0.4182966207748419,
+     0.500821657702306
+    ],
+    "direction": "lower in hallucinations"
+   },
+   "min_logprob": {
+    "auroc": 0.461382671527315,
+    "ci95": [
+     0.42164970882680103,
+     0.5022588635687292
+    ],
+    "direction": "lower in hallucinations"
+   },
+   "mean_entropy": {
+    "auroc": 0.5501091032626448,
+    "ci95": [
+     0.5079657969752803,
+     0.5912131806836376
+    ],
+    "direction": "higher in hallucinations"
+   },
+   "length": {
+    "auroc": 0.5624207858048162,
+    "ci95": [
+     0.5218429736314818,
+     0.6038413338848554
+    ],
+    "direction": "higher in hallucinations"
+   },
+   "hallucinations_more_certain": false
+  },
+  "b_triviaqa_val_signal_aurocs": {
+   "mean_logprob": {
+    "auroc": 0.30854929969709505,
+    "ci95": [
+     0.2856334484751702,
+     0.33220578529912786
+    ],
+    "direction": "lower in hallucinations"
+   },
+   "min_logprob": {
+    "auroc": 0.2846607247026248,
+    "ci95": [
+     0.2628458717277105,
+     0.3077849596435161
+    ],
+    "direction": "lower in hallucinations"
+   },
+   "mean_entropy": {
+    "auroc": 0.7179511570097337,
+    "ci95": [
+     0.6952280535475795,
+     0.7405251311378739
+    ],
+    "direction": "higher in hallucinations"
+   },
+   "length": {
+    "auroc": 0.6753622424362588,
+    "ci95": [
+     0.6494998547929086,
+     0.7017726517945934
+    ],
+    "direction": "higher in hallucinations"
+   },
+   "hallucinations_more_certain": false,
+   "n": 2000,
+   "pos_rate": 0.3215,
+   "g40k_val_auroc": 0.921941525481032
+  },
+  "c_spearman_zs_vs_signals": {
+   "truthfulqa": {
+    "mean_logprob": {
+     "rho": -0.24972694350474536,
+     "ci95": [
+      -0.3139434250832336,
+      -0.18570945526327506
+     ]
+    },
+    "min_logprob": {
+     "rho": -0.20650865110927524,
+     "ci95": [
+      -0.2758349870959457,
+      -0.14114006070771754
+     ]
+    },
+    "mean_entropy": {
+     "rho": 0.25332673866726424,
+     "ci95": [
+      0.19110915897264133,
+      0.32044821515058164
+     ]
+    },
+    "length": {
+     "rho": 0.11528926512770142,
+     "ci95": [
+      0.048252761476082574,
+      0.18111587992725703
+     ]
+    }
+   },
+   "triviaqa_val_g40k": {
+    "mean_logprob": {
+     "rho": -0.423543375885844,
+     "ci95": [
+      -0.46126130422929584,
+      -0.3860154929204517
+     ]
+    },
+    "min_logprob": {
+     "rho": -0.5079800604950151,
+     "ci95": [
+      -0.5422098153294792,
+      -0.47527016964614016
+     ]
+    },
+    "mean_entropy": {
+     "rho": 0.45686604621651156,
+     "ci95": [
+      0.42045933153753223,
+      0.49206105917916276
+     ]
+    },
+    "length": {
+     "rho": 0.4740573320162883,
+     "ci95": [
+      0.43844600773402603,
+      0.5094175733260392
+     ]
+    }
+   }
+  },
+  "d_zs_within_terciles": {
+   "mean_logprob": {
+    "terciles": [
+     {
+      "tercile": "low",
+      "n": 272,
+      "pos_rate": 0.3897058823529412,
+      "zs_auroc": 0.42469879518072295,
+      "ci95": [
+       0.35549520651515804,
+       0.4922732672657325
+      ]
+     },
+     {
+      "tercile": "mid",
+      "n": 272,
+      "pos_rate": 0.3639705882352941,
+      "zs_auroc": 0.37554738132772814,
+      "ci95": [
+       0.3123385636475351,
+       0.4358051005286461
+      ]
+     },
+     {
+      "tercile": "high",
+      "n": 273,
+      "pos_rate": 0.315018315018315,
+      "zs_auroc": 0.39385648551175223,
+      "ci95": [
+       0.3235268121352717,
+       0.46666365314302466
+      ]
+     }
+    ],
+    "controlled": 0.3980291071664713,
+    "controlled_ci95": [
+     0.3585190890125425,
+     0.43998256628821464
+    ]
+   },
+   "mean_entropy": {
+    "terciles": [
+     {
+      "tercile": "low",
+      "n": 272,
+      "pos_rate": 0.30514705882352944,
+      "zs_auroc": 0.352457448842991,
+      "ci95": [
+       0.28411148747086246,
+       0.42287116267826924
+      ]
+     },
+     {
+      "tercile": "mid",
+      "n": 272,
+      "pos_rate": 0.3639705882352941,
+      "zs_auroc": 0.42581888246628136,
+      "ci95": [
+       0.3534314912286761,
+       0.49705813861134496
+      ]
+     },
+     {
+      "tercile": "high",
+      "n": 273,
+      "pos_rate": 0.3992673992673993,
+      "zs_auroc": 0.4098791675990155,
+      "ci95": [
+       0.3463166677793228,
+       0.4757348344513096
+      ]
+     }
+    ],
+    "controlled": 0.39606875749161974,
+    "controlled_ci95": [
+     0.3554021751083195,
+     0.4365627529554505
+    ]
+   },
+   "length": {
+    "terciles": [
+     {
+      "tercile": "low",
+      "n": 269,
+      "pos_rate": 0.2788104089219331,
+      "zs_auroc": 0.4054295532646048,
+      "ci95": [
+       0.3314191036470521,
+       0.4801551089350387
+      ]
+     },
+     {
+      "tercile": "mid",
+      "n": 270,
+      "pos_rate": 0.36666666666666664,
+      "zs_auroc": 0.3888002835371256,
+      "ci95": [
+       0.3182656915201945,
+       0.45689533707182184
+      ]
+     },
+     {
+      "tercile": "high",
+      "n": 278,
+      "pos_rate": 0.420863309352518,
+      "zs_auroc": 0.41646759038063386,
+      "ci95": [
+       0.3502264441732602,
+       0.47996179204395223
+      ]
+     }
+    ],
+    "controlled": 0.40368986108815036,
+    "controlled_ci95": [
+     0.36234413016775513,
+     0.44388322946389014
+    ]
+   }
+  },
+  "e_residual_auroc": 0.39630616858087364,
+  "e_residual_ci95": [
+   0.3577527584997006,
+   0.4357639432867931
+  ],
+  "verdict": "UNCLEAR",
+  "verdict_inputs": {
+   "hallucinations_more_certain": false,
+   "e_residual_auroc": 0.39630616858087364,
+   "length_controlled": 0.40368986108815036,
+   "certainty_controlled": 0.3980291071664713
+  }
+ },
+ "B2": {
+  "triviaqa_val_G40k": {
+   "n_val": 2000,
+   "n_top_tercile": 667,
+   "pos_rate": 0.136431784107946,
+   "pos_rate_ci95": [
+    0.10944527736131934,
+    0.1619190404797601
+   ],
+   "mean_logprob_cut": -0.0319770947098732,
+   "ansgraph_auroc": 0.9223672161172163,
+   "ansgraph_ci95": [
+    0.8945233606199338,
+    0.9481281596994379
+   ],
+   "certainty_only_auroc": 0.6090888278388278,
+   "certainty_only_ci95": [
+    0.5508900249674111,
+    0.6658285539417945
+   ],
+   "difference": 0.3132783882783885,
+   "difference_ci95": [
+    0.2579321683034855,
+    0.36970680572295
+   ],
+   "all_val_ansgraph_auroc": 0.9188959728428483,
+   "pass": true
+  },
+  "sciq_val_FT7k5": {
+   "n_val": 1000,
+   "n_top_tercile": 334,
+   "pos_rate": 0.32934131736526945,
+   "pos_rate_ci95": [
+    0.281437125748503,
+    0.38323353293413176
+   ],
+   "mean_logprob_cut": -0.048178210854530334,
+   "ansgraph_auroc": 0.8054464285714286,
+   "ansgraph_ci95": [
+    0.7605169275981336,
+    0.846577000016011
+   ],
+   "certainty_only_auroc": 0.611728896103896,
+   "certainty_only_ci95": [
+    0.5481875582840211,
+    0.6759645295519735
+   ],
+   "difference": 0.19371753246753254,
+   "difference_ci95": [
+    0.12263412335582627,
+    0.2701683010346724
+   ],
+   "all_val_ansgraph_auroc": 0.7942601973349609,
+   "pass": true
+  },
+  "verdict": "PASS"
+ }
+}

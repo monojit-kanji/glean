@@ -1,0 +1,42 @@
+--- a/src/train.py
++++ b/src/train.py
+@@ -88,7 +88,10 @@
+     return str(ns.get("noise") or "none"), adv
+ 
+ 
+-def build_loaders(cfg: dict, dataset: str | None = None, seed: int = 0, shuffle_train: bool = True):
++def build_loaders(cfg: dict, dataset: str | None = None, seed: int = 0, shuffle_train: bool = True,
++                  parts: tuple = ("train", "val", "test")):
++    """parts: the splits to build (A16, 2026-11-18): evaluation builds ("val", "test") only, so it never needs the
++    TRAINING feature files (deleted for disk space for pool5k train; possibly A16 train blocks later)."""
+     ddir = dataset_cache_dir(cfg, dataset)
+     split = read_json(ddir / "split.json")
+     labels = _labels(cfg, ddir, dataset)
+@@ -116,14 +119,14 @@
+     side = side_table(names, sig, list(split["train"]) + xtr) if names else None
+     loaders = {}
+     nsr_tab = None
+-    if nsr_on:  # robust detection: labeller labels, human anchors and length for TRAIN items only
++    if nsr_on and "train" in parts:  # robust detection: labeller labels, human anchors and length for TRAIN items only
+         if xtr:
+             raise ValueError("nsr cannot be combined with extra_train")
+         from src.plus.nsr_data import nsr_table
+         nsr_tab, loaders["nsr_report"] = nsr_table(cfg, ddir, list(split["train"]), sig)
+         loaders["nsr_table"] = nsr_tab
+         loaders["train_ids"] = list(split["train"])
+-    for part in ("train", "val", "test") + (("oof",) if "oof" in split else ()):
++    for part in tuple(parts) + (("oof",) if "oof" in split and "train" in parts else ()):
+         ds = MultiplexGraphDataset(ddir / "features", split[part], labels, g["layers"], g["token_scope"],
+                                    g["drop_bos"], side=side, nsr=nsr_tab if part == "train" else None)
+         if part == "train" and xtr:
+--- a/src/evaluate.py
++++ b/src/evaluate.py
+@@ -153,7 +153,7 @@
+     if missing:
+         raise FileNotFoundError(f"seeds {missing} not finished under {base}; all {len(seeds)} seeds are required "
+                                 "(no partial or cherry-picked seed sets)")
+-    src_loaders = build_loaders(cfg, args.dataset, shuffle_train=False)
++    src_loaders = build_loaders(cfg, args.dataset, shuffle_train=False, parts=("val", "test"))  # never reads train features
+     if fcfg is not None:
+         tgt_loaders = build_loaders(fcfg, args.dataset, shuffle_train=False)   # all fresh ids are in "test"
+         if len(tgt_loaders["train"].dataset) or len(tgt_loaders["val"].dataset):

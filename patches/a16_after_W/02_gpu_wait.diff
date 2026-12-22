@@ -1,0 +1,64 @@
+--- a/run_experiment.pbs
++++ b/run_experiment.pbs
+@@ -101,6 +101,14 @@
+ A16_BLOCKS="${A16_BLOCKS:-}"         # a16_gen / a16_feats: blocks of data/plus/triviaqa_a16_ids.json, e.g. "val t10k"
+ A16_SIZE="${A16_SIZE:-}"             # a16_view: 10k | 20k | 40k
+ A16_MIN_GB="${A16_MIN_GB:-0}"         # a16_feats: minimum free GB before extracting
++# GPU memory wait (2026-11-18, after chain W's out-of-memory start): before each GPU stage, wait until the fixed slice
++# has the stage's memory free (GPU_NEED_* MiB), polling every GPU_WAIT_POLL_S s for at most GPU_WAIT_MAX_MIN min; then exit 4
++# without doing any work. The job keeps the one-job-at-a-time lock while it waits, so chain order is kept. Waiting
++# uses walltime: add GPU_WAIT_MAX_MIN to qsub -l walltime for long stages.
++GPU_WAIT_MAX_MIN="${GPU_WAIT_MAX_MIN:-120}"
++GPU_WAIT_POLL_S="${GPU_WAIT_POLL_S:-300}"
++GPU_NEED_LLM="${GPU_NEED_LLM:-18000}"     # Mistral-7B bf16 (13.8 GB weights) + generation / extraction activations
++GPU_NEED_SMALL="${GPU_NEED_SMALL:-8000}"  # TrackLGD training / evaluation, probes, BLEURT, lm_head signals
+ FRESH_SPECS="${FRESH_SPECS:-}"       # fresh_linear: "<run>/<folder>:<method>+<method> ..."
+ EXTRA_OVERRIDES="${EXTRA_OVERRIDES:-}"
+ 
+@@ -146,9 +154,46 @@
+ c = load_config('$CFG', '$DATASET', sys.argv[1:])
+ print(1 if (c.get('labels') or {}).get('method') else 0)" "${OV[@]}")
+ 
++slice_free_mib() {  # free MiB on the fixed slice of pbs_gpu_policy.sh (nvidia-smi only); empty if it cannot be read
++  local gpu dev
++  read -r gpu dev < <(nvidia-smi -L 2>/dev/null | awk -v u="$TRACKLGD_MIG_SLICE" '
++      /^GPU /{g=$2; sub(":", "", g)} index($0, u){d=$0; sub(/.*Device +/, "", d); sub(/:.*/, "", d); print g, d; exit}')
++  [ -n "${gpu:-}" ] || return 0
++  nvidia-smi 2>/dev/null | awk -v g="$gpu" -v d="$dev" '$1=="|" && $2==g && $5==d && $6=="|" {
++      u=$7; t=$9; gsub(/[^0-9]/, "", u); gsub(/[^0-9]/, "", t); print t-u; exit}'
++}
++
++gpu_wait() {  # gpu_wait <stage> <MiB needed>
++  local t0 free
++  t0=$(date +%s)
++  while true; do
++    free=$(slice_free_mib)
++    if [ -z "$free" ]; then echo "gpu_wait[$1]: could not read the slice's memory from nvidia-smi; starting anyway"; return 0; fi
++    if [ "$free" -ge "$2" ]; then echo "gpu_wait[$1]: ${free} MiB free on the slice (needs ${2}): starting"; return 0; fi
++    if [ $(( $(date +%s) - t0 )) -ge $(( GPU_WAIT_MAX_MIN * 60 )) ]; then
++      echo "gpu_wait[$1]: only ${free} MiB free (needs ${2}) after ${GPU_WAIT_MAX_MIN} min; exiting without doing any work" >&2
++      exit 4
++    fi
++    echo "gpu_wait[$1]: ${free} MiB free on the slice (needs ${2}); checking again in ${GPU_WAIT_POLL_S}s"
++    sleep "$GPU_WAIT_POLL_S"
++  done
++}
++
++stage_need_mib() {  # MiB a stage needs on the slice; 0 = CPU-only stage (no wait)
++  case "$1" in
++    generate|extract|sample|fresh_gen|trainx_gen|xtest_gen|pool5k_gen|pool5k_feats|a16_gen|a16_feats|offload_check)
++      # A16c: with llm.offload_gpu_gib=X in EXTRA_OVERRIDES the LLM needs X GiB of weights + ~3,000 MiB
++      local X; X=$(sed -n 's/.*llm\.offload_gpu_gib=\([0-9]*\).*/\1/p' <<< "$EXTRA_OVERRIDES")
++      if [ -n "$X" ]; then echo $(( X * 1024 + 3000 )); else echo "$GPU_NEED_LLM"; fi ;;
++    prepare|a15_cache|consistency|stack) echo 0 ;;
++    *) echo "$GPU_NEED_SMALL" ;;
++  esac
++}
++
+ run_stages() {
+ for st in $STAGES; do
+   echo "== [$st] $(date +%T)"
++  NEED=$(stage_need_mib "$st"); [ "$NEED" -gt 0 ] && gpu_wait "$st" "$NEED"
+   case "$st" in
+     prepare)   python -m src.data.prepare "${COMMON[@]}" ;;
+     generate)  python -m src.features.generate "${COMMON[@]}" ;;

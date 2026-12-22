@@ -1,0 +1,685 @@
+{
+ "written": "2026-11-21 14:09",
+ "rule1": {
+  "leader": "V1",
+  "tolerance_leader_std": 0.0009333516726472863,
+  "tied": [
+   "V1"
+  ],
+  "final": "V1",
+  "why": "V1 leads (0.7937 \u00b1 0.0009); tied within the leader's std: V1 (0.7937, gap 0.0000); among tied B wins, otherwise V2 > V1 -> V1"
+ },
+ "candidates": {
+  "B": {
+   "type": "B",
+   "mean": 0.7902850167836436,
+   "std": 0.0034432903889982667
+  },
+  "V2": {
+   "type": "V2",
+   "mean": 0.7916822296816195,
+   "std": 0.003162052945534991
+  },
+  "V1": {
+   "type": "V1",
+   "mean": 0.7937284101312176,
+   "std": 0.0009333516726472863
+  }
+ },
+ "final": "V1",
+ "validation": {
+  "B": {
+   "mean": 0.7902850167836436,
+   "std": 0.0034432903889982667,
+   "values": [
+    0.7898626792798291,
+    0.7909063167531278,
+    0.7840443495066627,
+    0.7941776014647542,
+    0.7924341369138439
+   ],
+   "n_val": 1000,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/a20_b/eval/sciq/summary_val.json"
+  },
+  "V2": {
+   "mean": 0.7916822296816195,
+   "std": 0.003162052945534991,
+   "values": [
+    0.7957481436273014,
+    0.7931604109449699,
+    0.7924097243413691,
+    0.7861926558844472,
+    0.7909002136100092
+   ],
+   "n_val": 1000,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/a20_v2/eval/sciq/summary_val.json"
+  },
+  "V1": {
+   "mean": 0.7937284101312176,
+   "std": 0.0009333516726472863,
+   "values": [
+    0.7925297528227037,
+    0.7934208117180348,
+    0.7931075170379412,
+    0.7944949649069271,
+    0.7950890041704812
+   ],
+   "n_val": 1000,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/a20_v1/eval/sciq/summary_val.json"
+  },
+  "G5k": {
+   "mean": 0.7813215339233038,
+   "std": 0.004536910115497445,
+   "values": [
+    0.7756138744786899,
+    0.7808646119418168,
+    0.7874519377479402,
+    0.7773044451225714,
+    0.785372800325501
+   ],
+   "n_val": 1000,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/a17_g5k/eval/sciq/summary_val.json"
+  },
+  "SP5k": {
+   "mean": 0.7344554979147595,
+   "std": 0.00661057944350943,
+   "values": null,
+   "n_val": 1000,
+   "layer": 16,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/a17_baselines5k/plus_probes/summary_val.json"
+  },
+  "ZS": {
+   "mean": 0.7407128471162651,
+   "std": 0.004950770251642304,
+   "values": [
+    0.7354450208524057,
+    0.7364947614688232,
+    0.7391191130098667,
+    0.7436944359678568,
+    0.7488109042823721
+   ],
+   "n_val": 1000,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/a18_zs_g40k/eval/sciq/summary_val.json"
+  },
+  "R0.7k": {
+   "mean": 0.7106602870813397,
+   "std": 0.03154137826119492,
+   "values": [
+    0.7113875598086123,
+    0.6617224880382775,
+    0.7610526315789472,
+    0.7052631578947368,
+    0.7138755980861243
+   ],
+   "n_val": 150,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/plus_short_ref/eval/sciq/summary_val.json"
+  },
+  "SCE0.7k": {
+   "mean": 0.720133971291866,
+   "std": 0.051660554521585536,
+   "values": [
+    0.7255502392344497,
+    0.6231578947368421,
+    0.7704306220095694,
+    0.7570334928229665,
+    0.7244976076555024
+   ],
+   "n_val": 150,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/plus_short_sce/eval/sciq/summary_val.json"
+  },
+  "PROP0.7k": {
+   "mean": 0.7199617224880382,
+   "std": 0.03971121688865474,
+   "values": [
+    0.7341626794258374,
+    0.6428708133971291,
+    0.7383732057416269,
+    0.756555023923445,
+    0.7278468899521531
+   ],
+   "n_val": 150,
+   "file": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam/eval/sciq/summary_val.json"
+  }
+ },
+ "configs": {
+  "B": [
+   "B",
+   "t",
+   "a20_b",
+   "cache_tag=short_a20_6k5 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a20"
+  ],
+  "V2": [
+   "V2",
+   "t",
+   "a20_v2",
+   "cache_tag=short_a20_6k5v2 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a20"
+  ],
+  "V1": [
+   "V1",
+   "t",
+   "a20_v1",
+   "cache_tag=short_a20_6k5full graph.token_scope=all dataset.fresh_set=fresh_a20"
+  ]
+ },
+ "refs": {
+  "G5k": [
+   "G",
+   "t",
+   "a17_g5k",
+   "cache_tag=short_a17_5k graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a20"
+  ],
+  "SP5k": [
+   "SP",
+   "l",
+   "a17_baselines5k",
+   "cache_tag=short_a17_5k graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a20"
+  ],
+  "ZS": [
+   "ZS",
+   "t",
+   "a18_zs_g40k",
+   "cache_tag=short_a20_6k5 graph.token_scope=answer features.store_scope=answer dataset.fresh_set=fresh_a20"
+  ],
+  "R0.7k": [
+   "R",
+   "t",
+   "plus_short_ref",
+   "dataset.fresh_set=fresh_a20"
+  ],
+  "SCE0.7k": [
+   "T+",
+   "t",
+   "plus_short_sce",
+   "train.loss=sce train.sce_alpha=0.1 train.sce_beta=1.0 dataset.fresh_set=fresh_a20"
+  ],
+  "PROP0.7k": [
+   "P",
+   "t",
+   "plus_short_sce_nsrfam",
+   "train.loss=sce train.sce_alpha=0.1 train.sce_beta=1.0 nsr.noise=fam dataset.fresh_set=fresh_a20"
+  ]
+ },
+ "train_init": "train.init_from=outputs/mistral-7b-instruct/triviaqa/a16_g40k/seed{seed}/best.pt",
+ "hard_rule_audit": {
+  "B": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_b",
+    "seed": 0,
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 0,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_b",
+    "seed": 1,
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 1,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_b",
+    "seed": 2,
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 2,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_b",
+    "seed": 3,
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 3,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_b",
+    "seed": 4,
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 4,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_b",
+    "seed": "eval-time cache",
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "V2": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "seed": 0,
+    "cache_tag": "short_a20_6k5v2",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 0,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "seed": 1,
+    "cache_tag": "short_a20_6k5v2",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 1,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "seed": 2,
+    "cache_tag": "short_a20_6k5v2",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 2,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "seed": 3,
+    "cache_tag": "short_a20_6k5v2",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 3,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "seed": 4,
+    "cache_tag": "short_a20_6k5v2",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 4,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v2",
+    "seed": "eval-time cache",
+    "cache_tag": "short_a20_6k5v2",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "V1": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "seed": 0,
+    "cache_tag": "short_a20_6k5full",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 0,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "seed": 1,
+    "cache_tag": "short_a20_6k5full",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 1,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "seed": 2,
+    "cache_tag": "short_a20_6k5full",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 2,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "seed": 3,
+    "cache_tag": "short_a20_6k5full",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 3,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "seed": 4,
+    "cache_tag": "short_a20_6k5full",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 4,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a20_v1",
+    "seed": "eval-time cache",
+    "cache_tag": "short_a20_6k5full",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "G5k": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "seed": 0,
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "seed": 1,
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "seed": 2,
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "seed": 3,
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "seed": 4,
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_g5k",
+    "seed": "eval-time cache",
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "SP5k": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_baselines5k",
+    "seed": "probes",
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a17_baselines5k",
+    "seed": "eval-time cache",
+    "cache_tag": "short_a17_5k",
+    "n_ids": 6000,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "ZS": [
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 0,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 1,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 2,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 3,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/triviaqa/a16_g40k",
+    "seed": 4,
+    "cache_tag": "short_a16_40k",
+    "n_ids": 42000,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/a18_zs_g40k",
+    "seed": "eval-time cache",
+    "cache_tag": "short_a20_6k5",
+    "n_ids": 7500,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "R0.7k": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "seed": 0,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "seed": 1,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "seed": 2,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "seed": 3,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "seed": 4,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_ref",
+    "seed": "eval-time cache",
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "SCE0.7k": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "seed": 0,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "seed": 1,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "seed": 2,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "seed": 3,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "seed": 4,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce",
+    "seed": "eval-time cache",
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   }
+  ],
+  "PROP0.7k": [
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "seed": 0,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "seed": 1,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "seed": 2,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "seed": 3,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "seed": 4,
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   },
+   {
+    "run": "outputs/mistral-7b-instruct/sciq/plus_short_sce_nsrfam",
+    "seed": "eval-time cache",
+    "cache_tag": "short",
+    "n_ids": 850,
+    "fresh_a20_overlap": 0
+   }
+  ]
+ },
+ "never_scored": [
+  "G7k5 (a17_g7k5)",
+  "FT7k5 (a18_ft_g40k_7k5)",
+  "SP7k5 (a17_baselines7k5)",
+  "ENS (A17b, from G7k5 + SP7k5)"
+ ],
+ "seal_sha16": "754ed4c58dbbcfcf"
+}

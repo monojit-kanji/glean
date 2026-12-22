@@ -1,0 +1,53 @@
+#!/bin/bash
+# =============================================================================
+# §25b GPU SMOKE TEST (submitted by the user before the real 13B run): load llama2-13b-chat on the fixed MIG slice with the
+# §25b.2 memory settings and run the whole DEV chain on the 20 LONGEST-prompt SQuAD DEV questions (worst-case memory):
+# answers (SQuAD batch 8) -> labels -> COMPACT features (batch 1, max_seq_len 1024) -> pooled + signals, into the SCRATCH tag
+# cwse13b_smoke (cache/llama2-13b-chat__cwse13b_smoke/squad, data/processed/squad__cwse13b_smoke). No sealed file is read.
+# Prints the placement, seconds per batch (generate.log / extract.log), peak GPU memory per step and the slice's memory,
+# and ALL 20 cleaned answers with their gold answers and labels (§25b.4: broader ':' cleaning, max_new_tokens 64).
+#   qsub run_cwse13b_smoke.pbs
+# =============================================================================
+#PBS -N tracklgd_cwse13b_smoke
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=01:30:00
+#PBS -j oe
+
+set -euo pipefail
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+mkdir -p logs
+exec > "logs/cwse13b_smoke_${PBS_JOBID:-local}.out" 2> "logs/cwse13b_smoke_${PBS_JOBID:-local}.err"
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "smoke job ${PBS_JOBID:-local} on $(hostname) at $(date): CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+nvidia-smi -L || true
+python -c "import torch; f,t=torch.cuda.mem_get_info(); print(f'slice at start: {f/2**30:.1f} GiB free of {t/2**30:.1f} GiB')"
+C=cache/llama2-13b-chat__cwse13b_smoke/squad
+rm -rf "$PROJECT_DIR/$C" "$PROJECT_DIR/data/processed/squad__cwse13b_smoke"          # scratch tag only: a rerun starts clean
+python -m src.plus.cwse13b smoke_prep
+B=(--dataset squad --config configs/experiments/cwse13b.yaml --override llm.preset=llama2-13b-chat cache_tag=cwse13b_smoke
+   llm.offload_gpu_gib=16 llm.offload_skip_if_free_gib=1000)
+W=(python -m src.plus.cwse13b run)
+T0=$(date +%s); "${W[@]}" src.features.generate "${B[@]}"; T1=$(date +%s)
+"${W[@]}" src.features.extract "${B[@]}"; T2=$(date +%s)
+"${W[@]}" src.plus.pool_features "${B[@]}"; T3=$(date +%s)
+python - "$C" <<'PY'
+import json, sys, os, torch
+d = sys.argv[1]
+i = json.load(open(d + "/index.json")); g = [json.loads(l) for l in open(d + "/generations.jsonl")]
+r = torch.load(os.path.join(d, "features", i["examples"][0]["file"]), map_location="cpu", weights_only=True)
+print(f"SMOKE: {len(g)} answers, {i['n']} feature files, store_scope {i['store_scope']}, record hidden {tuple(r['hidden'].shape)}; "
+      f"pooled {os.path.exists(d + '/plus/pooled_last.npy')}; labels (1 = hallucination) {sum(x['label'] for x in g)}/{len(g)}")
+q = {r["id"]: r for r in map(json.loads, open("data/processed/squad__cwse13b_smoke/questions.jsonl"))}
+print("ALL 20 CLEANED ANSWERS (§25b.4 cleaning; label 1 = hallucination; fuzzy_match vs all gold answers):")
+for k, x in enumerate(sorted(g, key=lambda r: r["id"]), 1):
+    print(f"  {k:2d}. label {x['label']} | answer {x['answer']!r} | gold {' | '.join(q[x['id']]['gold_answers'][:4])!r} | {x['id']}")
+PY
+du -sh "$C"
+echo "SMOKE TIMES: generate $((T1-T0)) s, extract $((T2-T1)) s, pool_features $((T3-T2)) s (20 longest SQuAD prompts)"
+echo "SMOKE OK at $(date)"

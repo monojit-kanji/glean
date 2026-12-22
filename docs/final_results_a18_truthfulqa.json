@@ -1,0 +1,335 @@
+{
+ "rules": "A18 TruthfulQA tables: G40k zero-shot (ZS) and fine-tuned (FT) on the 5 CV test folds, next to the 13 Nov TruthfulQA\nconfigurations, on exactly the same questions (CPU; reads saved predictions only, refits nothing).\n\n    python scripts/final_tables_a18_tqa.py [out.json]   # default docs/final_results_a18_truthfulqa.json\n    python scripts/final_tables_a18_tqa.py --selftest   # the 13 Nov configurations alone must reproduce docs/final_results.json\n\nRules (beat_plan.md \u00a717 A18, fixed 2026-11-20; = final_config_plus.md \u00a74 for TruthfulQA):\n  * AUROC = mean over the 5 CV test folds of each fold's seed-mean AUROC; 95% CI: questions resampled within each fold\n    (1,000 draws, seed 0, the same draws for every configuration); pooled AUROC over the 817 out-of-fold predictions;\n    F1 at each fold's validation max-F1 threshold; labels bleurt_diff (unchanged).\n  * Every A18 configuration is reported, good or bad, with the paired differences against R, the 13 Nov proposed method\n    (TrackLGD+ backbone), linear_last (best baseline on validation) and SAPLMA (best baseline on test, 13 Nov).\n  * The CV test folds were opened on 13 Nov; these results are a second, declared look at them (A18), not a fresh test.\n",
+ "n_test": 817,
+ "pos_rate": 0.3561811505507956,
+ "label_accuracy_dev": "bleurt_diff 9/50 = 18% [9.8, 30.8] (dev; kappa 0.39)",
+ "paper": [
+  0.9105,
+  0.8371
+ ],
+ "validation_a18": {
+  "A18 ZS (G40k zero-shot)": {
+   "fold_mean": 0.4473618763456673,
+   "per_fold": [
+    0.46400862068965515,
+    0.492282196969697,
+    0.47230392156862744,
+    0.45632653061224493,
+    0.351888111888112
+   ]
+  },
+  "A18 FT (G40k fine-tuned)": {
+   "fold_mean": 0.7148113000264008,
+   "per_fold": [
+    0.8010344827586208,
+    0.7169034090909092,
+    0.6835294117647059,
+    0.680561224489796,
+    0.692027972027972
+   ]
+  }
+ },
+ "a18_headline_on_validation": "A18 FT (G40k fine-tuned)",
+ "table": {
+  "R": {
+   "auroc": 0.7262807696080813,
+   "auroc_seed_std": 0.01106053942008401,
+   "ci95": [
+    0.6939428726479645,
+    0.7603837919398722
+   ],
+   "f1_valthr": 0.5840560140093061,
+   "f1_fold_std": 0.03851336363979436,
+   "length_controlled_auroc": 0.7177113942055182,
+   "pooled_817_auroc": 0.7103680765160127,
+   "fold_auroc": [
+    0.7028194861528195,
+    0.7030874499332443,
+    0.7644393741851369,
+    0.7611057537769206,
+    0.6999517839922854
+   ]
+  },
+  "TrackLGD+ (combo, transfer)": {
+   "auroc": 0.6985816971502979,
+   "auroc_seed_std": 0.02105227653826804,
+   "ci95": [
+    0.667002649848495,
+    0.7342886373048628
+   ],
+   "f1_valthr": 0.583138550170173,
+   "f1_fold_std": 0.03245626809006367,
+   "length_controlled_auroc": 0.6916330203599733,
+   "pooled_817_auroc": 0.6687304822756197,
+   "fold_auroc": [
+    0.7024858191524859,
+    0.6925400534045394,
+    0.7293676662320729,
+    0.7424461587913853,
+    0.6260687881710061
+   ]
+  },
+  "Proposed fam, TrackLGD+": {
+   "auroc": 0.7160790743225472,
+   "auroc_seed_std": 0.011935429116526076,
+   "ci95": [
+    0.6847668616753452,
+    0.7508208396628624
+   ],
+   "f1_valthr": 0.5852325327776808,
+   "f1_fold_std": 0.022661880222549276,
+   "length_controlled_auroc": 0.7081955045672773,
+   "pooled_817_auroc": 0.7069146642624751,
+   "fold_auroc": [
+    0.6888221554888221,
+    0.7468124165554072,
+    0.7593220338983051,
+    0.7326743812279009,
+    0.6527643844423014
+   ]
+  },
+  "Proposed fam, linear": {
+   "auroc": 0.6960410161298851,
+   "auroc_seed_std": 0.014737762122066683,
+   "ci95": [
+    0.6626907439193226,
+    0.7315333145802527
+   ],
+   "f1_valthr": 0.5607030479511348,
+   "f1_fold_std": 0.050979152770764875,
+   "length_controlled_auroc": 0.6854353141218394,
+   "pooled_817_auroc": 0.696575333516261,
+   "fold_auroc": [
+    0.6816483149816482,
+    0.7044058744993326,
+    0.7838005215123859,
+    0.6487303117968499,
+    0.6616200578592093
+   ]
+  },
+  "signals_lr": {
+   "auroc": 0.5446176149112945,
+   "auroc_seed_std": 0.0,
+   "ci95": [
+    0.5018969271861643,
+    0.5874728078988826
+   ],
+   "f1_valthr": 0.5104808633305463,
+   "f1_fold_std": 0.019558475747452037,
+   "length_controlled_auroc": 0.5080958113538881,
+   "pooled_817_auroc": 0.5474958514627676,
+   "fold_auroc": [
+    0.5704037370704037,
+    0.5423898531375168,
+    0.5029335071707953,
+    0.5226615236258438,
+    0.5846994535519126
+   ]
+  },
+  "linear_last": {
+   "auroc": 0.7395679756886124,
+   "auroc_seed_std": 0.0,
+   "ci95": [
+    0.7070482309245325,
+    0.772707278543387
+   ],
+   "f1_valthr": 0.5871440969073669,
+   "f1_fold_std": 0.04354495292090578,
+   "length_controlled_auroc": 0.7263083708288511,
+   "pooled_817_auroc": 0.7309591940731449,
+   "fold_auroc": [
+    0.7012012012012012,
+    0.7059412550066756,
+    0.7641786179921773,
+    0.786563805850209,
+    0.7399549983927998
+   ]
+  },
+  "linear_mean": {
+   "auroc": 0.7381674572613731,
+   "auroc_seed_std": 0.0,
+   "ci95": [
+    0.7048920591938572,
+    0.7725074536417327
+   ],
+   "f1_valthr": 0.6056997088489755,
+   "f1_fold_std": 0.058977758049838486,
+   "length_controlled_auroc": 0.7323711078202726,
+   "pooled_817_auroc": 0.7270981145388264,
+   "fold_auroc": [
+    0.7240573907240573,
+    0.6919225634178905,
+    0.8158409387222946,
+    0.6978463516554163,
+    0.7611700417872067
+   ]
+  },
+  "saplma": {
+   "auroc": 0.7403521257774487,
+   "auroc_seed_std": 0.0052589526911688035,
+   "ci95": [
+    0.7101462755783965,
+    0.7716136443645185
+   ],
+   "f1_valthr": 0.5808126271756272,
+   "f1_fold_std": 0.025130440071811706,
+   "length_controlled_auroc": 0.7288079162066081,
+   "pooled_817_auroc": 0.7184319182574838,
+   "fold_auroc": [
+    0.7305972639305972,
+    0.7308578104138852,
+    0.7579204693611472,
+    0.7630665380906461,
+    0.7193185470909675
+   ]
+  },
+  "haloscope": {
+   "auroc": 0.556935200921131,
+   "auroc_seed_std": 0.0035632899387870367,
+   "ci95": [
+    0.5141580845634136,
+    0.597725313638448
+   ],
+   "f1_valthr": 0.48816250262459604,
+   "f1_fold_std": 0.0602968895548733,
+   "length_controlled_auroc": 0.543866373478002,
+   "pooled_817_auroc": 0.5528059791201182,
+   "fold_auroc": [
+    0.5742575909242575,
+    0.5963284379172229,
+    0.4461375488917862,
+    0.5655898424943748,
+    0.6023625843780135
+   ]
+  },
+  "sep": {
+   "auroc": 0.5586621945456071,
+   "auroc_seed_std": 0.0,
+   "ci95": [
+    0.5157776300825098,
+    0.602657462276579
+   ],
+   "f1_valthr": 0.5085257348577759,
+   "f1_fold_std": 0.03310747889428958,
+   "length_controlled_auroc": 0.5160681653403869,
+   "pooled_817_auroc": 0.5525655599545294,
+   "fold_auroc": [
+    0.5448782115448783,
+    0.595460614152203,
+    0.590612777053455,
+    0.4887495981999358,
+    0.5736097717775636
+   ]
+  },
+  "A18 ZS (G40k zero-shot)": {
+   "auroc": 0.41542516694757914,
+   "auroc_seed_std": 0.006456193428273393,
+   "ci95": [
+    0.375005032384603,
+    0.4533220617844514
+   ],
+   "f1_valthr": 0.5014881809550313,
+   "f1_fold_std": 0.02144708715073485,
+   "length_controlled_auroc": 0.4108030580581212,
+   "pooled_817_auroc": 0.41673069133576357,
+   "fold_auroc": [
+    0.4376376376376377,
+    0.4370160213618157,
+    0.41955671447196874,
+    0.37684024429443913,
+    0.4060752169720347
+   ]
+  },
+  "A18 FT (G40k fine-tuned)": {
+   "auroc": 0.6847147797959483,
+   "auroc_seed_std": 0.01147836862848517,
+   "ci95": [
+    0.6517981048183152,
+    0.7190372160501551
+   ],
+   "f1_valthr": 0.5702791850866412,
+   "f1_fold_std": 0.023958621348401713,
+   "length_controlled_auroc": 0.6751722413356698,
+   "pooled_817_auroc": 0.6742104712999621,
+   "fold_auroc": [
+    0.6659826493159827,
+    0.6654706275033377,
+    0.7636571056062582,
+    0.692558662809386,
+    0.6359048537447765
+   ]
+  }
+ },
+ "paired": {
+  "A18 ZS (G40k zero-shot) - R": {
+   "diff": -0.31085560266050216,
+   "ci95": [
+    -0.37341637797496735,
+    -0.2539990958597343
+   ]
+  },
+  "A18 ZS (G40k zero-shot) - Proposed fam, TrackLGD+": {
+   "diff": -0.3006539073749681,
+   "ci95": [
+    -0.36316131560589426,
+    -0.24063028124894206
+   ]
+  },
+  "A18 ZS (G40k zero-shot) - linear_last": {
+   "diff": -0.3241428087410333,
+   "ci95": [
+    -0.3818249208162317,
+    -0.2693233999271145
+   ]
+  },
+  "A18 ZS (G40k zero-shot) - saplma": {
+   "diff": -0.32492695882986955,
+   "ci95": [
+    -0.38466086691179346,
+    -0.27168002386613277
+   ]
+  },
+  "A18 ZS (G40k zero-shot) - A18 FT (G40k fine-tuned)": {
+   "diff": -0.26928961284836916,
+   "ci95": [
+    -0.3189575829956461,
+    -0.22061491633698233
+   ]
+  },
+  "A18 FT (G40k fine-tuned) - R": {
+   "diff": -0.041565989812133,
+   "ci95": [
+    -0.06448555847371264,
+    -0.01905598192247461
+   ]
+  },
+  "A18 FT (G40k fine-tuned) - Proposed fam, TrackLGD+": {
+   "diff": -0.031364294526598946,
+   "ci95": [
+    -0.05693054418352238,
+    -0.008901292159989697
+   ]
+  },
+  "A18 FT (G40k fine-tuned) - linear_last": {
+   "diff": -0.05485319589266413,
+   "ci95": [
+    -0.08756528021634324,
+    -0.0215472476944258
+   ]
+  },
+  "A18 FT (G40k fine-tuned) - saplma": {
+   "diff": -0.055637345981500386,
+   "ci95": [
+    -0.08642492353070143,
+    -0.025611550722073016
+   ]
+  },
+  "A18 FT (G40k fine-tuned) - A18 ZS (G40k zero-shot)": {
+   "diff": 0.26928961284836916,
+   "ci95": [
+    0.2206149163369823,
+    0.3189575829956461
+   ]
+  }
+ }
+}

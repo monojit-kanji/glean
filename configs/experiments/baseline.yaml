@@ -1,0 +1,3 @@
+# The existing run (paper settings as implemented first). Re-evaluated with the new metrics.
+train:
+  run_name: tracklgd

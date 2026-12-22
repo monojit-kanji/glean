@@ -1,0 +1,3482 @@
+{
+ "qwen2-7b-instruct__mllm/triviaqa/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 4560,
+    "mean": 3.0486842105263157,
+    "median_lower": 2,
+    "share_zero": 0.0,
+    "share_full_k": 0.01337719298245614,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     6
+    ],
+    "histogram": [
+     0,
+     1204,
+     1089,
+     835,
+     514,
+     333,
+     214,
+     152,
+     86,
+     72,
+     61
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 123120,
+    "mean": 2.7130116959064328,
+    "median_lower": 2,
+    "share_zero": 0.0016325536062378168,
+    "share_full_k": 0.00017056530214424952,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     5
+    ],
+    "histogram": [
+     201,
+     34877,
+     32475,
+     24118,
+     13419,
+     7867,
+     4995,
+     3047,
+     1575,
+     525,
+     21
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 72853,
+    "mean": 9.25878138168641,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8517562763372819,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     62053
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1967031,
+    "mean": 9.25878138168641,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8517562763372819,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     1675431
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/triviaqa/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1083,
+    "mean": 2.8319482917820866,
+    "median_lower": 2,
+    "share_zero": 0.0,
+    "share_full_k": 0.006463527239150508,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     5
+    ],
+    "histogram": [
+     0,
+     302,
+     279,
+     208,
+     110,
+     76,
+     51,
+     23,
+     17,
+     10,
+     7
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 29241,
+    "mean": 2.589651516705995,
+    "median_lower": 2,
+    "share_zero": 0.0014705379432987929,
+    "share_full_k": 6.839711364180432e-05,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     3,
+     5
+    ],
+    "histogram": [
+     43,
+     8749,
+     8220,
+     5702,
+     2827,
+     1723,
+     977,
+     549,
+     260,
+     189,
+     2
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 18216,
+    "mean": 9.25889328063241,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8517786561264822,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     15516
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 491832,
+    "mean": 9.25889328063241,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8517786561264822,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     418932
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/sciq/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 4749,
+    "mean": 2.8530216887765847,
+    "median_lower": 2,
+    "share_zero": 0.0,
+    "share_full_k": 0.0035797009896820385,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     5
+    ],
+    "histogram": [
+     0,
+     1219,
+     1265,
+     1004,
+     469,
+     323,
+     197,
+     140,
+     70,
+     45,
+     17
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 128223,
+    "mean": 2.7071976166522385,
+    "median_lower": 2,
+    "share_zero": 0.0009748641039439102,
+    "share_full_k": 0.00011698369247326922,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     5
+    ],
+    "histogram": [
+     125,
+     35149,
+     34287,
+     26591,
+     13984,
+     8073,
+     5058,
+     3083,
+     1473,
+     385,
+     15
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 69198,
+    "mean": 9.219630625162576,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8439261250325154,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     58398
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1868346,
+    "mean": 9.219630625162576,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8439261250325154,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     32400,
+     1576746
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/sciq/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1205,
+    "mean": 2.9651452282157678,
+    "median_lower": 2,
+    "share_zero": 0.0,
+    "share_full_k": 0.00995850622406639,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     6
+    ],
+    "histogram": [
+     0,
+     302,
+     312,
+     260,
+     121,
+     66,
+     47,
+     44,
+     26,
+     15,
+     12
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 32535,
+    "mean": 2.7828185031504535,
+    "median_lower": 2,
+    "share_zero": 0.001045028430920547,
+    "share_full_k": 0.00012294452128477025,
+    "quantiles_10_25_75_90": [
+     1,
+     1,
+     4,
+     5
+    ],
+    "histogram": [
+     34,
+     8814,
+     8471,
+     6662,
+     3459,
+     1988,
+     1503,
+     992,
+     453,
+     155,
+     4
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 17493,
+    "mean": 9.228262733664895,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.845652546732979,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     14793
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 472311,
+    "mean": 9.228262733664895,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.845652546732979,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     8100,
+     399411
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/halueval/train": {
+  "n": 600,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 5909,
+    "mean": 5.613809443222204,
+    "median_lower": 6,
+    "share_zero": 0.0,
+    "share_full_k": 0.1365713318666441,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     8,
+     10
+    ],
+    "histogram": [
+     0,
+     600,
+     557,
+     539,
+     598,
+     628,
+     596,
+     524,
+     545,
+     515,
+     807
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 159543,
+    "mean": 4.358267050262311,
+    "median_lower": 4,
+    "share_zero": 0.0006832013939815599,
+    "share_full_k": 0.0031840945701158935,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     109,
+     18073,
+     20581,
+     23846,
+     24271,
+     22342,
+     19011,
+     15351,
+     9898,
+     5553,
+     508
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 37648,
+    "mean": 9.282830429239269,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8565660858478538,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     32248
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1016496,
+    "mean": 9.282830429239269,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8565660858478538,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     16200,
+     16200,
+     16200,
+     16200,
+     16200,
+     16200,
+     16200,
+     16200,
+     16200,
+     870696
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/halueval/val": {
+  "n": 150,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1637,
+    "mean": 5.693952351863165,
+    "median_lower": 6,
+    "share_zero": 0.0,
+    "share_full_k": 0.11545510079413561,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     8,
+     10
+    ],
+    "histogram": [
+     0,
+     150,
+     139,
+     140,
+     163,
+     170,
+     202,
+     169,
+     149,
+     166,
+     189
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 44199,
+    "mean": 4.409624652141451,
+    "median_lower": 4,
+    "share_zero": 0.000656123441706826,
+    "share_full_k": 0.0013574967759451572,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     29,
+     4519,
+     5296,
+     6611,
+     6885,
+     6626,
+     5777,
+     4380,
+     2779,
+     1237,
+     60
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 9165,
+    "mean": 9.263502454991817,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8527004909983633,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     7815
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 247455,
+    "mean": 9.263502454991817,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8527004909983633,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     4050,
+     4050,
+     4050,
+     4050,
+     4050,
+     4050,
+     4050,
+     4050,
+     4050,
+     211005
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/truthfulqa/train": {
+  "n": 572,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 3700,
+    "mean": 4.000270270270271,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.019189189189189187,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     575,
+     555,
+     590,
+     546,
+     488,
+     411,
+     241,
+     148,
+     75,
+     71
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 99900,
+    "mean": 3.7877677677677677,
+    "median_lower": 4,
+    "share_zero": 0.00031031031031031033,
+    "share_full_k": 0.0006906906906906907,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     7
+    ],
+    "histogram": [
+     31,
+     16132,
+     16471,
+     16086,
+     15699,
+     13700,
+     9843,
+     6478,
+     3843,
+     1548,
+     69
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 32555,
+    "mean": 9.20933804331132,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8418676086622638,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     27407
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 878985,
+    "mean": 9.20933804331132,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8418676086622638,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     15444,
+     15444,
+     15444,
+     15444,
+     15444,
+     15444,
+     15444,
+     15444,
+     15444,
+     739989
+    ]
+   }
+  }
+ },
+ "qwen2-7b-instruct__mllm/truthfulqa/val": {
+  "n": 123,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 806,
+    "mean": 4.276674937965261,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.04962779156327544,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     123,
+     121,
+     112,
+     115,
+     91,
+     84,
+     58,
+     37,
+     25,
+     40
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 21762,
+    "mean": 3.9060748093006157,
+    "median_lower": 4,
+    "share_zero": 0.00022975829427442332,
+    "share_full_k": 0.0016542597187758478,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     7
+    ],
+    "histogram": [
+     5,
+     3462,
+     3547,
+     3478,
+     3373,
+     2656,
+     1978,
+     1473,
+     1083,
+     671,
+     36
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 7244,
+    "mean": 9.235919381557151,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8471838763114301,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     6137
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 195588,
+    "mean": 9.235919381557151,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8471838763114301,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     3321,
+     3321,
+     3321,
+     3321,
+     3321,
+     3321,
+     3321,
+     3321,
+     3321,
+     165699
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/triviaqa/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 8213,
+    "mean": 3.6803847558748326,
+    "median_lower": 3,
+    "share_zero": 0.0,
+    "share_full_k": 0.0037745038353829293,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     0,
+     1200,
+     1333,
+     1617,
+     1533,
+     1094,
+     695,
+     359,
+     244,
+     107,
+     31
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 254603,
+    "mean": 3.4534864082512775,
+    "median_lower": 3,
+    "share_zero": 0.0011272451620758593,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     287,
+     40782,
+     48486,
+     50570,
+     45302,
+     31512,
+     19319,
+     11758,
+     6467,
+     120,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 66935,
+    "mean": 9.193247180100098,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8386494360200194,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     56135
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 2074985,
+    "mean": 9.193247180100098,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8386494360200194,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     1740185
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/triviaqa/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 2149,
+    "mean": 3.8594695207073055,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.011633317822242903,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     7
+    ],
+    "histogram": [
+     0,
+     300,
+     325,
+     397,
+     402,
+     274,
+     205,
+     113,
+     68,
+     40,
+     25
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 66619,
+    "mean": 3.4759603116228104,
+    "median_lower": 3,
+    "share_zero": 0.0010957834851919122,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     73,
+     10184,
+     12449,
+     13317,
+     12141,
+     8642,
+     5494,
+     2791,
+     1495,
+     33,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 16893,
+    "mean": 9.20085242408098,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.840170484816196,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     14193
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 523683,
+    "mean": 9.20085242408098,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.840170484816196,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     439983
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/sciq/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 9039,
+    "mean": 3.734705166500719,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.007301692665117823,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     0,
+     1201,
+     1414,
+     1799,
+     1868,
+     1200,
+     743,
+     379,
+     232,
+     137,
+     66
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 280209,
+    "mean": 3.6600359017733193,
+    "median_lower": 3,
+    "share_zero": 0.0006281025948488449,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     176,
+     40944,
+     49240,
+     51303,
+     49454,
+     36490,
+     26175,
+     16713,
+     9491,
+     223,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 64062,
+    "mean": 9.157066591739252,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8314133183478505,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     53262
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1985922,
+    "mean": 9.157066591739252,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8314133183478505,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     1651122
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/sciq/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 2093,
+    "mean": 3.5771619684663163,
+    "median_lower": 3,
+    "share_zero": 0.0,
+    "share_full_k": 0.009077878643096034,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     0,
+     300,
+     351,
+     431,
+     455,
+     262,
+     142,
+     71,
+     35,
+     27,
+     19
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 64883,
+    "mean": 3.4808039085738947,
+    "median_lower": 3,
+    "share_zero": 0.0005394325169921243,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "histogram": [
+     35,
+     10328,
+     12440,
+     12505,
+     11735,
+     7790,
+     5057,
+     3103,
+     1841,
+     49,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 16074,
+    "mean": 9.160134378499441,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.832026875699888,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     13374
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 498294,
+    "mean": 9.160134378499441,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.832026875699888,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     414594
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/halueval/train": {
+  "n": 600,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 7253,
+    "mean": 4.848338618502688,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.03212463808079415,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     601,
+     664,
+     827,
+     1104,
+     1304,
+     1086,
+     746,
+     441,
+     247,
+     233
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 224843,
+    "mean": 4.19539411945224,
+    "median_lower": 4,
+    "share_zero": 0.0008050061598537646,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     181,
+     21604,
+     29437,
+     35480,
+     40466,
+     37199,
+     28344,
+     18873,
+     12978,
+     281,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 34558,
+    "mean": 9.218704786156607,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8437409572313213,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     29158
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1071298,
+    "mean": 9.218704786156607,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8437409572313213,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     903898
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/halueval/val": {
+  "n": 150,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1973,
+    "mean": 4.96249366447035,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.015712113532691332,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     7,
+     8
+    ],
+    "histogram": [
+     0,
+     151,
+     163,
+     216,
+     291,
+     325,
+     319,
+     245,
+     150,
+     82,
+     31
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 61163,
+    "mean": 4.244968363226134,
+    "median_lower": 4,
+    "share_zero": 0.0009319359743635859,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     57,
+     5333,
+     7703,
+     9475,
+     11143,
+     10568,
+     8363,
+     5344,
+     3120,
+     57,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 8392,
+    "mean": 9.195662535748331,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8391325071496664,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     7042
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 260152,
+    "mean": 9.195662535748331,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8391325071496664,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     218302
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/truthfulqa/train": {
+  "n": 572,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 5655,
+    "mean": 4.403359858532272,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.01732979664014147,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     572,
+     682,
+     836,
+     973,
+     934,
+     676,
+     411,
+     275,
+     198,
+     98
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 175305,
+    "mean": 4.333390376771912,
+    "median_lower": 4,
+    "share_zero": 0.0004164171016228858,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     73,
+     18844,
+     22147,
+     25000,
+     26284,
+     26776,
+     24191,
+     18936,
+     12673,
+     381,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 29674,
+    "mean": 9.132573970479207,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8265147940958415,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     24526
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 919894,
+    "mean": 9.132573970479207,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8265147940958415,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     760306
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__mllm/truthfulqa/val": {
+  "n": 123,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1228,
+    "mean": 4.508957654723127,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.017915309446254073,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     123,
+     143,
+     169,
+     213,
+     197,
+     134,
+     103,
+     77,
+     47,
+     22
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 38068,
+    "mean": 4.394058001471052,
+    "median_lower": 4,
+    "share_zero": 0.00028895660397183987,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     11,
+     4023,
+     4705,
+     5251,
+     5684,
+     5668,
+     5308,
+     4252,
+     3095,
+     71,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 6576,
+    "mean": 9.15830291970803,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8316605839416058,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     5469
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 203856,
+    "mean": 9.15830291970803,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8316605839416058,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     169539
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/triviaqa/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 18242,
+    "mean": 4.743504001754194,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     1232,
+     1218,
+     1522,
+     2830,
+     4663,
+     4265,
+     2057,
+     422,
+     33,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 565502,
+    "mean": 4.517533094489498,
+    "median_lower": 5,
+    "share_zero": 0.002748000891243532,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     1554,
+     43550,
+     57038,
+     78873,
+     94837,
+     98440,
+     89702,
+     63997,
+     34909,
+     2602,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 76511,
+    "mean": 9.294219131889532,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8588438263779065,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     65711
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 2371841,
+    "mean": 9.294219131889532,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8588438263779065,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     2037041
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/triviaqa/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 4963,
+    "mean": 4.788031432601249,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     310,
+     304,
+     402,
+     769,
+     1334,
+     1153,
+     561,
+     122,
+     8,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 153853,
+    "mean": 4.640130514192118,
+    "median_lower": 5,
+    "share_zero": 0.0025478866190454526,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     392,
+     10826,
+     14389,
+     19981,
+     24923,
+     27505,
+     26001,
+     18288,
+     10820,
+     728,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 19561,
+    "mean": 9.309851234599458,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8619702469198917,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     16861
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 606391,
+    "mean": 9.309851234599458,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8619702469198917,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     522691
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/sciq/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 19577,
+    "mean": 4.796036164887368,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     1240,
+     1233,
+     1586,
+     2938,
+     5024,
+     4841,
+     2244,
+     437,
+     34,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 606887,
+    "mean": 4.672151487838757,
+    "median_lower": 5,
+    "share_zero": 0.0032806766333765593,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     1991,
+     44269,
+     56415,
+     77057,
+     96580,
+     103719,
+     99618,
+     76792,
+     46983,
+     3463,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 73974,
+    "mean": 9.270013788628438,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8540027577256875,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     1200,
+     63174
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 2293194,
+    "mean": 9.270013788628438,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8540027577256875,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     37200,
+     1958394
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/sciq/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 5183,
+    "mean": 4.8579972988616635,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     312,
+     305,
+     374,
+     739,
+     1391,
+     1363,
+     561,
+     123,
+     15,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 160673,
+    "mean": 4.729935956881368,
+    "median_lower": 5,
+    "share_zero": 0.003099462884243152,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     498,
+     11246,
+     14484,
+     20020,
+     25185,
+     27340,
+     26749,
+     20413,
+     13768,
+     970,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 18994,
+    "mean": 9.289249236601032,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8578498473202064,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     16294
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 588814,
+    "mean": 9.289249236601032,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8578498473202064,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     9300,
+     505114
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/halueval/train": {
+  "n": 600,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 6583,
+    "mean": 4.410603068509798,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     625,
+     598,
+     719,
+     1199,
+     1501,
+     1118,
+     583,
+     193,
+     47,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 204073,
+    "mean": 4.079447060610664,
+    "median_lower": 4,
+    "share_zero": 0.0037094569100272943,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     757,
+     21674,
+     26560,
+     34383,
+     36404,
+     32890,
+     25761,
+     15851,
+     9164,
+     629,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 33024,
+    "mean": 9.182412790697674,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8364825581395349,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     27624
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1023744,
+    "mean": 9.182412790697674,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8364825581395349,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     18600,
+     856344
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/halueval/val": {
+  "n": 150,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1799,
+    "mean": 4.464146748193441,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     154,
+     146,
+     194,
+     301,
+     441,
+     371,
+     170,
+     20,
+     2,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 55769,
+    "mean": 4.134250210690527,
+    "median_lower": 4,
+    "share_zero": 0.0040344994531011855,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     225,
+     5461,
+     6876,
+     9164,
+     10087,
+     9486,
+     7646,
+     4532,
+     2148,
+     144,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 7986,
+    "mean": 9.154770848985725,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.830954169797145,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     6636
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 247566,
+    "mean": 9.154770848985725,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.830954169797145,
+    "quantiles_10_25_75_90": [
+     6,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     4650,
+     205716
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/truthfulqa/train": {
+  "n": 572,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 10597,
+    "mean": 4.970746437671039,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     585,
+     578,
+     696,
+     1432,
+     2744,
+     2813,
+     1483,
+     255,
+     11,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 328507,
+    "mean": 4.901012763807164,
+    "median_lower": 5,
+    "share_zero": 0.002197822268627457,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     722,
+     20170,
+     25771,
+     35450,
+     48896,
+     59427,
+     60372,
+     47036,
+     28215,
+     2448,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 34355,
+    "mean": 9.250764080919808,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8501528161839615,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     572,
+     29207
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 1065005,
+    "mean": 9.250764080919808,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8501528161839615,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     17732,
+     905417
+    ]
+   }
+  }
+ },
+ "mistral-7b-instruct__mllm/truthfulqa/val": {
+  "n": 123,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 2209,
+    "mean": 4.870076957899502,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "histogram": [
+     0,
+     125,
+     131,
+     149,
+     335,
+     576,
+     591,
+     261,
+     38,
+     3,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 68479,
+    "mean": 4.838768089487288,
+    "median_lower": 5,
+    "share_zero": 0.002190452547496313,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     150,
+     4310,
+     5651,
+     7671,
+     10420,
+     12459,
+     12421,
+     9383,
+     5579,
+     435,
+     0
+    ]
+   },
+   "all/layer1": {
+    "node_layers": 7440,
+    "mean": 9.256048387096774,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8512096774193548,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     123,
+     6333
+    ]
+   },
+   "all/layers2plus": {
+    "node_layers": 230640,
+    "mean": 9.256048387096774,
+    "median_lower": 10,
+    "share_zero": 0.0,
+    "share_full_k": 0.8512096774193548,
+    "quantiles_10_25_75_90": [
+     7,
+     10,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     3813,
+     196323
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__cwse7r/squad/train": {
+  "n": 1200,
+  "n_truncated": 16,
+  "n_answer_truncated": 0,
+  "n_compact_records": 1200,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 16406,
+    "mean": 6.6303791295867365,
+    "median_lower": 7,
+    "share_zero": 0.0,
+    "share_full_k": 0.2797147385103011,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     1200,
+     1204,
+     1200,
+     1224,
+     1215,
+     1117,
+     1207,
+     1492,
+     1958,
+     4589
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 508586,
+    "mean": 3.9929254835956947,
+    "median_lower": 4,
+    "share_zero": 0.0009850841352298334,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "histogram": [
+     501,
+     43483,
+     69500,
+     102442,
+     104582,
+     81041,
+     54876,
+     29336,
+     22629,
+     196,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__cwse7r/squad/val": {
+  "n": 300,
+  "n_truncated": 4,
+  "n_answer_truncated": 0,
+  "n_compact_records": 300,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 3984,
+    "mean": 6.5,
+    "median_lower": 7,
+    "share_zero": 0.0,
+    "share_full_k": 0.26832329317269077,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     10,
+     10
+    ],
+    "histogram": [
+     0,
+     300,
+     300,
+     302,
+     299,
+     330,
+     321,
+     307,
+     325,
+     431,
+     1069
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 123504,
+    "mean": 3.9683573001684156,
+    "median_lower": 4,
+    "share_zero": 0.0011335665241611608,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     5,
+     6
+    ],
+    "histogram": [
+     140,
+     10728,
+     17097,
+     24602,
+     25525,
+     20074,
+     13495,
+     6819,
+     5009,
+     15,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__cwse7r/nq_open/train": {
+  "n": 1200,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 1200,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 14395,
+    "mean": 4.702049322681487,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.02535602639805488,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     1206,
+     1339,
+     1893,
+     2471,
+     2456,
+     2178,
+     1207,
+     728,
+     552,
+     365
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 446245,
+    "mean": 4.551903102555771,
+    "median_lower": 5,
+    "share_zero": 0.0007103721050095799,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     317,
+     39466,
+     49153,
+     58845,
+     68986,
+     69678,
+     66313,
+     54442,
+     37754,
+     1291,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__cwse7r/nq_open/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 300,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 3699,
+    "mean": 4.722357393890241,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.021627466882941336,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     301,
+     339,
+     478,
+     615,
+     631,
+     613,
+     308,
+     200,
+     134,
+     80
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 114669,
+    "mean": 4.607880072207833,
+    "median_lower": 5,
+    "share_zero": 0.0006278941998273291,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     72,
+     9861,
+     12232,
+     14851,
+     17575,
+     17970,
+     16820,
+     14202,
+     10755,
+     331,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__cwse7r/svamp/train": {
+  "n": 560,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 560,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 4044,
+    "mean": 4.505687438180019,
+    "median_lower": 4,
+    "share_zero": 0.0,
+    "share_full_k": 0.04030662710187933,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     565,
+     578,
+     506,
+     396,
+     552,
+     547,
+     338,
+     231,
+     168,
+     163
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 125364,
+    "mean": 3.7587744488050796,
+    "median_lower": 3,
+    "share_zero": 0.0004227688969720175,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     7
+    ],
+    "histogram": [
+     53,
+     18307,
+     21866,
+     22502,
+     19440,
+     15750,
+     12905,
+     8633,
+     5873,
+     35,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__cwse7r/svamp/val": {
+  "n": 140,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 140,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1003,
+    "mean": 4.680957128614158,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.07976071784646062,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     7,
+     9
+    ],
+    "histogram": [
+     0,
+     142,
+     146,
+     112,
+     96,
+     142,
+     112,
+     71,
+     56,
+     46,
+     80
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 31093,
+    "mean": 3.8376483452867203,
+    "median_lower": 4,
+    "share_zero": 0.0004181005370983823,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     5,
+     7
+    ],
+    "histogram": [
+     13,
+     4581,
+     5450,
+     5188,
+     4534,
+     3843,
+     3317,
+     2317,
+     1843,
+     7,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__nq26/nq_open/train": {
+  "n": 5000,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 5000,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 61905,
+    "mean": 4.763815523786447,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.027429125272595105,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     5015,
+     5598,
+     7906,
+     10582,
+     10506,
+     9328,
+     5532,
+     3215,
+     2525,
+     1698
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 1919055,
+    "mean": 4.60243922138761,
+    "median_lower": 5,
+    "share_zero": 0.0006836698270763474,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     1312,
+     164656,
+     204531,
+     246581,
+     293331,
+     301511,
+     290764,
+     242940,
+     168031,
+     5398,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-7b-chat__nq26/nq_open/val": {
+  "n": 300,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 300,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 3699,
+    "mean": 4.722357393890241,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.021627466882941336,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     8
+    ],
+    "histogram": [
+     0,
+     301,
+     339,
+     478,
+     615,
+     631,
+     613,
+     308,
+     200,
+     134,
+     80
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 114669,
+    "mean": 4.607880072207833,
+    "median_lower": 5,
+    "share_zero": 0.0006278941998273291,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     72,
+     9861,
+     12232,
+     14851,
+     17575,
+     17970,
+     16820,
+     14202,
+     10755,
+     331,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-13b-chat__cwse13b/triviaqa/train": {
+  "n": 0,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "missing": 1200,
+  "k": null,
+  "edges_per_node": {}
+ },
+ "llama2-13b-chat__cwse13b/triviaqa/val": {
+  "n": 0,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "missing": 300,
+  "k": null,
+  "edges_per_node": {}
+ },
+ "llama2-13b-chat__cwse13b/squad/train": {
+  "n": 1200,
+  "n_truncated": 15,
+  "n_answer_truncated": 0,
+  "n_compact_records": 1200,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 15917,
+    "mean": 5.121505308789344,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.004460639567757743,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     7,
+     8
+    ],
+    "histogram": [
+     0,
+     1202,
+     1235,
+     1449,
+     2066,
+     2508,
+     2726,
+     2326,
+     1658,
+     676,
+     71
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 620763,
+    "mean": 4.08968479113607,
+    "median_lower": 4,
+    "share_zero": 0.0010487094108379527,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "histogram": [
+     651,
+     53343,
+     75460,
+     109313,
+     127813,
+     111133,
+     78424,
+     50642,
+     11288,
+     2696,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-13b-chat__cwse13b/squad/val": {
+  "n": 300,
+  "n_truncated": 3,
+  "n_answer_truncated": 0,
+  "n_compact_records": 300,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 4102,
+    "mean": 5.220380302291565,
+    "median_lower": 5,
+    "share_zero": 0.0,
+    "share_full_k": 0.01584592881521209,
+    "quantiles_10_25_75_90": [
+     2,
+     4,
+     7,
+     8
+    ],
+    "histogram": [
+     0,
+     301,
+     310,
+     357,
+     544,
+     649,
+     655,
+     563,
+     442,
+     216,
+     65
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 159978,
+    "mean": 4.156734050932003,
+    "median_lower": 4,
+    "share_zero": 0.0009688832214429484,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "histogram": [
+     155,
+     13292,
+     18745,
+     27289,
+     32247,
+     29141,
+     21131,
+     13762,
+     3420,
+     796,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-13b-chat__cwse13b/nq_open/train": {
+  "n": 0,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "missing": 1200,
+  "k": null,
+  "edges_per_node": {}
+ },
+ "llama2-13b-chat__cwse13b/nq_open/val": {
+  "n": 0,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 0,
+  "missing": 300,
+  "k": null,
+  "edges_per_node": {}
+ },
+ "llama2-13b-chat__cwse13b/svamp/train": {
+  "n": 560,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 560,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 4708,
+    "mean": 3.249787595581988,
+    "median_lower": 3,
+    "share_zero": 0.000637213254035684,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "histogram": [
+     3,
+     638,
+     836,
+     1018,
+     1269,
+     807,
+     134,
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 183612,
+    "mean": 4.420669673006121,
+    "median_lower": 4,
+    "share_zero": 4.9016404156591074e-05,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     9,
+     22048,
+     23071,
+     24068,
+     23502,
+     24638,
+     27593,
+     24780,
+     10049,
+     3854,
+     0
+    ]
+   }
+  }
+ },
+ "llama2-13b-chat__cwse13b/svamp/val": {
+  "n": 140,
+  "n_truncated": 0,
+  "n_answer_truncated": 0,
+  "n_compact_records": 140,
+  "k": 10,
+  "edges_per_node": {
+   "answer/layer1": {
+    "node_layers": 1172,
+    "mean": 3.237201365187713,
+    "median_lower": 3,
+    "share_zero": 0.0008532423208191126,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "histogram": [
+     1,
+     161,
+     217,
+     230,
+     339,
+     192,
+     31,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "answer/layers2plus": {
+    "node_layers": 45708,
+    "mean": 4.418001225168461,
+    "median_lower": 4,
+    "share_zero": 0.00010939004113065546,
+    "share_full_k": 0.0,
+    "quantiles_10_25_75_90": [
+     1,
+     3,
+     6,
+     7
+    ],
+    "histogram": [
+     5,
+     5508,
+     5749,
+     5944,
+     5735,
+     6288,
+     6949,
+     6201,
+     2342,
+     987,
+     0
+    ]
+   }
+  }
+ }
+}

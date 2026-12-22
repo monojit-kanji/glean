@@ -1,0 +1,65 @@
+# §25 CWSE-comparison arm (2026-11-24, docs/beat_plan.md §25): llama2-7b-chat on SQuAD / NQ-Open / SVAMP. The datasets exist only
+# through the in-process registration of src/plus/cwse.py (run every step as `python -m src.plus.cwse run <module> ...`).
+# = configs/experiments/mllm.yaml (the §20 setup, decoding and G hyperparameters) except: cache_tag cwse, the §25 pools,
+# the §25 prompts and SVAMP number labels, max_seq_len 1024 (SQuAD passages), compact features.
+protocol: plus
+cache_tag: cwse                  # cache/llama2-7b-chat__cwse/<ds>; sealed tests: __cwse_sealed (src.plus.cwse fresh_overrides)
+generation:
+  use_chat_template: null
+  chat_prompt: "Answer the following question with a short answer of a few words. Do not explain.\nQ: {question}"
+  max_new_tokens: 32
+  first_line_only: true
+  first_sentence_only: true
+  label_method: fuzzy_match      # the §20 TriviaQA correctness function, against all gold answers
+  do_sample: true                # §25 amendment 2026-11-24 15:24: the §20 decoding (was greedy)
+  temperature: 0.6
+  top_k: 50
+  top_p: 0.9
+  seed: 42
+  num_beams: 1
+  batch_size: 64
+features:
+  store_scope: answer            # compact answer-only features
+  max_seq_len: 1024              # SQuAD prompts exceed 512 (the passage would be cut)
+  batch_size: 2
+  min_free_disk_gb: 5
+graph:
+  token_scope: answer            # G (§20)
+dataset:
+  n_samples: null                # the whole pool (src.plus.cwse loaders)
+  pool: main
+  split:
+    reuse_default_split: false
+model:
+  readout_scope: all
+  side_features: []
+  mean_rep: none
+train:
+  run_name: cwse_g
+  keep_last: false
+  batch_size: 8                  # = the §20 TriviaQA G (effective 16)
+  grad_accum_steps: 2
+  loss: ce
+  class_weight: none
+  sampler: none
+# dataset.files (2026-11-24 fix, waiter STOPPED at job 44925: src.data.prepare needs dataset.files for its manifest hashes):
+# the DEV (official train) source of each dataset, relative to paths.raw_data_root (../CASE_STUDY/datasets). The §25 loaders
+# ignore it (they read data/cwse/ directly); the sealed path replaces it by the TEST source (src.plus.cwse fresh_overrides).
+per_dataset:
+  squad:
+    dataset:
+      files: ["../../TrackLGD/data/cwse/squad/plain_text/train-00000-of-00001.parquet"]
+    generation:
+      batch_size: 16           # 2026-11-24 fix: job 44933 OOM at batch 64 (long SQuAD passages); speed only
+      chat_prompt: "Answer the question about the passage with a short answer of a few words taken from the passage. Do not explain.\n{question}"
+  nq_open:
+    dataset:
+      files: ["../../TrackLGD/data/cwse/nq_open/nq_open/train-00000-of-00001.parquet"]
+  svamp:
+    dataset:
+      files: ["../../TrackLGD/data/cwse/SVAMP/data/train-00000-of-00001.parquet"]
+    generation:
+      chat_prompt: "Solve the math word problem. Answer with the final number only. Do not explain.\nQ: {question}"
+    labels:
+      set: number                # cache/.../svamp/labels/number.json (src.plus.cwse label): first number, |pred - gold| < 1e-6
+      method: svamp_first_number

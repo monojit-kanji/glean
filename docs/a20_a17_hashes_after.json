@@ -1,0 +1,34 @@
+{
+ "differences": [],
+ "fresh_a20_vs_master": {
+  "n": 1000,
+  "ids_equal_seal": true,
+  "rows_equal_master": true,
+  "labels_equal_master": true
+ },
+ "ok": true,
+ "now": {
+  "mistral-7b-instruct__short_a17/generations.jsonl": "8f06ff0095a42e061bf0801379908ed43846c5405008343bccc38708e48be3a2",
+  "mistral-7b-instruct__short_a17/index.json": "402b6605739c0162c23c4e2ae770039776c8d2821c7ac069dd8a2a64f0fd88a3",
+  "mistral-7b-instruct__short_a17/split.json": "d294d00e6ebf81884058113c4df5026c5ddf8f29547eb3a04108f2157c8663b9",
+  "mistral-7b-instruct__short_a17/labels/bleurt.json": "1bbc1974b4ab2fe86f391e7bf657b683bb14896c45b1307a475d76110d5ed1fd",
+  "mistral-7b-instruct__short_a17/labels/fuzzy.json": "e78e1b1ad9a835a84f22ca7d273aead9d0a4b239d3e46b631f8e8b501e059887",
+  "mistral-7b-instruct__short_a17/labels/match_or_rouge.json": "907d53e1c8da09273ffd2c41414c5b3f27f8e3505a2c4bbfe169f7fc82a7f03d",
+  "mistral-7b-instruct__short_a17/labels/rouge_diff.json": "baa9c23c153668117e60712dcd4a8735ba51a753b5ac928f9baf489cf68f6096",
+  "mistral-7b-instruct__short_a17/features (listing)": "a3b0c2d7363d3d1c10671755f5673489ea5a4e377dfd1fb529bd77f013917f76",
+  "mistral-7b-instruct__short_a17_5k/generations.jsonl": "bbf6ae428db8db486a9275709637894de9721d6094e4d9f35a688434c6879752",
+  "mistral-7b-instruct__short_a17_5k/index.json": "97cbcea6d61319735a9bf1f2cb4c08727fe6f649983152e312700462549edf35",
+  "mistral-7b-instruct__short_a17_5k/split.json": "4c72abd8176a1ee8d9b695d50577ba9a47ce498c8850a9aebc6fed327f479c46",
+  "mistral-7b-instruct__short_a17_5k/labels/fuzzy.json": "707551d99bfe9860e86ff3655e25e5aec85b9bea91ccb7c8b0178de08e380cca",
+  "mistral-7b-instruct__short_a17_5k/features (listing)": "cf1bd7a75ef8f5955998b2e40c6765a965c2b609e08460ce5d410ab4dd7c169c",
+  "mistral-7b-instruct__short_a17_7k5/generations.jsonl": "79b3445b3670852c13202fc568ab7f21f7b67842eb10903c6bc4a40a96045508",
+  "mistral-7b-instruct__short_a17_7k5/index.json": "40af2e34668ba2437c7961133641eeb334f81099d5ba6f8bfc0891934b95f06d",
+  "mistral-7b-instruct__short_a17_7k5/split.json": "7561ea7e39e1e1bfed757ff550eaaea5cdb90b9d52260bb36e4098447d64fc45",
+  "mistral-7b-instruct__short_a17_7k5/labels/fuzzy.json": "28bf1e1cb1f6fa41f90c7090b886dbb69aaf8bd2bfc42027d687b05a7148e5f5",
+  "mistral-7b-instruct__short_a17_7k5/features (listing)": "4827ddedc5140f7549105b4e01e755f5b5e39f225a4290299b8489f3149859be",
+  "processed questions": "d32027e8e915040cd579a2f89265d19b8f757b837ed994c4d85ff50099c19e69",
+  "A17 pool file": "e73f07904d77bb8658b412733b96f4b3fa2b9270c84da128dd5d2dad5d15b129",
+  "master (id, question, answer, label) canonical": "c387ed13e4a160c5c6a6e635bd822a13e679fc738c73a2bc400417909cb98d09",
+  "master n answers": 8500
+ }
+}

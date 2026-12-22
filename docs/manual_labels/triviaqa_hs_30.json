@@ -1,0 +1,41 @@
+{
+ "sample": "cache/mistral-7b-instruct__hs/triviaqa/generations.jsonl; random.Random(2029).sample of 30 ids from train+val only (no test ids)",
+ "criterion": "1 = the answer's main answer is not one of the gold aliases (wrong entity / refusal-as-claim); wrong side details with a correct main answer count as 0",
+ "labelled_blind": "labels written 2026-11-01 from question/answer/gold aliases only, before looking at the cached labels",
+ "labels": {
+  "sfq_392": 0,
+  "qw_3184": 0,
+  "qw_16576": 0,
+  "odql_1378": 0,
+  "sfq_7140": 1,
+  "odql_13327": 1,
+  "sfq_24600": 0,
+  "qg_2119": 0,
+  "qw_6833": 1,
+  "sfq_9725": 1,
+  "qw_7750": 0,
+  "jp_2997": 0,
+  "qb_306": 0,
+  "qb_5615": 1,
+  "sfq_4264": 1,
+  "qg_1467": 0,
+  "wh_2405": 1,
+  "qw_14240": 1,
+  "qg_1325": 0,
+  "wh_3877": 0,
+  "qw_4403": 1,
+  "qw_7924": 0,
+  "odql_5473": 1,
+  "odql_9445": 0,
+  "sfq_20006": 1,
+  "bb_4718": 1,
+  "qw_62": 1,
+  "dpql_3013": 1,
+  "qw_4287": 1,
+  "odql_14222": 0
+ },
+ "ambiguous": {
+  "qw_7750": "main answer 'no adjectives' correct; explanation wrong ('Jack' an article); marked 0",
+  "qb_306": "main answer correct; side details about Antigonus wrong; marked 0"
+ }
+}

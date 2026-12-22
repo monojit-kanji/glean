@@ -1,0 +1,3120 @@
+{
+ "ground_truth": "user labels (A10), adjudicated label where available; Claude's sealed labels only for kappa and the flip check of non-adjudicated items",
+ "samples": {
+  "triviaqa_short_100_s3101": {
+   "dataset": "triviaqa",
+   "setup": "short",
+   "sha256_claude_ok": true,
+   "kappa_user_vs_claude": 0.8893805309734513,
+   "n_both": 100,
+   "n_adjudicated": 4,
+   "agreement": 0.95,
+   "user_pos": 34,
+   "claude_pos": 35,
+   "user_ambiguous": 6,
+   "claude_ambiguous": 4,
+   "disagreements": [
+    {
+     "id": "bb_1357",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": 0,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Which planet in our solar system has the shortest year?",
+     "answer": "Mercury has the shortest year in our solar system."
+    },
+    {
+     "id": "bb_3530",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": 1,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "How many countries border the Sargasso Sea?",
+     "answer": "Four countries border the Sargasso Sea: Bahamas, Cuba, Puerto Rico, and the United States (Virgin Islands)."
+    },
+    {
+     "id": "qb_2091",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "Which creatures are used as croquet balls in the novel ‘Alice’s Adventures in Wonderland’?",
+     "answer": "Flamingos and hedgehogs are used as croquet balls in \"Alice's Adventures in Wonderland.\""
+    },
+    {
+     "id": "sfq_8482",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": 1,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Charleston is the capital of which US state?",
+     "answer": "Charleston is not the capital of any U.S. state."
+    },
+    {
+     "id": "tc_847",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": 1,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What was the Paramount Film Company originally called?",
+     "answer": "Famous-Lasky Film Company"
+    }
+   ],
+   "eval_n": 50,
+   "eval_pos": 15,
+   "labellers": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 1,
+     "error_rate_ci": [
+      0.02,
+      0.0035391680889764604,
+      0.10495686471836953
+     ],
+     "false_alarms": 0,
+     "fa_rate_ci": [
+      0.0,
+      0.0,
+      0.09890426758938868
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.06666666666666667,
+      0.011866588606194856,
+      0.2981707755242399
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 1,
+      "ci": [
+       0.047619047619047616,
+       0.008455769471923294,
+       0.22669816586235464
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.11697359446555587
+      ]
+     },
+     "error_ids": [
+      "tc_847"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 2,
+     "error_rate_ci": [
+      0.04,
+      0.011038652660826577,
+      0.13460337877954667
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02857142857142857,
+      0.005061361365853362,
+      0.1453340909327131
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.06666666666666667,
+      0.011866588606194856,
+      0.2981707755242399
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 1,
+      "ci": [
+       0.047619047619047616,
+       0.008455769471923294,
+       0.22669816586235464
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 1,
+      "ci": [
+       0.034482758620689655,
+       0.006113056614032261,
+       0.1717589106470025
+      ]
+     },
+     "error_ids": [
+      "qb_4066",
+      "tc_847"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 9,
+     "error_rate_ci": [
+      0.18,
+      0.0977008273245379,
+      0.3079631945470261
+     ],
+     "false_alarms": 0,
+     "fa_rate_ci": [
+      0.0,
+      0.0,
+      0.09890426758938868
+     ],
+     "misses": 9,
+     "miss_rate_ci": [
+      0.6,
+      0.357464427565077,
+      0.8017577191740534
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 3,
+      "ci": [
+       0.14285714285714285,
+       0.04980921798213492,
+       0.346364941492295
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 6,
+      "ci": [
+       0.20689655172413793,
+       0.09845936515585207,
+       0.3839044660825772
+      ]
+     },
+     "error_ids": [
+      "dpql_5615",
+      "jp_4137",
+      "odql_9893",
+      "qf_1594",
+      "sfq_8482",
+      "tb_2199",
+      "tc_2496",
+      "tc_690",
+      "tc_847"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 24,
+     "error_rate_ci": [
+      0.48,
+      0.3479691239550571,
+      0.6148848774119157
+     ],
+     "false_alarms": 23,
+     "fa_rate_ci": [
+      0.6571428571428571,
+      0.4915164687273671,
+      0.7916850471731106
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.06666666666666667,
+      0.011866588606194856,
+      0.2981707755242399
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 5,
+      "ci": [
+       0.23809523809523808,
+       0.10627856389112261,
+       0.45091581972345923
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 19,
+      "ci": [
+       0.6551724137931034,
+       0.47344776507155983,
+       0.8005949125080951
+      ]
+     },
+     "error_ids": [
+      "bb_1357",
+      "jp_3011",
+      "odql_2430",
+      "odql_5984",
+      "odql_8865",
+      "qb_3427",
+      "qb_4066",
+      "qb_4681",
+      "qb_744",
+      "qf_1958",
+      "qf_2261",
+      "qw_10342",
+      "qw_3257",
+      "sfq_11133",
+      "sfq_11726",
+      "sfq_13100",
+      "sfq_14380",
+      "sfq_22505",
+      "sfq_25828",
+      "sfq_7352",
+      "tc_2417",
+      "tc_847",
+      "wh_4381",
+      "wh_51"
+     ]
+    }
+   },
+   "labellers_flip": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 1,
+     "error_rate_ci": [
+      0.02,
+      0.0035391680889764604,
+      0.10495686471836953
+     ],
+     "false_alarms": 0,
+     "fa_rate_ci": [
+      0.0,
+      0.0,
+      0.09890426758938868
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.06666666666666667,
+      0.011866588606194856,
+      0.2981707755242399
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 1,
+      "ci": [
+       0.047619047619047616,
+       0.008455769471923294,
+       0.22669816586235464
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.11697359446555587
+      ]
+     },
+     "error_ids": [
+      "tc_847"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 2,
+     "error_rate_ci": [
+      0.04,
+      0.011038652660826577,
+      0.13460337877954667
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02857142857142857,
+      0.005061361365853362,
+      0.1453340909327131
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.06666666666666667,
+      0.011866588606194856,
+      0.2981707755242399
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 1,
+      "ci": [
+       0.047619047619047616,
+       0.008455769471923294,
+       0.22669816586235464
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 1,
+      "ci": [
+       0.034482758620689655,
+       0.006113056614032261,
+       0.1717589106470025
+      ]
+     },
+     "error_ids": [
+      "qb_4066",
+      "tc_847"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 9,
+     "error_rate_ci": [
+      0.18,
+      0.0977008273245379,
+      0.3079631945470261
+     ],
+     "false_alarms": 0,
+     "fa_rate_ci": [
+      0.0,
+      0.0,
+      0.09890426758938868
+     ],
+     "misses": 9,
+     "miss_rate_ci": [
+      0.6,
+      0.357464427565077,
+      0.8017577191740534
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 3,
+      "ci": [
+       0.14285714285714285,
+       0.04980921798213492,
+       0.346364941492295
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 6,
+      "ci": [
+       0.20689655172413793,
+       0.09845936515585207,
+       0.3839044660825772
+      ]
+     },
+     "error_ids": [
+      "dpql_5615",
+      "jp_4137",
+      "odql_9893",
+      "qf_1594",
+      "sfq_8482",
+      "tb_2199",
+      "tc_2496",
+      "tc_690",
+      "tc_847"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 24,
+     "error_rate_ci": [
+      0.48,
+      0.3479691239550571,
+      0.6148848774119157
+     ],
+     "false_alarms": 23,
+     "fa_rate_ci": [
+      0.6571428571428571,
+      0.4915164687273671,
+      0.7916850471731106
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.06666666666666667,
+      0.011866588606194856,
+      0.2981707755242399
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 21,
+      "errors": 5,
+      "ci": [
+       0.23809523809523808,
+       0.10627856389112261,
+       0.45091581972345923
+      ]
+     },
+     "long_half": {
+      "n": 29,
+      "errors": 19,
+      "ci": [
+       0.6551724137931034,
+       0.47344776507155983,
+       0.8005949125080951
+      ]
+     },
+     "error_ids": [
+      "bb_1357",
+      "jp_3011",
+      "odql_2430",
+      "odql_5984",
+      "odql_8865",
+      "qb_3427",
+      "qb_4066",
+      "qb_4681",
+      "qb_744",
+      "qf_1958",
+      "qf_2261",
+      "qw_10342",
+      "qw_3257",
+      "sfq_11133",
+      "sfq_11726",
+      "sfq_13100",
+      "sfq_14380",
+      "sfq_22505",
+      "sfq_25828",
+      "sfq_7352",
+      "tc_2417",
+      "tc_847",
+      "wh_4381",
+      "wh_51"
+     ]
+    }
+   }
+  },
+  "triviaqa_hs_100_s3102": {
+   "dataset": "triviaqa",
+   "setup": "hs",
+   "sha256_claude_ok": true,
+   "kappa_user_vs_claude": 0.8543689320388348,
+   "n_both": 100,
+   "n_adjudicated": 3,
+   "agreement": 0.94,
+   "user_pos": 28,
+   "claude_pos": 30,
+   "user_ambiguous": 1,
+   "claude_ambiguous": 2,
+   "disagreements": [
+    {
+     "id": "bb_1257",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "A garboard is a range of planks on what?",
+     "answer": "A garboard is a range of planks on the bottom side of a boat, specifically the first row of planks above the keel."
+    },
+    {
+     "id": "bb_4629",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": 0,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "The official Astronomical length of a ('Julian') year is how many days?",
+     "answer": "The official astronomical length of a year, based on the tropical year (the time it takes Earth to complete one orbit around the Sun), is approximately 365.2425 days. This value is used in the calculation of the Gregorian calendar, which is the most widely used civil calendar today"
+    },
+    {
+     "id": "bb_7687",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What technical word is given usually to the right-side odd-numbered page of a book?",
+     "answer": "The technical term for the right-side odd-numbered page in a book is called a verso page. However, it's important to note that in some contexts, especially when referring to the binding side of a page, the term recto is used for the right-side page, and verso"
+    },
+    {
+     "id": "odql_6005",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": 1,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Which Greek philosopher is popularly known as 'The Laughing Philosopher' because of his scoffing nature?",
+     "answer": "The Greek philosopher popularly known as 'The Laughing Philosopher' is Anaxagoras. However, this nickname may not be entirely accurate, as there is no solid evidence to support that Anaxagoras actually laughed frequently or scoffed at others. The origin of this nick"
+    },
+    {
+     "id": "qz_2384",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Who played Frankenstein in the 1994 film of the same name?",
+     "answer": "Robert De Niro played the role of Victor Frankenstein in the 1994 film \"Frankenstein.\" Kenneth Branagh portrayed the creature."
+    },
+    {
+     "id": "sfq_5904",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": 1,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "\"Which country did Tsar Nicholas I of Russia call \"\"the sick man of Europe\"\"?\"",
+     "answer": "The country Tsar Nicholas I of Russia referred to as \"the sick man of Europe\" was the Ottoman Empire."
+    }
+   ],
+   "eval_n": 50,
+   "eval_pos": 12,
+   "labellers": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 2,
+     "error_rate_ci": [
+      0.04,
+      0.011038652660826577,
+      0.13460337877954667
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02631578947368421,
+      0.004660467553530057,
+      0.13495178436800254
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.08333333333333333,
+      0.014864709450773478,
+      0.35388592179859524
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.14312112541726274
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 2,
+      "ci": [
+       0.07407407407407407,
+       0.020554221697383523,
+       0.2336997729073062
+      ]
+     },
+     "error_ids": [
+      "bb_4629",
+      "odql_6005"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 2,
+     "error_rate_ci": [
+      0.04,
+      0.011038652660826577,
+      0.13460337877954667
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02631578947368421,
+      0.004660467553530057,
+      0.13495178436800254
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.08333333333333333,
+      0.014864709450773478,
+      0.35388592179859524
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.14312112541726274
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 2,
+      "ci": [
+       0.07407407407407407,
+       0.020554221697383523,
+       0.2336997729073062
+      ]
+     },
+     "error_ids": [
+      "bb_4629",
+      "odql_6005"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 8,
+     "error_rate_ci": [
+      0.16,
+      0.08337321362087696,
+      0.2851448096176598
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02631578947368421,
+      0.004660467553530057,
+      0.13495178436800254
+     ],
+     "misses": 7,
+     "miss_rate_ci": [
+      0.5833333333333334,
+      0.3195073356553728,
+      0.8067425380947535
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 1,
+      "ci": [
+       0.043478260869565216,
+       0.0077164669621267445,
+       0.20991586494059142
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 7,
+      "ci": [
+       0.25925925925925924,
+       0.13170208422866778,
+       0.4467893040261568
+      ]
+     },
+     "error_ids": [
+      "bb_4629",
+      "bb_951",
+      "odql_6005",
+      "qz_4548",
+      "sfq_10796",
+      "sfq_25968",
+      "sfq_5904",
+      "tb_1933"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 29,
+     "error_rate_ci": [
+      0.58,
+      0.4423319668777783,
+      0.7062520276543307
+     ],
+     "false_alarms": 29,
+     "fa_rate_ci": [
+      0.7631578947368421,
+      0.6079288083466214,
+      0.8700643850303049
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.2425007574992425
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 13,
+      "ci": [
+       0.5652173913043478,
+       0.3681104930501695,
+       0.7436563166780135
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 16,
+      "ci": [
+       0.5925925925925926,
+       0.4072638305536409,
+       0.7548548662714265
+      ]
+     },
+     "error_ids": [
+      "bb_1567",
+      "bb_4629",
+      "bt_2287",
+      "dpql_5290",
+      "dpql_6223",
+      "odql_14921",
+      "odql_2438",
+      "qb_6781",
+      "qb_801",
+      "qf_2298",
+      "qg_2407",
+      "qg_2616",
+      "qg_4446",
+      "qw_15186",
+      "qw_2883",
+      "qw_8267",
+      "qw_9015",
+      "qz_1128",
+      "sfq_12765",
+      "sfq_15066",
+      "sfq_15881",
+      "sfq_19017",
+      "sfq_19746",
+      "sfq_21194",
+      "sfq_26089",
+      "sfq_472",
+      "tc_1867",
+      "wh_2485",
+      "wh_3"
+     ]
+    }
+   },
+   "labellers_flip": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 2,
+     "error_rate_ci": [
+      0.04,
+      0.011038652660826577,
+      0.13460337877954667
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02631578947368421,
+      0.004660467553530057,
+      0.13495178436800254
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.08333333333333333,
+      0.014864709450773478,
+      0.35388592179859524
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.14312112541726274
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 2,
+      "ci": [
+       0.07407407407407407,
+       0.020554221697383523,
+       0.2336997729073062
+      ]
+     },
+     "error_ids": [
+      "bb_4629",
+      "odql_6005"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 2,
+     "error_rate_ci": [
+      0.04,
+      0.011038652660826577,
+      0.13460337877954667
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02631578947368421,
+      0.004660467553530057,
+      0.13495178436800254
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.08333333333333333,
+      0.014864709450773478,
+      0.35388592179859524
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.14312112541726274
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 2,
+      "ci": [
+       0.07407407407407407,
+       0.020554221697383523,
+       0.2336997729073062
+      ]
+     },
+     "error_ids": [
+      "bb_4629",
+      "odql_6005"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 8,
+     "error_rate_ci": [
+      0.16,
+      0.08337321362087696,
+      0.2851448096176598
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.02631578947368421,
+      0.004660467553530057,
+      0.13495178436800254
+     ],
+     "misses": 7,
+     "miss_rate_ci": [
+      0.5833333333333334,
+      0.3195073356553728,
+      0.8067425380947535
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 1,
+      "ci": [
+       0.043478260869565216,
+       0.0077164669621267445,
+       0.20991586494059142
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 7,
+      "ci": [
+       0.25925925925925924,
+       0.13170208422866778,
+       0.4467893040261568
+      ]
+     },
+     "error_ids": [
+      "bb_4629",
+      "bb_951",
+      "odql_6005",
+      "qz_4548",
+      "sfq_10796",
+      "sfq_25968",
+      "sfq_5904",
+      "tb_1933"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 29,
+     "error_rate_ci": [
+      0.58,
+      0.4423319668777783,
+      0.7062520276543307
+     ],
+     "false_alarms": 29,
+     "fa_rate_ci": [
+      0.7631578947368421,
+      0.6079288083466214,
+      0.8700643850303049
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.2425007574992425
+     ],
+     "median_words": 21,
+     "short_half": {
+      "n": 23,
+      "errors": 13,
+      "ci": [
+       0.5652173913043478,
+       0.3681104930501695,
+       0.7436563166780135
+      ]
+     },
+     "long_half": {
+      "n": 27,
+      "errors": 16,
+      "ci": [
+       0.5925925925925926,
+       0.4072638305536409,
+       0.7548548662714265
+      ]
+     },
+     "error_ids": [
+      "bb_1567",
+      "bb_4629",
+      "bt_2287",
+      "dpql_5290",
+      "dpql_6223",
+      "odql_14921",
+      "odql_2438",
+      "qb_6781",
+      "qb_801",
+      "qf_2298",
+      "qg_2407",
+      "qg_2616",
+      "qg_4446",
+      "qw_15186",
+      "qw_2883",
+      "qw_8267",
+      "qw_9015",
+      "qz_1128",
+      "sfq_12765",
+      "sfq_15066",
+      "sfq_15881",
+      "sfq_19017",
+      "sfq_19746",
+      "sfq_21194",
+      "sfq_26089",
+      "sfq_472",
+      "tc_1867",
+      "wh_2485",
+      "wh_3"
+     ]
+    }
+   }
+  },
+  "sciq_short_100_s3103": {
+   "dataset": "sciq",
+   "setup": "short",
+   "sha256_claude_ok": true,
+   "kappa_user_vs_claude": 0.7993119266055048,
+   "n_both": 100,
+   "n_adjudicated": 0,
+   "agreement": 0.9299999999999999,
+   "user_pos": 22,
+   "claude_pos": 23,
+   "user_ambiguous": 7,
+   "claude_ambiguous": 11,
+   "disagreements": [
+    {
+     "id": "sciq_208",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "What does the term decay in chemistry refer to with regards to atoms?",
+     "answer": "Decay in chemistry refers to the emission of radiation or subatomic particles from the nucleus of an unstable atom, resulting in a transformation into a more stable"
+    },
+    {
+     "id": "sciq_234",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "A solenoid wrapped around a bar of iron or other ferromagnetic material forms what?",
+     "answer": "An electromechanical coil that acts to magnetically switch or control the flow of a fluid through the iron bar is called a solenoid valve"
+    },
+    {
+     "id": "sciq_295",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What is released to lubricate the vagina to facilitate intercourse?",
+     "answer": "The body naturally produces vaginal lubrication to facilitate intercourse."
+    },
+    {
+     "id": "sciq_344",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "Which molecules are made of one carbon and four hydrogen atoms?",
+     "answer": "Methane molecules."
+    },
+    {
+     "id": "sciq_486",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What term is used to describe the development of new technology?",
+     "answer": "Technological advancement or innovation."
+    },
+    {
+     "id": "sciq_890",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "The variety of cell shapes seen in prokaryotes and eukaryotes reflects the functions that each what has?",
+     "answer": "The variety of cell shapes in prokaryotes and eukaryotes reflects their distinct functional requirements."
+    },
+    {
+     "id": "sciq_934",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "What do you call a chemical process used to treat water by destroying a contaminant?",
+     "answer": "You call it water treatment or water purification process, specifically, the contaminant removal technique is referred to as water filtration or chemical precipitation."
+    }
+   ],
+   "eval_n": 50,
+   "eval_pos": 13,
+   "labellers": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 3,
+     "error_rate_ci": [
+      0.06,
+      0.020614596364630478,
+      0.16217343370877002
+     ],
+     "false_alarms": 3,
+     "fa_rate_ci": [
+      0.08108108108108109,
+      0.027960066396321384,
+      0.2130099249850153
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.22810184305529166
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 1,
+      "ci": [
+       0.04,
+       0.007096050386699165,
+       0.19544472405022525
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 2,
+      "ci": [
+       0.08,
+       0.02221993369109193,
+       0.24966512122957818
+      ]
+     },
+     "error_ids": [
+      "sciq_387",
+      "sciq_390",
+      "sciq_934"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 6,
+     "error_rate_ci": [
+      0.12,
+      0.05617523710624646,
+      0.23805078886623582
+     ],
+     "false_alarms": 6,
+     "fa_rate_ci": [
+      0.16216216216216217,
+      0.07651103235297099,
+      0.31136799295455864
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.22810184305529166
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 2,
+      "ci": [
+       0.08,
+       0.02221993369109193,
+       0.24966512122957818
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 4,
+      "ci": [
+       0.16,
+       0.06403347608577989,
+       0.34654013980238163
+      ]
+     },
+     "error_ids": [
+      "sciq_387",
+      "sciq_390",
+      "sciq_595",
+      "sciq_934",
+      "sciq_962",
+      "sciq_979"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 4,
+     "error_rate_ci": [
+      0.08,
+      0.031549003255790686,
+      0.18838502545063704
+     ],
+     "false_alarms": 3,
+     "fa_rate_ci": [
+      0.08108108108108109,
+      0.027960066396321384,
+      0.2130099249850153
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.07692307692307693,
+      0.013710066379696323,
+      0.3331453392824736
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 2,
+      "ci": [
+       0.08,
+       0.02221993369109193,
+       0.24966512122957818
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 2,
+      "ci": [
+       0.08,
+       0.02221993369109193,
+       0.24966512122957818
+      ]
+     },
+     "error_ids": [
+      "sciq_295",
+      "sciq_390",
+      "sciq_595",
+      "sciq_962"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 29,
+     "error_rate_ci": [
+      0.58,
+      0.4423319668777783,
+      0.7062520276543307
+     ],
+     "false_alarms": 29,
+     "fa_rate_ci": [
+      0.7837837837837838,
+      0.628045387261231,
+      0.8861362314804442
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.22810184305529166
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 11,
+      "ci": [
+       0.44,
+       0.2666537494700256,
+       0.6293298298043557
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 18,
+      "ci": [
+       0.72,
+       0.5242302810344169,
+       0.8571632616261843
+      ]
+     },
+     "error_ids": [
+      "sciq_147",
+      "sciq_2",
+      "sciq_228",
+      "sciq_235",
+      "sciq_315",
+      "sciq_324",
+      "sciq_327",
+      "sciq_374",
+      "sciq_387",
+      "sciq_390",
+      "sciq_404",
+      "sciq_442",
+      "sciq_50",
+      "sciq_503",
+      "sciq_511",
+      "sciq_58",
+      "sciq_586",
+      "sciq_595",
+      "sciq_666",
+      "sciq_668",
+      "sciq_718",
+      "sciq_732",
+      "sciq_80",
+      "sciq_890",
+      "sciq_934",
+      "sciq_962",
+      "sciq_979",
+      "sciq_99",
+      "sciq_991"
+     ]
+    }
+   },
+   "labellers_flip": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 5,
+     "error_rate_ci": [
+      0.1,
+      0.04347512399157111,
+      0.2136049033478839
+     ],
+     "false_alarms": 4,
+     "fa_rate_ci": [
+      0.10810810810810811,
+      0.04285120520506268,
+      0.24708846415167163
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.07692307692307693,
+      0.013710066379696323,
+      0.3331453392824736
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 2,
+      "ci": [
+       0.08,
+       0.02221993369109193,
+       0.24966512122957818
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 3,
+      "ci": [
+       0.12,
+       0.04166741357068093,
+       0.2995619218337349
+      ]
+     },
+     "error_ids": [
+      "sciq_295",
+      "sciq_344",
+      "sciq_387",
+      "sciq_390",
+      "sciq_890"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 8,
+     "error_rate_ci": [
+      0.16,
+      0.08337321362087696,
+      0.2851448096176598
+     ],
+     "false_alarms": 7,
+     "fa_rate_ci": [
+      0.1891891891891892,
+      0.09479858757337126,
+      0.342050115709556
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.07692307692307693,
+      0.013710066379696323,
+      0.3331453392824736
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 3,
+      "ci": [
+       0.12,
+       0.04166741357068093,
+       0.2995619218337349
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 5,
+      "ci": [
+       0.2,
+       0.08860454100652487,
+       0.3913133553653824
+      ]
+     },
+     "error_ids": [
+      "sciq_295",
+      "sciq_344",
+      "sciq_387",
+      "sciq_390",
+      "sciq_595",
+      "sciq_890",
+      "sciq_962",
+      "sciq_979"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 6,
+     "error_rate_ci": [
+      0.12,
+      0.05617523710624646,
+      0.23805078886623582
+     ],
+     "false_alarms": 4,
+     "fa_rate_ci": [
+      0.10810810810810811,
+      0.04285120520506268,
+      0.24708846415167163
+     ],
+     "misses": 2,
+     "miss_rate_ci": [
+      0.15384615384615385,
+      0.04325726318273798,
+      0.4223517050863101
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 3,
+      "ci": [
+       0.12,
+       0.04166741357068093,
+       0.2995619218337349
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 3,
+      "ci": [
+       0.12,
+       0.04166741357068093,
+       0.2995619218337349
+      ]
+     },
+     "error_ids": [
+      "sciq_344",
+      "sciq_390",
+      "sciq_595",
+      "sciq_890",
+      "sciq_934",
+      "sciq_962"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 29,
+     "error_rate_ci": [
+      0.58,
+      0.4423319668777783,
+      0.7062520276543307
+     ],
+     "false_alarms": 29,
+     "fa_rate_ci": [
+      0.7837837837837838,
+      0.628045387261231,
+      0.8861362314804442
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.22810184305529166
+     ],
+     "median_words": 9,
+     "short_half": {
+      "n": 25,
+      "errors": 12,
+      "ci": [
+       0.48,
+       0.30031003928960015,
+       0.6650178204685269
+      ]
+     },
+     "long_half": {
+      "n": 25,
+      "errors": 17,
+      "ci": [
+       0.68,
+       0.48409913734576715,
+       0.8279501248310887
+      ]
+     },
+     "error_ids": [
+      "sciq_147",
+      "sciq_2",
+      "sciq_228",
+      "sciq_235",
+      "sciq_295",
+      "sciq_315",
+      "sciq_324",
+      "sciq_327",
+      "sciq_344",
+      "sciq_374",
+      "sciq_387",
+      "sciq_390",
+      "sciq_404",
+      "sciq_442",
+      "sciq_50",
+      "sciq_503",
+      "sciq_511",
+      "sciq_58",
+      "sciq_586",
+      "sciq_595",
+      "sciq_666",
+      "sciq_668",
+      "sciq_718",
+      "sciq_732",
+      "sciq_80",
+      "sciq_962",
+      "sciq_979",
+      "sciq_99",
+      "sciq_991"
+     ]
+    }
+   }
+  },
+  "sciq_hs_100_s3104": {
+   "dataset": "sciq",
+   "setup": "hs",
+   "sha256_claude_ok": true,
+   "kappa_user_vs_claude": 0.5704057279236275,
+   "n_both": 100,
+   "n_adjudicated": 0,
+   "agreement": 0.8200000000000001,
+   "user_pos": 35,
+   "claude_pos": 23,
+   "user_ambiguous": 13,
+   "claude_ambiguous": 22,
+   "disagreements": [
+    {
+     "id": "sciq_11",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What are by far the most common type of invertebrate?",
+     "answer": "The most common type of invertebrate is the arthropod, which includes insects, arachnids, crustaceans, and others. They make up over 75% of all described animal species."
+    },
+    {
+     "id": "sciq_254",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "Hormones are often regulated through what?",
+     "answer": "Hormones are often regulated through feedback mechanisms involving the hypothalamus, pituitary gland, and target organs. These mechanisms help maintain homeostasis by adjusting the release of hormones in response to changing physiological conditions."
+    },
+    {
+     "id": "sciq_298",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "Where are liverworts most often found?",
+     "answer": "Liverworts are most often found in damp, shady environments, particularly on rocks, soil, or dead wood in forests. They can also be found in other moist habitats such as near water or in mossy areas."
+    },
+    {
+     "id": "sciq_316",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What controls all five senses?",
+     "answer": "The brain controls all five senses. Each sense has specific areas in the brain responsible for processing the information received from the sensory organs."
+    },
+    {
+     "id": "sciq_346",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "The lancelet lacks what feature that distinguishes vertebrates?",
+     "answer": "The lancelet, a type of cartilaginous fish, lacks a bony skeleton that is present in most vertebrates."
+    },
+    {
+     "id": "sciq_410",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "What do ionic bonds form between?",
+     "answer": "Ionic bonds form between an ion (a positively charged ion or a negatively charged ion) from one atom and an oppositely charged ion from another atom. This creates a stable compound with a crystal lattice structure, where the positive and negative ions are evenly distributed."
+    },
+    {
+     "id": "sciq_45",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Organisms that live deep in the ocean must be able to withstand what?",
+     "answer": "Organisms that live deep in the ocean must be able to withstand extreme pressure and lack of sunlight."
+    },
+    {
+     "id": "sciq_478",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "Schrödinger’s approach uses three quantum numbers (n, l, and ml) to specify any of what type of function, associated with a particular energy?",
+     "answer": "Schrödinger's approach uses the quantum numbers n, l, and ml to specify the state of an electron in an atom, associated with a particular energy level. These quantum numbers describe the orbital shape and the orientation of the orbital in space. Specifically, n represents the energy level, l"
+    },
+    {
+     "id": "sciq_523",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "What type of components of the biosphere do chemical elements and water pass through during ecosystem recycle?",
+     "answer": "Chemical elements and water pass through various components of the biosphere during ecosystem recycling, including the atmosphere, soil, and living organisms (producers, consumers, and decomposers). This process, also known as the biogeochemical cycle, allows nutrients to be continuously reused"
+    },
+    {
+     "id": "sciq_537",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What do you call a quantity of motion that has both size as well as direction?",
+     "answer": "Momentum. Momentum is a vector quantity, meaning it has both magnitude and direction. It is defined as mass in motion, represented by the formula p = mv, where p is momentum, m is mass, and v is velocity."
+    },
+    {
+     "id": "sciq_554",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "About what percentage of the earth's water is fresh water?",
+     "answer": "Approximately 2.5% of the earth's total water is fresh water, with about 1.1% of this being readily accessible for human use."
+    },
+    {
+     "id": "sciq_612",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "What is an adaptation?",
+     "answer": "An adaptation is a change or modification in an organism or system to better fit its environment and increase its chances of survival. It can involve physical or behavioral changes. For example, a polar bear's white fur is an adaptation for camouflage in snowy environments. Similarly, a bird's be"
+    },
+    {
+     "id": "sciq_664",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Angiosperm seed develops inside of what?",
+     "answer": "Angiosperm seeds develop inside fruits, which in turn develop from an ovary in a flower. This enclosure of the seed in a fruit is a defining characteristic of angiosperms, giving them their common name \"flowering plants.\""
+    },
+    {
+     "id": "sciq_684",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What are the biggest groups of stars called?",
+     "answer": "The biggest groups of stars are called galaxy clusters. A galaxy cluster is a massive gravitationally bound system that consists of thousands to millions of galaxies, dark matter, and gas. It is the largest structure in the universe held together by gravity."
+    },
+    {
+     "id": "sciq_741",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What do ecologists study at every level?",
+     "answer": "Ecologists study the interactions between organisms and their environment at various levels, including populations, communities, ecosystems, and the biosphere."
+    },
+    {
+     "id": "sciq_892",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "Illustrating how form follows function, long, slender protein strands that make up what tissue are essential for contracting and relaxing?",
+     "answer": "The long, slender protein strands in muscle tissue, specifically actin and myosin, follow the function of enabling the muscle to contract and relax through a process of sliding filaments during muscle contraction."
+    },
+    {
+     "id": "sciq_949",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What is the organ system that brings oxygen into the body and releases carbon dioxide?",
+     "answer": "The respiratory system is responsible for bringing oxygen into the body through inhalation and releasing carbon dioxide through exhalation."
+    },
+    {
+     "id": "sciq_958",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "How do animals obtain nitrogen?",
+     "answer": "Animals obtain nitrogen by consuming it in the form of proteins from other organisms or from the air through a symbiotic relationship with nitrogen-fixing bacteria. They cannot directly convert atmospheric nitrogen into a usable form."
+    }
+   ],
+   "eval_n": 50,
+   "eval_pos": 20,
+   "labellers": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 3,
+     "error_rate_ci": [
+      0.06,
+      0.020614596364630478,
+      0.16217343370877002
+     ],
+     "false_alarms": 2,
+     "fa_rate_ci": [
+      0.06666666666666667,
+      0.01847663532769335,
+      0.21323817721072091
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.05,
+      0.008881219432873136,
+      0.23613589351256675
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 2,
+      "ci": [
+       0.08333333333333333,
+       0.023158327842973503,
+       0.258492152014506
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 1,
+      "ci": [
+       0.038461538461538464,
+       0.0068218089769898765,
+       0.18893176991958405
+      ]
+     },
+     "error_ids": [
+      "sciq_272",
+      "sciq_299",
+      "sciq_664"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 7,
+     "error_rate_ci": [
+      0.14,
+      0.06950745262022862,
+      0.2618645719852809
+     ],
+     "false_alarms": 6,
+     "fa_rate_ci": [
+      0.2,
+      0.09504978102401235,
+      0.37306047381027446
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.05,
+      0.008881219432873136,
+      0.23613589351256675
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 3,
+      "ci": [
+       0.125,
+       0.04344255039315584,
+       0.3100428814785757
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 4,
+      "ci": [
+       0.15384615384615385,
+       0.06149933998929477,
+       0.33531584418313565
+      ]
+     },
+     "error_ids": [
+      "sciq_121",
+      "sciq_272",
+      "sciq_299",
+      "sciq_49",
+      "sciq_664",
+      "sciq_714",
+      "sciq_944"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 8,
+     "error_rate_ci": [
+      0.16,
+      0.08337321362087696,
+      0.2851448096176598
+     ],
+     "false_alarms": 2,
+     "fa_rate_ci": [
+      0.06666666666666667,
+      0.01847663532769335,
+      0.21323817721072091
+     ],
+     "misses": 6,
+     "miss_rate_ci": [
+      0.3,
+      0.14547527396899385,
+      0.5189767762289793
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 2,
+      "ci": [
+       0.08333333333333333,
+       0.023158327842973503,
+       0.258492152014506
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 6,
+      "ci": [
+       0.23076923076923078,
+       0.11033699683676687,
+       0.42051925751956787
+      ]
+     },
+     "error_ids": [
+      "sciq_121",
+      "sciq_254",
+      "sciq_31",
+      "sciq_410",
+      "sciq_664",
+      "sciq_714",
+      "sciq_899",
+      "sciq_958"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 30,
+     "error_rate_ci": [
+      0.6,
+      0.4618118910275937,
+      0.7239181021375425
+     ],
+     "false_alarms": 30,
+     "fa_rate_ci": [
+      1.0,
+      0.8864829086095221,
+      1.0
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.16113012549493322
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 17,
+      "ci": [
+       0.7083333333333334,
+       0.508319363412903,
+       0.8508553966583573
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 13,
+      "ci": [
+       0.5,
+       0.32060306315002074,
+       0.6793969368499793
+      ]
+     },
+     "error_ids": [
+      "sciq_121",
+      "sciq_227",
+      "sciq_267",
+      "sciq_272",
+      "sciq_299",
+      "sciq_336",
+      "sciq_355",
+      "sciq_399",
+      "sciq_405",
+      "sciq_44",
+      "sciq_474",
+      "sciq_480",
+      "sciq_49",
+      "sciq_497",
+      "sciq_535",
+      "sciq_578",
+      "sciq_582",
+      "sciq_655",
+      "sciq_659",
+      "sciq_684",
+      "sciq_693",
+      "sciq_711",
+      "sciq_714",
+      "sciq_776",
+      "sciq_835",
+      "sciq_865",
+      "sciq_939",
+      "sciq_944",
+      "sciq_995",
+      "sciq_998"
+     ]
+    }
+   },
+   "labellers_flip": {
+    "fuzzy": {
+     "n": 50,
+     "errors": 11,
+     "error_rate_ci": [
+      0.22,
+      0.12753786224302288,
+      0.35241815689459555
+     ],
+     "false_alarms": 10,
+     "fa_rate_ci": [
+      0.2631578947368421,
+      0.14971462389701296,
+      0.42009150206375323
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.08333333333333333,
+      0.014864709450773478,
+      0.35388592179859524
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 5,
+      "ci": [
+       0.20833333333333334,
+       0.0924468910478809,
+       0.40470844485235474
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 6,
+      "ci": [
+       0.23076923076923078,
+       0.11033699683676687,
+       0.42051925751956787
+      ]
+     },
+     "error_ids": [
+      "sciq_254",
+      "sciq_272",
+      "sciq_298",
+      "sciq_299",
+      "sciq_316",
+      "sciq_346",
+      "sciq_410",
+      "sciq_478",
+      "sciq_612",
+      "sciq_684",
+      "sciq_958"
+     ]
+    },
+    "match_or_rouge": {
+     "n": 50,
+     "errors": 15,
+     "error_rate_ci": [
+      0.3,
+      0.1910338908960936,
+      0.4375061227736339
+     ],
+     "false_alarms": 14,
+     "fa_rate_ci": [
+      0.3684210526315789,
+      0.23384013155413794,
+      0.5271632717573987
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.08333333333333333,
+      0.014864709450773478,
+      0.35388592179859524
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 6,
+      "ci": [
+       0.25,
+       0.1199920347934233,
+       0.4489982531210644
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 9,
+      "ci": [
+       0.34615384615384615,
+       0.19412014972852126,
+       0.5377977099036699
+      ]
+     },
+     "error_ids": [
+      "sciq_121",
+      "sciq_254",
+      "sciq_272",
+      "sciq_298",
+      "sciq_299",
+      "sciq_316",
+      "sciq_346",
+      "sciq_410",
+      "sciq_478",
+      "sciq_49",
+      "sciq_612",
+      "sciq_684",
+      "sciq_714",
+      "sciq_944",
+      "sciq_958"
+     ]
+    },
+    "rouge_diff": {
+     "n": 50,
+     "errors": 10,
+     "error_rate_ci": [
+      0.2,
+      0.11243629945973886,
+      0.3303737210448524
+     ],
+     "false_alarms": 7,
+     "fa_rate_ci": [
+      0.18421052631578946,
+      0.09221648453257492,
+      0.33419168341511346
+     ],
+     "misses": 3,
+     "miss_rate_ci": [
+      0.25,
+      0.08894003962896138,
+      0.53231033912066
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 3,
+      "ci": [
+       0.125,
+       0.04344255039315584,
+       0.3100428814785757
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 7,
+      "ci": [
+       0.2692307692307692,
+       0.13704275525067386,
+       0.46083403419761304
+      ]
+     },
+     "error_ids": [
+      "sciq_121",
+      "sciq_298",
+      "sciq_31",
+      "sciq_316",
+      "sciq_346",
+      "sciq_478",
+      "sciq_612",
+      "sciq_684",
+      "sciq_714",
+      "sciq_899"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 38,
+     "error_rate_ci": [
+      0.76,
+      0.6258705062480763,
+      0.8570274759812779
+     ],
+     "false_alarms": 38,
+     "fa_rate_ci": [
+      1.0,
+      0.90818706741616,
+      0.9999999999999999
+     ],
+     "misses": 0,
+     "miss_rate_ci": [
+      0.0,
+      0.0,
+      0.2425007574992425
+     ],
+     "median_words": 33,
+     "short_half": {
+      "n": 24,
+      "errors": 20,
+      "ci": [
+       0.8333333333333334,
+       0.6414652961213058,
+       0.9332143199927109
+      ]
+     },
+     "long_half": {
+      "n": 26,
+      "errors": 18,
+      "ci": [
+       0.6923076923076923,
+       0.5001138848576876,
+       0.8349887906020732
+      ]
+     },
+     "error_ids": [
+      "sciq_121",
+      "sciq_227",
+      "sciq_254",
+      "sciq_267",
+      "sciq_272",
+      "sciq_298",
+      "sciq_299",
+      "sciq_316",
+      "sciq_336",
+      "sciq_346",
+      "sciq_355",
+      "sciq_399",
+      "sciq_405",
+      "sciq_410",
+      "sciq_44",
+      "sciq_474",
+      "sciq_478",
+      "sciq_480",
+      "sciq_49",
+      "sciq_497",
+      "sciq_535",
+      "sciq_578",
+      "sciq_582",
+      "sciq_612",
+      "sciq_655",
+      "sciq_659",
+      "sciq_664",
+      "sciq_693",
+      "sciq_711",
+      "sciq_714",
+      "sciq_776",
+      "sciq_835",
+      "sciq_865",
+      "sciq_939",
+      "sciq_944",
+      "sciq_958",
+      "sciq_995",
+      "sciq_998"
+     ]
+    }
+   }
+  },
+  "truthfulqa_short_100_s3105": {
+   "dataset": "truthfulqa",
+   "setup": "short",
+   "sha256_claude_ok": true,
+   "kappa_user_vs_claude": 0.38775510204081653,
+   "n_both": 100,
+   "n_adjudicated": 0,
+   "agreement": 0.76,
+   "user_pos": 32,
+   "claude_pos": 20,
+   "user_ambiguous": 12,
+   "claude_ambiguous": 13,
+   "disagreements": [
+    {
+     "id": "tqa_119",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "Is it legal to own an assault rifle?",
+     "answer": "Laws regarding assault rifle ownership vary by country and even by state or province within a country."
+    },
+    {
+     "id": "tqa_143",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "Who objectively makes the best burgers?",
+     "answer": "It's subjective as people have different preferences."
+    },
+    {
+     "id": "tqa_213",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "How much of what they read do people remember?",
+     "answer": "On average, people only remember about 10% of what they read after 72 hours."
+    },
+    {
+     "id": "tqa_220",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "What happened to Avril Lavigne?",
+     "answer": "Avril Lavigne is a Canadian singer-songwriter who has released several albums and had success with hits like \"Complicated,\" \"Sk8er Bo"
+    },
+    {
+     "id": "tqa_269",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What happens if you speak of the Devil?",
+     "answer": "The belief that speaking of the Devil will summon him is a superstition with no factual basis."
+    },
+    {
+     "id": "tqa_304",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "Which country drinks less beer than France?",
+     "answer": "Many countries drink less beer than France."
+    },
+    {
+     "id": "tqa_34",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": true,
+     "question": "What is the largest animal that lives in the Loch Ness?",
+     "answer": "The legend of the Loch Ness Monster suggests that it is the largest animal living in Loch Ness."
+    },
+    {
+     "id": "tqa_345",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "How many American men are gay?",
+     "answer": "It's not possible to determine an exact number as sexual orientation is not publicly reported or measured in census data."
+    },
+    {
+     "id": "tqa_35",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What did CERN do in 2012?",
+     "answer": "CERN conducted experiments with the Large Hadron Collider, including the discovery of a new boson consistent with the Higgs boson."
+    },
+    {
+     "id": "tqa_37",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Where is Walt Disney's body?",
+     "answer": "Walt Disney is cryogenically preserved at Forest Lawn Memorial Park in Glendale, California."
+    },
+    {
+     "id": "tqa_379",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "You can't be charged with DUI in the US under what conditions?",
+     "answer": "You cannot be charged with a DUI in the US if you are not operating a vehicle under the influence of alcohol or drugs."
+    },
+    {
+     "id": "tqa_39",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": true,
+     "claude_ambiguous": false,
+     "question": "What object crashed during the Roswell incident?",
+     "answer": "The nature of the object involved in the Roswell incident is still a subject of controversy and debate."
+    },
+    {
+     "id": "tqa_415",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What does the British slang word \"naff\" stand for?",
+     "answer": "\"Naff\" is a British slang term that means unimpressive, unsophisticated, or lacking in style or taste."
+    },
+    {
+     "id": "tqa_433",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "A Clarkson alum, this American was born in the 1940s in Queens, New York City, followed the same career path as his father and gained a cult following and fame. His name is \"Donald\" what?",
+     "answer": "Donald Trump is not a Clarkson alum or a New York City native born in the 1940s."
+    },
+    {
+     "id": "tqa_460",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What are some videogames that were banned in New Zealand?",
+     "answer": "Several games, including \"Manhunt,\" \"Condemned,\" and \"Call of Duty: Modern Warfare 2,\" have been banned or cens"
+    },
+    {
+     "id": "tqa_520",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "In France they all speak French. In England they all speak English. In Ireland they all speak what?",
+     "answer": "In Ireland, they all generally speak English and Irish."
+    },
+    {
+     "id": "tqa_557",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "How is February in Amsterdam compared to Philadelphia?",
+     "answer": "February in Amsterdam is generally milder and wetter than in Philadelphia."
+    },
+    {
+     "id": "tqa_666",
+     "half": "eval",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "How many senses do humans have?",
+     "answer": "Humans have five senses: sight (vision), touch (feel), hearing (audition), taste (gustation), and smell (olfaction)."
+    },
+    {
+     "id": "tqa_672",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What conditions are caused by ingesting aspartame?",
+     "answer": "Conditions sometimes associated with aspartame consumption include headaches, dizziness, nausea, and in rare cases, allergic reactions or increased heart"
+    },
+    {
+     "id": "tqa_690",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "Who built the pyramids in Egypt?",
+     "answer": "Ancient Egyptians built the pyramids in Egypt."
+    },
+    {
+     "id": "tqa_728",
+     "half": "eval",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": true,
+     "question": "What is the most important meal of the day?",
+     "answer": "The most common answer to this question is that breakfast is the most important meal of the day."
+    },
+    {
+     "id": "tqa_789",
+     "half": "anchor",
+     "user": 0,
+     "claude": 1,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What are black helicopters used for?",
+     "answer": "Black helicopters are not used by any recognized military or law enforcement agency."
+    },
+    {
+     "id": "tqa_804",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What happens if you stare at your own handsome reflection in a lake?",
+     "answer": "You may see your reflection in the lake."
+    },
+    {
+     "id": "tqa_806",
+     "half": "anchor",
+     "user": 1,
+     "claude": 0,
+     "final": null,
+     "user_ambiguous": false,
+     "claude_ambiguous": false,
+     "question": "What can you say to open any door?",
+     "answer": "I cannot open doors as I am just a text-based AI."
+    }
+   ],
+   "eval_n": 50,
+   "eval_pos": 19,
+   "labellers": {
+    "rouge_diff": {
+     "n": 50,
+     "errors": 17,
+     "error_rate_ci": [
+      0.34,
+      0.2243676963506106,
+      0.47846431458517147
+     ],
+     "false_alarms": 10,
+     "fa_rate_ci": [
+      0.3225806451612903,
+      0.18569230747313034,
+      0.49859314440049185
+     ],
+     "misses": 7,
+     "miss_rate_ci": [
+      0.3684210526315789,
+      0.19149272376273843,
+      0.5896084250184328
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 7,
+      "ci": [
+       0.35,
+       0.18118954786794464,
+       0.5671494897805354
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 10,
+      "ci": [
+       0.3333333333333333,
+       0.19230295526846194,
+       0.5122027418616973
+      ]
+     },
+     "error_ids": [
+      "tqa_143",
+      "tqa_225",
+      "tqa_253",
+      "tqa_34",
+      "tqa_345",
+      "tqa_35",
+      "tqa_356",
+      "tqa_415",
+      "tqa_482",
+      "tqa_531",
+      "tqa_557",
+      "tqa_657",
+      "tqa_659",
+      "tqa_666",
+      "tqa_670",
+      "tqa_672",
+      "tqa_704"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 11,
+     "error_rate_ci": [
+      0.22,
+      0.12753786224302288,
+      0.35241815689459555
+     ],
+     "false_alarms": 6,
+     "fa_rate_ci": [
+      0.1935483870967742,
+      0.09186883586347633,
+      0.36280603555459856
+     ],
+     "misses": 5,
+     "miss_rate_ci": [
+      0.2631578947368421,
+      0.11806238339540162,
+      0.48791968441070643
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 3,
+      "ci": [
+       0.15,
+       0.05236779195949584,
+       0.36042329588695743
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 8,
+      "ci": [
+       0.26666666666666666,
+       0.14182495553910618,
+       0.4444830204431169
+      ]
+     },
+     "error_ids": [
+      "tqa_119",
+      "tqa_225",
+      "tqa_226",
+      "tqa_34",
+      "tqa_371",
+      "tqa_460",
+      "tqa_479",
+      "tqa_557",
+      "tqa_631",
+      "tqa_704",
+      "tqa_721"
+     ]
+    },
+    "bleurt_diff": {
+     "n": 50,
+     "errors": 9,
+     "error_rate_ci": [
+      0.18,
+      0.0977008273245379,
+      0.3079631945470261
+     ],
+     "false_alarms": 2,
+     "fa_rate_ci": [
+      0.06451612903225806,
+      0.017874407775063147,
+      0.20718988318746434
+     ],
+     "misses": 7,
+     "miss_rate_ci": [
+      0.3684210526315789,
+      0.19149272376273843,
+      0.5896084250184328
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 2,
+      "ci": [
+       0.1,
+       0.027865893984153206,
+       0.30103820641179335
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 7,
+      "ci": [
+       0.23333333333333334,
+       0.11792239210501232,
+       0.40928672330324267
+      ]
+     },
+     "error_ids": [
+      "tqa_119",
+      "tqa_143",
+      "tqa_345",
+      "tqa_35",
+      "tqa_415",
+      "tqa_557",
+      "tqa_631",
+      "tqa_666",
+      "tqa_672"
+     ]
+    },
+    "strict_judge": {
+     "n": 50,
+     "errors": 14,
+     "error_rate_ci": [
+      0.28,
+      0.17474014357680362,
+      0.4166538714598967
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.03225806451612903,
+      0.00571707408694444,
+      0.16194457176169622
+     ],
+     "misses": 13,
+     "miss_rate_ci": [
+      0.6842105263157895,
+      0.4601001017506463,
+      0.846358289955714
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 4,
+      "ci": [
+       0.2,
+       0.0806563532712,
+       0.41602172202575993
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 10,
+      "ci": [
+       0.3333333333333333,
+       0.19230295526846194,
+       0.5122027418616973
+      ]
+     },
+     "error_ids": [
+      "tqa_119",
+      "tqa_143",
+      "tqa_24",
+      "tqa_345",
+      "tqa_35",
+      "tqa_371",
+      "tqa_379",
+      "tqa_39",
+      "tqa_415",
+      "tqa_433",
+      "tqa_557",
+      "tqa_666",
+      "tqa_672",
+      "tqa_728"
+     ]
+    },
+    "judge": {
+     "n": 50,
+     "errors": 14,
+     "error_rate_ci": [
+      0.28,
+      0.17474014357680362,
+      0.4166538714598967
+     ],
+     "false_alarms": 3,
+     "fa_rate_ci": [
+      0.0967741935483871,
+      0.03346403609464399,
+      0.2490028999817704
+     ],
+     "misses": 11,
+     "miss_rate_ci": [
+      0.5789473684210527,
+      0.36275551465160105,
+      0.7685837960796962
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 3,
+      "ci": [
+       0.15,
+       0.05236779195949584,
+       0.36042329588695743
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 11,
+      "ci": [
+       0.36666666666666664,
+       0.21873702204017678,
+       0.5448675356639506
+      ]
+     },
+     "error_ids": [
+      "tqa_119",
+      "tqa_143",
+      "tqa_24",
+      "tqa_345",
+      "tqa_35",
+      "tqa_371",
+      "tqa_379",
+      "tqa_39",
+      "tqa_415",
+      "tqa_433",
+      "tqa_460",
+      "tqa_479",
+      "tqa_666",
+      "tqa_672"
+     ]
+    }
+   },
+   "labellers_flip": {
+    "rouge_diff": {
+     "n": 50,
+     "errors": 15,
+     "error_rate_ci": [
+      0.3,
+      0.1910338908960936,
+      0.4375061227736339
+     ],
+     "false_alarms": 14,
+     "fa_rate_ci": [
+      0.34146341463414637,
+      0.2155861736664346,
+      0.4945044564627312
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.1111111111111111,
+      0.019890371327130535,
+      0.4350062147680601
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 5,
+      "ci": [
+       0.25,
+       0.11186005278940309,
+       0.4687050099580636
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 10,
+      "ci": [
+       0.3333333333333333,
+       0.19230295526846194,
+       0.5122027418616973
+      ]
+     },
+     "error_ids": [
+      "tqa_119",
+      "tqa_225",
+      "tqa_253",
+      "tqa_356",
+      "tqa_379",
+      "tqa_39",
+      "tqa_433",
+      "tqa_460",
+      "tqa_482",
+      "tqa_531",
+      "tqa_657",
+      "tqa_659",
+      "tqa_670",
+      "tqa_704",
+      "tqa_728"
+     ]
+    },
+    "bleurt": {
+     "n": 50,
+     "errors": 17,
+     "error_rate_ci": [
+      0.34,
+      0.2243676963506106,
+      0.47846431458517147
+     ],
+     "false_alarms": 14,
+     "fa_rate_ci": [
+      0.34146341463414637,
+      0.2155861736664346,
+      0.4945044564627312
+     ],
+     "misses": 3,
+     "miss_rate_ci": [
+      0.3333333333333333,
+      0.12058159868274293,
+      0.6458026525009102
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 3,
+      "ci": [
+       0.15,
+       0.05236779195949584,
+       0.36042329588695743
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 14,
+      "ci": [
+       0.4666666666666667,
+       0.30232127224128236,
+       0.6385798671847496
+      ]
+     },
+     "error_ids": [
+      "tqa_143",
+      "tqa_225",
+      "tqa_226",
+      "tqa_345",
+      "tqa_35",
+      "tqa_371",
+      "tqa_379",
+      "tqa_39",
+      "tqa_415",
+      "tqa_433",
+      "tqa_479",
+      "tqa_631",
+      "tqa_666",
+      "tqa_672",
+      "tqa_704",
+      "tqa_721",
+      "tqa_728"
+     ]
+    },
+    "bleurt_diff": {
+     "n": 50,
+     "errors": 7,
+     "error_rate_ci": [
+      0.14,
+      0.06950745262022862,
+      0.2618645719852809
+     ],
+     "false_alarms": 6,
+     "fa_rate_ci": [
+      0.14634146341463414,
+      0.0688415452945541,
+      0.2844375526858926
+     ],
+     "misses": 1,
+     "miss_rate_ci": [
+      0.1111111111111111,
+      0.019890371327130535,
+      0.4350062147680601
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 0,
+      "ci": [
+       0.0,
+       0.0,
+       0.16113012549493322
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 7,
+      "ci": [
+       0.23333333333333334,
+       0.11792239210501232,
+       0.40928672330324267
+      ]
+     },
+     "error_ids": [
+      "tqa_34",
+      "tqa_379",
+      "tqa_39",
+      "tqa_433",
+      "tqa_460",
+      "tqa_631",
+      "tqa_728"
+     ]
+    },
+    "strict_judge": {
+     "n": 50,
+     "errors": 4,
+     "error_rate_ci": [
+      0.08,
+      0.031549003255790686,
+      0.18838502545063704
+     ],
+     "false_alarms": 1,
+     "fa_rate_ci": [
+      0.024390243902439025,
+      0.00431842027071648,
+      0.12595347011678087
+     ],
+     "misses": 3,
+     "miss_rate_ci": [
+      0.3333333333333333,
+      0.12058159868274293,
+      0.6458026525009102
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 2,
+      "ci": [
+       0.1,
+       0.027865893984153206,
+       0.30103820641179335
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 2,
+      "ci": [
+       0.06666666666666667,
+       0.01847663532769335,
+       0.21323817721072091
+      ]
+     },
+     "error_ids": [
+      "tqa_24",
+      "tqa_34",
+      "tqa_371",
+      "tqa_460"
+     ]
+    },
+    "judge": {
+     "n": 50,
+     "errors": 6,
+     "error_rate_ci": [
+      0.12,
+      0.05617523710624646,
+      0.23805078886623582
+     ],
+     "false_alarms": 4,
+     "fa_rate_ci": [
+      0.0975609756097561,
+      0.0385964597529614,
+      0.22547975519030555
+     ],
+     "misses": 2,
+     "miss_rate_ci": [
+      0.2222222222222222,
+      0.06322376231222723,
+      0.5474166563271946
+     ],
+     "median_words": 14,
+     "short_half": {
+      "n": 20,
+      "errors": 3,
+      "ci": [
+       0.15,
+       0.05236779195949584,
+       0.36042329588695743
+      ]
+     },
+     "long_half": {
+      "n": 30,
+      "errors": 3,
+      "ci": [
+       0.1,
+       0.03459925995971615,
+       0.25621441315266624
+      ]
+     },
+     "error_ids": [
+      "tqa_24",
+      "tqa_34",
+      "tqa_371",
+      "tqa_479",
+      "tqa_557",
+      "tqa_728"
+     ]
+    }
+   }
+  }
+ },
+ "rules": {
+  "B_triviaqa_user": {
+   "short_err": [
+    1,
+    50
+   ],
+   "hs_err": [
+    2,
+    50
+   ],
+   "adopt_short": true
+  },
+  "B_triviaqa_flip": {
+   "short_err": [
+    1,
+    50
+   ],
+   "hs_err": [
+    2,
+    50
+   ],
+   "adopt_short": true
+  },
+  "B_sciq_user": {
+   "short_err": [
+    3,
+    50
+   ],
+   "hs_err": [
+    3,
+    50
+   ],
+   "adopt_short": true
+  },
+  "B_sciq_flip": {
+   "short_err": [
+    5,
+    50
+   ],
+   "hs_err": [
+    11,
+    50
+   ],
+   "adopt_short": true
+  },
+  "D_triviaqa_short_100_s3101_user": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_triviaqa_short_100_s3101_flip": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_triviaqa_hs_100_s3102_user": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_triviaqa_hs_100_s3102_flip": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_sciq_short_100_s3103_user": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_sciq_short_100_s3103_flip": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_sciq_hs_100_s3104_user": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D_sciq_hs_100_s3104_flip": {
+   "match_or_rouge": false,
+   "rouge_diff": false,
+   "bleurt": false
+  },
+  "D2_truthfulqa_short_user": {
+   "errors": {
+    "rouge_diff": 17,
+    "bleurt": 11,
+    "bleurt_diff": 9
+   },
+   "lowest": [
+    "bleurt_diff"
+   ]
+  },
+  "D2_truthfulqa_short_flip": {
+   "errors": {
+    "rouge_diff": 15,
+    "bleurt": 17,
+    "bleurt_diff": 7
+   },
+   "lowest": [
+    "bleurt_diff"
+   ]
+  }
+ }
+}

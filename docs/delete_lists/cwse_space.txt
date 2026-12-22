@@ -1,0 +1,7 @@
+# §25 disk plan (2026-11-24 15:17 IST): /Data4 is a SHARED filesystem at 100% (388 MB - 1 GB free); §25 needs ~18 GB + gate margins.
+# NOT RUN; the user runs it. The same block that docs/delete_lists/mllm5k_space.txt listed as optional, re-checked now (10,000 files
+# present, 42.5 GB): TRAINING features of the finished Mistral A16 TriviaQA data-scaling experiment (cache/mistral-7b-instruct__short_a16).
+# Why safe: read only to train G10k (finished 2026-11-19); evaluation never reads training features; nothing in §20-§25 reads the A16
+# cache; the A16 validation block, every view's pooled/signals files, the G40k checkpoints and all predictions/tables are kept.
+# After this, t10k / t20k_add / t40k_add of A16 are all gone: the A16 G10k/G20k/G40k runs can no longer be retrained from cache.
+xargs -d '\n' rm -f -- < "/Data4/da_25201811/M.Tech Project/TrackLGD/docs/delete_lists/a16_master_t10k_features.txt"

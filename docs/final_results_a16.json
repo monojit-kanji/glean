@@ -1,0 +1,400 @@
+{
+ "rules": "A16 final tables: TriviaQA fresh3 (CPU; reads saved predictions and summaries only, refits nothing).\n\n    python scripts/final_tables_a16.py [out.json]     # default docs/final_results_a16.json; prints the tables\n    python scripts/final_tables_a16.py --selftest-a15  # same code on A15/fresh2: must reproduce docs/final_results_a15.json\n\nRules (docs/final_config_a16.md \u00a74, beat_plan.md \u00a716 A16.4 rule 4 and A16b, fixed before any fresh3 result):\n  * AUROC = mean over the 5 seeds; 95% CI = question bootstrap, 1,000 draws (seed 0), the SAME draws for every seed\n    and every configuration (paired); cross-checked against each scoring job's own point estimate and CI.\n  * F1 = each seed's validation max-F1 threshold (recomputed from the saved validation predictions and asserted to\n    reproduce the scoring job) applied to fresh3; seed mean; CI from the same draws.\n  * \"Beats the paper\" (single primary claim) = the FINAL configuration's AUROC CI lower end > 0.9308; its F1 is\n    reported against 0.8338, descriptively.\n  * \"Beats SAPLMA\" = CI of (final - SAPLMA comparator chosen on validation) above 0.\n  * Data size (G5k/G10k/G20k/G40k, F5k/F10k): descriptive (A16e: 40k reinstated, F40k not trained).\n  * A16b (secondary, descriptive): the final's seed-mean AUROC vs the paper's 0.931, its CI, and the share of the\n    same bootstrap draws above 0.931 (and above 0.9308).\n",
+ "n_test": 1000,
+ "pos_rate": 0.32,
+ "label_accuracy": "fuzzy: 1/50 = 2% [0.4, 10.5] vs user (dev, adjudicated); 2/50 on the first fresh set (D4)",
+ "paper": [
+  0.9308,
+  0.8338
+ ],
+ "final": "G40k",
+ "saplma_comparator": "SP40k",
+ "final_config": "docs/final_config_a16.md",
+ "table": {
+  "G10k": {
+   "auroc": 0.8952895220588235,
+   "auroc_seed_std": 0.0016761478077908132,
+   "auroc_ci95": [
+    0.8728820300604551,
+    0.91592636909459
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8728820300604551,
+    0.91592636909459
+   ],
+   "f1_valthr": 0.7438860515183267,
+   "f1_seed_std": 0.0024843546186201436,
+   "f1_ci95": [
+    0.7115610005699422,
+    0.776446117831362
+   ],
+   "length_controlled_auroc": 0.8815362513792107,
+   "n_val_for_thresholds": 2000
+  },
+  "F10k": {
+   "auroc": 0.8952803308823529,
+   "auroc_seed_std": 0.0012708409409221077,
+   "auroc_ci95": [
+    0.8729871065866726,
+    0.9165186310836887
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8729871065866726,
+    0.9165186310836887
+   ],
+   "f1_valthr": 0.7446039844906595,
+   "f1_seed_std": 0.007897079150300317,
+   "f1_ci95": [
+    0.7106197110157241,
+    0.7776313893725556
+   ],
+   "length_controlled_auroc": 0.881372690836308,
+   "n_val_for_thresholds": 2000
+  },
+  "G40k": {
+   "auroc": 0.9140197610294116,
+   "auroc_seed_std": 0.002038060535735806,
+   "auroc_ci95": [
+    0.8953452149082861,
+    0.9315161586779973
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8953452149082861,
+    0.9315161586779973
+   ],
+   "f1_valthr": 0.7719690958026604,
+   "f1_seed_std": 0.0069763322094792074,
+   "f1_ci95": [
+    0.7415439706301247,
+    0.801408161433524
+   ],
+   "length_controlled_auroc": 0.9046471649322596,
+   "n_val_for_thresholds": 2000
+  },
+  "SP10k": {
+   "auroc": 0.8718244485294118,
+   "auroc_seed_std": 0.0035011711480560496,
+   "auroc_ci95": [
+    0.847845921408451,
+    0.8947885108177253
+   ],
+   "auroc_ci95_scoring_job": [
+    0.847845921408451,
+    0.8947885108177253
+   ],
+   "f1_valthr": 0.7099304955613006,
+   "f1_seed_std": 0.009134760837681203,
+   "f1_ci95": [
+    0.6748835460853879,
+    0.7427114465476896
+   ],
+   "length_controlled_auroc": 0.8554287840877512,
+   "n_val_for_thresholds": 2000
+  },
+  "SP20k": {
+   "auroc": 0.8829319852941178,
+   "auroc_seed_std": 0.0055039171427592945,
+   "auroc_ci95": [
+    0.8597249253097489,
+    0.9048772080083523
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8597249253097489,
+    0.9048772080083523
+   ],
+   "f1_valthr": 0.7278747296277077,
+   "f1_seed_std": 0.006911379080103367,
+   "f1_ci95": [
+    0.6918402606462656,
+    0.760914039981924
+   ],
+   "length_controlled_auroc": 0.8674579735761953,
+   "n_val_for_thresholds": 2000
+  },
+  "SP40k": {
+   "auroc": 0.8871829044117648,
+   "auroc_seed_std": 0.0037886426311532235,
+   "auroc_ci95": [
+    0.8652924599879651,
+    0.9082548060018697
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8652924599879651,
+    0.9082548060018697
+   ],
+   "f1_valthr": 0.7308476462018316,
+   "f1_seed_std": 0.003461531733661249,
+   "f1_ci95": [
+    0.6967551381468827,
+    0.7624137836657124
+   ],
+   "length_controlled_auroc": 0.8742432985723477,
+   "n_val_for_thresholds": 2000
+  },
+  "G5k": {
+   "auroc": 0.8870634191176471,
+   "auroc_seed_std": 0.00682091489150486,
+   "auroc_ci95": [
+    0.8656990207159294,
+    0.9059046423297467
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8656990207159294,
+    0.9059046423297467
+   ],
+   "f1_valthr": 0.7272812348538376,
+   "f1_seed_std": 0.01087379815304047,
+   "f1_ci95": [
+    0.6905295636683627,
+    0.7595578927137872
+   ],
+   "length_controlled_auroc": 0.8718775230295698,
+   "n_val_for_thresholds": 650
+  },
+  "F5k": {
+   "auroc": 0.8853396139705882,
+   "auroc_seed_std": 0.007459028381150887,
+   "auroc_ci95": [
+    0.8636001164487185,
+    0.9049130290398618
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8636001164487185,
+    0.9049130290398618
+   ],
+   "f1_valthr": 0.7339544767847711,
+   "f1_seed_std": 0.00805094566620567,
+   "f1_ci95": [
+    0.6970768456014111,
+    0.7636022869618336
+   ],
+   "length_controlled_auroc": 0.8708466169324588,
+   "n_val_for_thresholds": 650
+  },
+  "SP5k": {
+   "auroc": 0.8686810661764707,
+   "auroc_seed_std": 0.005742300319755339,
+   "auroc_ci95": [
+    0.8450684042776824,
+    0.8899777505086451
+   ],
+   "auroc_ci95_scoring_job": [
+    0.8450684042776824,
+    0.8899777505086451
+   ],
+   "f1_valthr": 0.7164849249137017,
+   "f1_seed_std": 0.011960348210264257,
+   "f1_ci95": [
+    0.6825394047111609,
+    0.7487149895256547
+   ],
+   "length_controlled_auroc": 0.8520878909303475,
+   "n_val_for_thresholds": 650
+  }
+ },
+ "paired": {
+  "G40k - SP40k": {
+   "auroc_diff": 0.026836856617646787,
+   "auroc_ci95": [
+    0.015487880859939067,
+    0.038841411410515676
+   ],
+   "f1_diff": 0.04112144960082875,
+   "f1_ci95": [
+    0.02077065201947872,
+    0.06325373291952527
+   ]
+  },
+  "G40k - G10k": {
+   "auroc_diff": 0.01873023897058812,
+   "auroc_ci95": [
+    0.010043715885122947,
+    0.028670604122144148
+   ],
+   "f1_diff": 0.028083044284333725,
+   "f1_ci95": [
+    0.013906395943243157,
+    0.04379967939618852
+   ]
+  },
+  "G40k - F10k": {
+   "auroc_diff": 0.0187394301470587,
+   "auroc_ci95": [
+    0.009996428173117638,
+    0.02850306100572629
+   ],
+   "f1_diff": 0.027365111312000923,
+   "f1_ci95": [
+    0.012516258197091939,
+    0.0426174752712993
+   ]
+  },
+  "G40k - SP10k": {
+   "auroc_diff": 0.04219531249999986,
+   "auroc_ci95": [
+    0.028186500112265724,
+    0.05799571969336067
+   ],
+   "f1_diff": 0.062038600241359765,
+   "f1_ci95": [
+    0.03945589606179262,
+    0.08638377517694139
+   ]
+  },
+  "G40k - SP20k": {
+   "auroc_diff": 0.031087775735293866,
+   "auroc_ci95": [
+    0.01838447424016805,
+    0.045362699232613796
+   ],
+   "f1_diff": 0.04409436617495266,
+   "f1_ci95": [
+    0.02379810102917814,
+    0.06732392074242861
+   ]
+  },
+  "G40k - G5k": {
+   "auroc_diff": 0.026956341911764548,
+   "auroc_ci95": [
+    0.016490367120354427,
+    0.038544537212422576
+   ],
+   "f1_diff": 0.04468786094882282,
+   "f1_ci95": [
+    0.026418606410822783,
+    0.06528720469938636
+   ]
+  },
+  "G40k - F5k": {
+   "auroc_diff": 0.02868014705882338,
+   "auroc_ci95": [
+    0.018760888942724756,
+    0.04035350794313008
+   ],
+   "f1_diff": 0.03801461901788927,
+   "f1_ci95": [
+    0.01927406042152252,
+    0.05864650475118815
+   ]
+  },
+  "G40k - SP5k": {
+   "auroc_diff": 0.04533869485294095,
+   "auroc_ci95": [
+    0.03060518137597777,
+    0.06090881077301914
+   ],
+   "f1_diff": 0.05548417088895863,
+   "f1_ci95": [
+    0.033102689036380126,
+    0.07860811900169355
+   ]
+  },
+  "G10k - G5k": {
+   "auroc_diff": 0.008226102941176427,
+   "auroc_ci95": [
+    -0.0014968604047023602,
+    0.01897347454515197
+   ],
+   "f1_diff": 0.016604816664489097,
+   "f1_ci95": [
+    -0.0004702216733597107,
+    0.036101998129318504
+   ]
+  },
+  "F10k - F5k": {
+   "auroc_diff": 0.00994071691176468,
+   "auroc_ci95": [
+    -0.00010479720746117692,
+    0.021106037053668193
+   ],
+   "f1_diff": 0.01064950770588835,
+   "f1_ci95": [
+    -0.007589025537494917,
+    0.030608950946249883
+   ]
+  },
+  "F10k - G10k": {
+   "auroc_diff": -9.191176470579876e-06,
+   "auroc_ci95": [
+    -0.0015471352162546913,
+    0.0016719929366057272
+   ],
+   "f1_diff": 0.0007179329723328021,
+   "f1_ci95": [
+    -0.008149211613774836,
+    0.009804729594814498
+   ]
+  },
+  "F5k - G5k": {
+   "auroc_diff": -0.0017238051470588323,
+   "auroc_ci95": [
+    -0.004118749938342001,
+    0.000853587945351788
+   ],
+   "f1_diff": 0.006673241930933549,
+   "f1_ci95": [
+    -0.0015406440425901058,
+    0.015290109646404475
+   ]
+  },
+  "SP40k - SP20k": {
+   "auroc_diff": 0.004250919117647078,
+   "auroc_ci95": [
+    -0.002493338566850067,
+    0.011027553280973088
+   ],
+   "f1_diff": 0.002972916574123907,
+   "f1_ci95": [
+    -0.009952364425941386,
+    0.016613613456891267
+   ]
+  },
+  "SP20k - SP10k": {
+   "auroc_diff": 0.011107536764705994,
+   "auroc_ci95": [
+    0.003020419281024045,
+    0.01881384548563238
+   ],
+   "f1_diff": 0.017944234066407105,
+   "f1_ci95": [
+    0.002518380843682391,
+    0.03353314556151955
+   ]
+  },
+  "SP10k - SP5k": {
+   "auroc_diff": 0.003143382352941093,
+   "auroc_ci95": [
+    -0.007739430156352444,
+    0.013372167544114367
+   ],
+   "f1_diff": -0.0065544293524011366,
+   "f1_ci95": [
+    -0.024936497539600918,
+    0.010970741694353692
+   ]
+  }
+ },
+ "claims": {
+  "beats_paper (primary: G40k AUROC CI low > 0.9308)": false,
+  "G40k F1 vs 0.8338 (descriptive)": {
+   "f1": 0.7719690958026604,
+   "f1_ci95": [
+    0.7415439706301247,
+    0.801408161433524
+   ],
+   "ci_low_above": false
+  },
+  "beats_saplma (G40k - SP40k CI > 0)": true,
+  "A16b (secondary, descriptive)": {
+   "auroc": 0.9140197610294116,
+   "ci95": [
+    0.8953452149082861,
+    0.9315161586779973
+   ],
+   "paper": 0.931,
+   "share_draws_above_0.931": 0.028,
+   "share_draws_above_0.9308": 0.032,
+   "note": "share of bootstrap draws of the seed-mean AUROC; not P(true AUROC > paper)"
+  }
+ }
+}

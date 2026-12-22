@@ -1,0 +1,53 @@
+#!/bin/bash
+# =============================================================================
+# §28.14 (docs/beat_plan.md §28.B, §28.13, §28.14): SVAMP Part B SCORING, ONCE per configuration, post-hoc (number_eq relabelling; test
+# results under the first-number rule were already seen). NEW script. Runs only after the blind check PASSED (48/50; the guard recomputes
+# it) and the number_eq training is done. The saved sealed caches are scored (no generation, no new features), with number_eq labels:
+#   G       src.evaluate --fresh       (run cwse_g_eq / cwse7r_g_eq;           fresh set cwse13b_eq28 / cwse7r_eq28)
+#   probes  src.plus.fresh_linear      (cwse_probes_eq / cwse7r_probes_eq:    SAPLMA, linear_last, linear_mean)
+# Each step goes through `python -m src.plus.svamp28 score` (guard) and is skipped if its output exists (each configuration ONCE).
+#   qsub -v "LLM=13B" run_svamp28_score.pbs                (submitted by scripts/svamp28_score_waiter.sh)
+#   DRY=1 LLM=13B bash run_svamp28_score.pbs               (CPU dry run: guard + fresh cache / labels / UNSEAL state; opens nothing)
+# =============================================================================
+#PBS -N tracklgd_svamp28s
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+
+set -euo pipefail
+LLM="${LLM:?pass LLM (13B or 7B)}"
+DRY="${DRY:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+case "$LLM" in
+  13B) PRESET=llama2-13b-chat; CFG=configs/experiments/cwse13b.yaml; RP=cwse_probes_eq;   RG=cwse_g_eq;   FS=cwse13b_eq28 ;;
+  7B)  PRESET=llama2-7b-chat;  CFG=configs/experiments/cwse7r.yaml;  RP=cwse7r_probes_eq; RG=cwse7r_g_eq; FS=cwse7r_eq28 ;;
+  *) echo "run_svamp28_score.pbs: LLM must be 13B or 7B (got $LLM)" >&2; exit 2 ;;
+esac
+O="outputs/$PRESET/svamp"
+if [ "$DRY" = 1 ]; then
+  W=(python -m src.plus.svamp28 scorecheck "$LLM")
+  echo "DRY RUN (§28.14) LLM=$LLM: guard + fresh cache / labels / UNSEAL state only; nothing is opened or scored"
+else
+  mkdir -p logs
+  exec > "logs/svamp28s_${LLM}_${PBS_JOBID:-local}.out" 2> "logs/svamp28s_${LLM}_${PBS_JOBID:-local}.err"
+  source "$PROJECT_DIR/pbs_gpu_policy.sh"
+  tracklgd_gpu_setup
+  source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+  export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+  export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+  echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): §28.14 scoring LLM=$LLM fresh set $FS CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+  nvidia-smi -L || true
+  echo "access log lines at start: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+  W=(python -m src.plus.svamp28 score "$LLM")
+fi
+B=(--dataset svamp --config "$CFG" --override "llm.preset=$PRESET" labels.set=number_eq "dataset.fresh_set=$FS")
+
+echo "== [score] $(date +%T)"
+if [ "$DRY" = 0 ] && [ -e "$O/$RG/eval/svamp_$FS/summary.json" ]; then echo "$RG: already scored"
+else "${W[@]}" src.evaluate "${B[@]}" "train.run_name=$RG" --fresh; fi
+if [ "$DRY" = 0 ] && [ -e "$O/$RP/plus_probes/$FS/summary_test.json" ]; then echo "$RP: already scored"
+else "${W[@]}" src.plus.fresh_linear "${B[@]}" --spec "$RP/plus_probes:saplma+linear_last+linear_mean"; fi
+[ "$DRY" = 1 ] || echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+echo "finished at $(date)"

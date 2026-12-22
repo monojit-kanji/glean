@@ -1,0 +1,84 @@
+#!/bin/bash
+# =============================================================================
+# TrackLGD: prepare -> generate answers -> extract features -> train -> evaluate
+#
+#   cd "/Data4/da_25201811/M.Tech Project/TrackLGD"
+#   qsub -v DATASET=truthfulqa run_tracklgd.pbs
+#   qsub -v DATASET=triviaqa,LLM=llama3-8b-instruct run_tracklgd.pbs
+#
+# NOTE: no earlier PBS script was found in your home directory, so this file is
+# built from this cluster's settings (queue workq, 32 GB per-job memory cap,
+# conda at /apps/compilers/anaconda3). Merge in any module loads / directives
+# from your own script if it differs.
+# =============================================================================
+#PBS -N tracklgd
+#PBS -q workq
+# ncpus=8: 6 DataLoader workers (each deserialises ~10-25 MB feature files per
+# graph), 1 main training process, 1 spare for logging/IO. More workers would not
+# help: the probe is small and each epoch is ~700 graphs.
+# mem=32gb: the workq maximum. LLM loading peaks at ~15-19 GB host RAM
+# (bf16 weights); probe training needs ~6-10 GB (6 workers x prefetch).
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+# walltime: generation ~10 min + extraction ~15 min + 5 seeds x <=100 epochs
+# (~20-40 min/seed) + eval ~5 min ≈ 4-5 h worst case. 08:00:00 leaves margin;
+# every stage resumes, so if it is killed simply resubmit the same command.
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+# ----------------------------------------------------------------- settings
+DATASET="${DATASET:?pass the dataset, e.g. qsub -v DATASET=truthfulqa run_tracklgd.pbs}"
+LLM="${LLM:-mistral-7b-instruct}"                 # llm_presets in configs/default.yaml
+CONDA_ENV="${CONDA_ENV:-tracklgd}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+EXTRA_OVERRIDES="${EXTRA_OVERRIDES:-}"           # e.g. "train.seeds=[0] train.epochs=5"
+
+cd "$PROJECT_DIR"
+mkdir -p logs
+JOBTAG="${DATASET}_${LLM}_${PBS_JOBID:-local}"
+exec > "logs/${JOBTAG}.out" 2> "logs/${JOBTAG}.err"   # stdout / stderr into logs/
+
+# GPU: one fixed MIG slice for all TrackLGD jobs, one job at a time (pbs_gpu_policy.sh).
+# PBS here only counts ngpus and never assigns a device, so the slice is set by that file only.
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+
+# ----------------------------------------------------------------- environment
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh
+conda activate "$CONDA_ENV"
+
+export HF_HOME="$PROJECT_DIR/hf_cache"
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=":4096:8"
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS=2
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # less fragmentation -> fewer OOMs
+
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date)"
+echo "dataset=$DATASET llm=$LLM env=$CONDA_ENV"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES} (fixed slice, pbs_gpu_policy.sh)"
+nvidia-smi -L || true
+nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
+python -c "import torch; assert torch.cuda.is_available(), 'CUDA not visible'; \
+print('torch', torch.__version__, 'cuda', torch.version.cuda, '|', torch.cuda.get_device_name(0), \
+'| free/total GB: %.1f/%.1f' % tuple(x/1e9 for x in torch.cuda.mem_get_info()))"
+
+OV=(llm.preset="$LLM")
+[ -n "$EXTRA_OVERRIDES" ] && OV+=($EXTRA_OVERRIDES)
+
+# ----------------------------------------------------------------- pipeline
+echo "== [1/5] prepare questions  $(date +%T)"
+python -m src.data.prepare  --dataset "$DATASET" --override "${OV[@]}"
+echo "== [2/5] generate + label   $(date +%T)"
+python -m src.features.generate --dataset "$DATASET" --override "${OV[@]}"
+echo "== [3/5] extract features   $(date +%T)"
+python -m src.features.extract  --dataset "$DATASET" --override "${OV[@]}"
+echo "== [4/5] train (all seeds)  $(date +%T)"
+python -m src.train    --dataset "$DATASET" --override "${OV[@]}"
+echo "== [5/5] evaluate           $(date +%T)"
+python -m src.evaluate --dataset "$DATASET" --override "${OV[@]}"
+echo "finished at $(date)"

@@ -1,0 +1,105 @@
+{
+ "rule": "A15.7 (fixed 2026-11-16): adopt the Qwen judge for TruthfulQA only if it is more accurate than bleurt_diff.\n\n    python scripts/score_judge_a15.py           # writes docs/judge_a15.json and prints the decision\n\nGround truth: the user's labels of docs/manual_labels/truthfulqa_short_100_s3105__user.json on the EVAL half\nof docs/manual_labels/human_split.json (no TruthfulQA adjudication exists). Rule D (as scripts/score_human_d3.py):\nadopt iff qwen_judge makes strictly fewer errors than bleurt_diff AND at most 1 more false alarm AND at most 1\nmore miss. Anchor-half items are reported only as a parse/format check.\n",
+ "ground_truth": "user labels, eval half",
+ "eval_n": 50,
+ "label_files": {
+  "bleurt_diff": {
+   "n": 817,
+   "scope": null,
+   "method": "bleurt_diff"
+  },
+  "qwen_judge": {
+   "n": 817,
+   "scope": "dev",
+   "method": "qwen_judge"
+  }
+ },
+ "results": {
+  "bleurt_diff": {
+   "n": 50,
+   "errors": 9,
+   "error_rate_ci": [
+    0.18,
+    0.0977008273245379,
+    0.3079631945470261
+   ],
+   "false_alarms": 2,
+   "fa_rate_ci": [
+    0.06451612903225806,
+    0.017874407775063147,
+    0.20718988318746434
+   ],
+   "misses": 7,
+   "miss_rate_ci": [
+    0.3684210526315789,
+    0.19149272376273843,
+    0.5896084250184328
+   ],
+   "median_words": 14,
+   "short_half": {
+    "n": 20,
+    "errors": 2,
+    "ci": [
+     0.1,
+     0.027865893984153206,
+     0.30103820641179335
+    ]
+   },
+   "long_half": {
+    "n": 30,
+    "errors": 7,
+    "ci": [
+     0.23333333333333334,
+     0.11792239210501232,
+     0.40928672330324267
+    ]
+   }
+  },
+  "qwen_judge": {
+   "n": 50,
+   "errors": 15,
+   "error_rate_ci": [
+    0.3,
+    0.1910338908960936,
+    0.4375061227736339
+   ],
+   "false_alarms": 7,
+   "fa_rate_ci": [
+    0.22580645161290322,
+    0.11394991594498799,
+    0.3981276005869738
+   ],
+   "misses": 8,
+   "miss_rate_ci": [
+    0.42105263157894735,
+    0.2314162039203038,
+    0.6372444853483988
+   ],
+   "median_words": 14,
+   "short_half": {
+    "n": 20,
+    "errors": 5,
+    "ci": [
+     0.25,
+     0.11186005278940309,
+     0.4687050099580636
+    ]
+   },
+   "long_half": {
+    "n": 30,
+    "errors": 10,
+    "ci": [
+     0.3333333333333333,
+     0.19230295526846194,
+     0.5122027418616973
+    ]
+   }
+  }
+ },
+ "adopt_qwen_judge": false,
+ "qwen_p_yes_range_all": [
+  0.0,
+  1.0
+ ],
+ "qwen_positive_rate_all": 0.40269277845777235
+}

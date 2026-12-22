@@ -1,0 +1,12 @@
+{
+  "dataset": "halueval",
+  "n": 750,
+  "n_samples": 1000,
+  "sample_seed": 42,
+  "sources": [
+    {
+      "path": "/Data4/da_25201811/M.Tech Project/CASE_STUDY/datasets/HaluEval Dataset/data-00000-of-00001.parquet",
+      "sha256": "1b7118e6dcc3881e5fc87b77b48d9334f0a24d51073ea9dc05baf5a74814580f"
+    }
+  ]
+}
