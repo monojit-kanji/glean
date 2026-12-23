@@ -1609,3 +1609,15 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
     the stored arrays; signals max abs diff ≤ 1.8e-5 (GPU-computed originally, CPU now; descriptive only).
   - Test temporary files are kept in outputs_e3_20261223/_test_tmp (never /tmp). Two temp folders that the first test run created in
     /tmp (two copied source files, ~20 KB) were deleted the same minute.
+- 2026-12-23 — §31-A results tabulated (CPU, user's instruction): scripts/e3_table.py -> docs/e3_results.md / .json,
+  outputs_e3_20261223/e3_per_seed.csv. Jobs 53003 (A v1, gate PASS: every seed diff 0.0000), 53103 (v2 v4 v6 v7), 53104 (v3 v5 v8);
+  all 40 seed runs from commit ed5b9cb, src/configs clean. Re-extraction: check OK (no protected file changed, index.json byte-identical,
+  3,800 files); verify PASS bit-identical (pooled_last / pooled_mean max abs diff 0). No Δ vs V1 has a 95% two-level interval
+  (B = 10,000) excluding 0: no component contribution detected at 5k. Arm B dry guard: all 8 OK. Access log 245.
+- 2026-12-23 — §31-B results tabulated (CPU, user's instruction): scripts/e3_table.py re-run -> docs/e3_results.md / .json,
+  outputs_e3_20261223/e3_per_seed.csv (arm A figures unchanged on re-run). Jobs 53275 (B v1 + edges + gate), 53276 (v2 v4 v6 v7),
+  53277 (v3 v5 v8), all on the fixed MIG 3g.40gb slice; all 48 arm B invocations (40 train seed runs + 8 eval_val) from commit ed5b9cb,
+  src_configs_clean = true, descends from c9daf51. Arm B V1 reproducibility vs mllm_g (non-binding, as registered): every seed diff
+  0.0000 (PASS). Arm B: no Δ vs V1 has a 95% two-level interval (B = 10,000) excluding 0: no component contribution detected at 1.2k.
+  Size dependence (Δ_5k − Δ_1.2k, independent bootstraps per arm): no interval excludes 0: no size dependence detected for any
+  variant. Access log 245 lines (sha256 524b94f3…b392b9), unchanged. E3 complete; no sealed test touched.
