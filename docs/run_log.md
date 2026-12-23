@@ -1621,3 +1621,24 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   0.0000 (PASS). Arm B: no Δ vs V1 has a 95% two-level interval (B = 10,000) excluding 0: no component contribution detected at 1.2k.
   Size dependence (Δ_5k − Δ_1.2k, independent bootstraps per arm): no interval excludes 0: no size dependence detected for any
   variant. Access log 245 lines (sha256 524b94f3…b392b9), unchanged. E3 complete; no sealed test touched.
+- 2026-12-23 ~22:30 IST — §31.1a.7 deletion (user's approval, given after E3 was committed in 9fe1e56): the 3,800 re-extracted
+  answer-only records in cache/mistral-7b-instruct__mllm5kadd/triviaqa/features/ deleted (16,114,284,104 bytes apparent,
+  16,122,302,464 bytes du). Manifest written BEFORE deletion: docs/e3_reextract_manifest_2026-12-23.tsv (file, bytes, sha256; 3,800 rows)
+  and .json (rows sha256 5882852a…25ca8f). Kept: index.json, generations.jsonl, split.json, logs and plus/ of __mllm5kadd; all of
+  __mllm. Checked first that §32 needs none of them: R-5k trains on new full-sequence records; GLEAN-5k / SAPLMA-5k are not retrained;
+  src.evaluate builds only val/test loaders (val 300 of the 5k view link to __mllm); SAPLMA reads plus/ (kept). The 3,800 train
+  symlinks of the __mllm5k view are now dangling (left in place; arm A cannot be re-run without re-extraction). /Data4 free after
+  deletion: 62,994,087,936 B (shared disk; other users' writes moved it from 62.24 GB before to 62.16 GB ten minutes later).
+  Note for §32.3: the measured answer-only size is 4.24 GB / 1,000 (16.11 GB / 3,800), not the 0.5 GB written in §32.3 (0.5 GB is
+  the pooled states, 2 × 1,000 × 32 × 4096 × 2 B = 0.52 GB).
+- 2026-12-23 ~23:00 IST — user's decisions for §32 (no §32 step started; no GPU job):
+  (1) plan (b) approved in principle: after R-5k's checkpoints are frozen in docs/final_config_e1.md and the §32.6 du is recorded,
+  the 3,800 new full-sequence training records may be deleted with a manifest (file, bytes, sha256), as for E3. Registry note
+  §32.3a (this staging + the correction of the §32.3 estimates: answer-only test ≈ 4.3 GB / 1,000, not 0.5 GB; procedure
+  unchanged, gate stricter) DRAFTED in docs/registry_draft_2026-12-23_E1_note.md, shown to the user, NOT yet appended to
+  docs/beat_plan.md. (2) Every §32 extraction uses features.min_free_disk_gb=10 (not 5): disk shared and filling fast.
+  Read-only disk audit docs/disk_audit_2026-12-23.md (nothing deleted): /Data4/da_25201811 = 602.58 GB; E1 102.4 GB,
+  published 425.1 GB, re-creatable 74.2 GB, scratch 0.2 GB, NLP 0.7 GB not classified. huggingface.co reachability tested from
+  this node with metadata requests only (HEAD /, GET /api/models/<repo>/revision/<sha> for Llama-2-13B, Llama-2-7B, Qwen2-7B,
+  BLEURT-20, config.json metadata HEAD with the saved token for both Llama-2 and Mistral): all 200 / authorised, the cached
+  revisions resolve; nothing downloaded into hf_cache. /Data4 free 62.0 GB.

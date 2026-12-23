@@ -1,0 +1,14 @@
+{
+ "written": "2026-12-23T22:26:57",
+ "folder": "cache/mistral-7b-instruct__mllm5kadd/triviaqa/features",
+ "n_files": 3800,
+ "bytes_apparent": 16114284104,
+ "bytes_du": 16122302464,
+ "manifest_tsv": "e3_reextract_manifest_2026-12-23.tsv",
+ "manifest_rows_sha256": "5882852a74b8580eef8aada3538b19b432f5f0309976a2d8de7e68197125ca8f",
+ "index_json_sha256": "435faacef57bcdb29e1179055f98df30bee28c1cc2e66917345029e99ede4151",
+ "produced_by": "\u00a731.1a re-extraction (store_scope=answer, cache_tag=mllm5kadd); verified bit-identical pooled_last/pooled_mean (e3_verify)",
+ "kept": "index.json, generations.jsonl, split.json, extract.log, generate.log, plus/ (pooled_last, pooled_mean, signals) of mllm5kadd; all of cache/mistral-7b-instruct__mllm",
+ "dangling_after_delete": "3,800 train-split symlinks in cache/mistral-7b-instruct__mllm5k/triviaqa/features (left in place; val 300 link to __mllm and stay valid)",
+ "regenerate": "\u00a731.1a extraction job from the kept generations.jsonl (same overrides as src/plus/e3_verify.OVERRIDES)"
+}
