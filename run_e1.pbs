@@ -1,0 +1,68 @@
+#!/bin/bash
+# =============================================================================
+# §32 E1 (docs/beat_plan.md §32, §32.1a, §32.3a): GPU stages, one STAGE per job, submitted by the user one at a time.
+# Every step goes through src.plus.e1 (registers the e1 seal in-process; refuses unless §32.1a is committed at HEAD and src/
+# configs/ are clean; logs commit, times, peak GPU memory). Fixed MIG slice (pbs_gpu_policy.sh), conda env, offline HF.
+#   STAGE=test_gen     §32.2  1,000 test answers + generation-time labels (label lines suppressed; prints n and empty count)
+#   STAGE=train_full   §32.3  full-sequence records of the 3,800 §22 training questions (gate: free >= max(1.1 x est, est + 10))
+#   STAGE=r5k          §32.4  R-5k: guard, 5 seeds, eval_val (validation only). RERUN_SEED / RERUN_REASON: technical failure only
+#   STAGE=test_feats   §32.3  test full-sequence, then answer-only + pooled states, then the compact check (CPU part)
+#   STAGE=efficiency   §32.6  on the 300 validation answers
+#   STAGE=rehearse     §32.1a after the freeze: the same scoring path on the 300 VALIDATION answers (no e1 file, no access-log
+#                      line; AUROCs must equal the stored validation results); must PASS before scoring
+#   STAGE=score        §32.5  GLEAN-5k, R-5k, SAPLMA-5k, each ONCE (the only access-log lines: 245 -> 248)
+#   qsub -v "STAGE=test_gen" run_e1.pbs
+#   DRY=1 STAGE=score bash run_e1.pbs          (CPU: checks only, nothing opened)
+# =============================================================================
+#PBS -N tracklgd_e1
+#PBS -q workq
+#PBS -l select=1:ncpus=8:ngpus=1:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+set -euo pipefail
+STAGE="${STAGE:?pass STAGE}"; DRY="${DRY:-0}"
+PROJECT_DIR="${PROJECT_DIR:-/Data4/da_25201811/M.Tech Project/TrackLGD}"
+cd "$PROJECT_DIR"
+mkdir -p logs outputs_e1/_tmp
+export TMPDIR="$PROJECT_DIR/outputs_e1/_tmp"           # never /tmp (user, 2026-12-23)
+source /apps/compilers/anaconda3/etc/profile.d/conda.sh && conda activate "${CONDA_ENV:-tracklgd}"
+export HF_HOME="$PROJECT_DIR/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+if [ "$DRY" = 1 ]; then
+  case "$STAGE" in
+    score) python -m src.plus.e1 score --dry ;;
+    r5k)   python -m src.plus.e1 r5k guard ;;
+    *)     python -m src.plus.e1 status ;;
+  esac
+  exit 0
+fi
+TAG="e1_${STAGE}_${PBS_JOBID:-local}"
+exec > "logs/${TAG}.out" 2> "logs/${TAG}.err"
+source "$PROJECT_DIR/pbs_gpu_policy.sh"
+tracklgd_gpu_setup
+export CUBLAS_WORKSPACE_CONFIG=":4096:8" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "job ${PBS_JOBID:-local} on $(hostname) at $(date): §32 stage=$STAGE CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES}"
+echo "git HEAD $(git rev-parse HEAD); src/configs clean: $([ -z "$(git status --porcelain -- src configs)" ] && echo yes || echo NO)"
+nvidia-smi -L || true
+nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
+df -B1 --output=avail "$PROJECT_DIR" | tail -1 | awk '{printf "free on /Data4: %.2f GB\n", $1/1e9}'
+echo "access log lines at start: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+E=(python -m src.plus.e1)
+case "$STAGE" in
+  test_gen)   "${E[@]}" test_gen ;;
+  train_full) "${E[@]}" extract train_full ;;
+  r5k)        "${E[@]}" r5k guard
+              if [ -n "${RERUN_SEED:-}" ]; then "${E[@]}" r5k train --rerun-seed "$RERUN_SEED" --reason "${RERUN_REASON:?pass RERUN_REASON}"
+              else "${E[@]}" r5k train; fi
+              "${E[@]}" r5k eval_val ;;
+  test_feats) "${E[@]}" extract test_full
+              "${E[@]}" extract test_answer
+              "${E[@]}" test_pooled
+              "${E[@]}" check_compact ;;
+  efficiency) python -m src.plus.e1_eff run ;;
+  rehearse)   "${E[@]}" score --rehearse ;;
+  score)      "${E[@]}" score ;;
+  *) echo "unknown STAGE $STAGE"; exit 2 ;;
+esac
+echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
+echo "finished at $(date)"

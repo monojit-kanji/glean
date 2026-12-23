@@ -1648,3 +1648,23 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   include that test's label counts. No sealed file was opened through protocol.require_unsealed, no answer, feature or score was
   read, access_log.jsonl unchanged (245 lines). From now on timings are taken from non-sealed logs only. Note for §32: the
   generator writes label counts to generate.log and the job log, so the §32 test generation must suppress them (§32.2).
+- 2026-12-23 ~23:00 IST — user's decisions for §32 (no GPU job): (1) the test is built by a NEW §32 builder that reads the
+  1,000 questions by id without require_unsealed, logs each step to docs/fresh_test_ids/e1_build_log.jsonl, writes nothing
+  to the access log and never reads or prints labels or label rates (only n and the empty-answer count); the access log is
+  touched only at the single scoring step (245 -> 248); to be described in §32.1a. (2) §32.6 scoring time on the 300
+  validation answers, not the test; also in §32.1a. (3a) at STOP 4, log that the R-5k validation results affect no decision;
+  a rerun only for a technical failure (crash, NaN, OOM) with the reason logged. (3b) the hf_cache manifest + deletion of
+  Llama-2-13b-chat-hf and Qwen2-7B-Instruct moves to immediately before step 5 (train_full). (4) the run-log entry about the
+  §20 sealed generate.log slip committed (21f807f).
+  Step 0 written (uncommitted, for the user's review): src/plus/e1.py, src/plus/e1_eff.py, scripts/e1_table.py,
+  scripts/hf_manifest.py, run_e1.pbs, scripts/test_e1.py (65/65 CPU checks, docs/e1_test_output_2026-12-23.txt);
+  docs/registry_draft_2026-12-23_32.1a.md (hash lines to be filled at STOP 2). No shared module edited. Every file under
+  docs/fresh_test_ids/ byte-identical before/after the tests; access log 245.
+- 2026-12-23 ~23:25 IST — step-0 review (user): approved in design, with three additions, now implemented and tested
+  (74/74 CPU checks, docs/e1_test_output_2026-12-23.txt): (1) §32.1 exclusion by normalised text confirmed in code
+  (texts of excluded ids from the rc files + every stored question text) and tested (a question seen before under another id is
+  removed; check 2c2); on the real data all 52,847 excluded ids have their text (scan only, no draw; check 1i2); (2) scoring
+  rehearsal `score --rehearse` (STAGE=rehearse): the identical scoring path on the 300 validation answers, its own seal dir /
+  access log in outputs_e1/rehearsal, nothing of e1 touched, AUROCs must equal the stored validation results; required before
+  scoring (checks 2ff2-2ff7); (3) end-to-end timing: one LLM load, the same placement for GLEAN-5k and R-5k, recorded once
+  (check 1s). docs/registry_draft_2026-12-23_E1_note.md deleted (already appended as §32.3a). §32.1a draft updated (items 1, 4, 8).
