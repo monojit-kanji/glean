@@ -1668,3 +1668,9 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   access log in outputs_e1/rehearsal, nothing of e1 touched, AUROCs must equal the stored validation results; required before
   scoring (checks 2ff2-2ff7); (3) end-to-end timing: one LLM load, the same placement for GLEAN-5k and R-5k, recorded once
   (check 1s). docs/registry_draft_2026-12-23_E1_note.md deleted (already appended as §32.3a). §32.1a draft updated (items 1, 4, 8).
+- 2026-12-23 ~23:34 IST — §32 step 1 (CPU, commit 971add4, src/configs clean): `python -m src.plus.e1 ids` drew the 1,000
+  triviaqa_e1 test ids (seed 3301): ids_sha256 796b46996f01c239…, triviaqa_e1_ids.txt sha256 73191d1d6e01bf7d…,
+  excluded-id set 4c7423c8e38ff06a… (52,847 ids from 84 sources, 0 without a text), 33,634 candidates. `ids --check
+  --expect 796b46996f01c239` re-derived the same ids (excluded set identical). Ids never printed; no answer, label or
+  feature exists; two lines in docs/fresh_test_ids/e1_build_log.jsonl; access log 245 (unchanged). §32.1a draft filled
+  (docs/registry_draft_2026-12-23_32.1a.md); STOP 2: the user commits §32.1a before any generation.

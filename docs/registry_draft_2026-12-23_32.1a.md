@@ -1,7 +1,7 @@
-### 32.1a AMENDMENT (recorded <DATE, TIME IST> by the user's instruction, after the §32 code commit <COMMIT> and the id draw, BEFORE any test answer is generated)
+### 32.1a AMENDMENT (recorded 2026-12-23 23:34 IST by the user's instruction, after the §32 code commit 971add4 and the id draw, BEFORE any test answer is generated)
 
-1. **Test-ID file SHA-256 (the §32.1 placeholders):** `triviaqa_e1_ids.txt sha256 = <FILL AT STOP 2>`;
-   `ids_sha256 = <FILL AT STOP 2>`. Excluded-id set sha256 `<FILL>`, n_excluded `<FILL>`, n_candidates `<FILL>`
+1. **Test-ID file SHA-256 (the §32.1 placeholders):** `triviaqa_e1_ids.txt sha256 = 73191d1d6e01bf7d92b07197a10ac1a21faccd4543b6d823ab560edd8ae9d2f1`;
+   `ids_sha256 = 796b46996f01c2395b3dac8ee551fbfbdddbd57cc2f91d785f337a33b92b5bd4`. Excluded-id set sha256 `4c7423c8e38ff06a018b701c88bf2c2ad54bf0a3535b3996f0d5aad772a5f129`, n_excluded 52,847 (84 sources), n_candidates 33,634, excluded ids without any text 0; triviaqa_e1.json sha256 `ccc12b1e5f8301d778cb74f5f6e91da67c7a30610e45628cf04eebef80c34b82`
    (docs/fresh_test_ids/triviaqa_e1.json; drawn by `python -m src.plus.e1 ids`, re-derived by `ids --check`). Every later
    §32 step refuses unless this amendment, with both hashes, and the two seal files are committed unchanged at HEAD.
    **Exclusion by normalised text as well as by id (§32.1).** A candidate is removed if its id is excluded, or if its
