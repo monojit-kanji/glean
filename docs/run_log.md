@@ -1642,3 +1642,9 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   this node with metadata requests only (HEAD /, GET /api/models/<repo>/revision/<sha> for Llama-2-13B, Llama-2-7B, Qwen2-7B,
   BLEURT-20, config.json metadata HEAD with the saved token for both Llama-2 and Mistral): all 200 / authorised, the cached
   revisions resolve; nothing downloaded into hf_cache. /Data4 free 62.0 GB.
+- 2026-12-23 ~23:20 IST — §32.3a appended verbatim to docs/beat_plan.md and committed locally (fb71e8c) with docs/disk_audit_2026-12-23.md.
+  INCIDENT (reported to the user): while collecting generation timings for the §32 plan I printed the first and last two lines of
+  cache/mistral-7b-instruct__mllm_sealed/triviaqa/generate.log (the §20/§21 TriviaQA sealed test, scored in §21). The last lines
+  include that test's label counts. No sealed file was opened through protocol.require_unsealed, no answer, feature or score was
+  read, access_log.jsonl unchanged (245 lines). From now on timings are taken from non-sealed logs only. Note for §32: the
+  generator writes label counts to generate.log and the job log, so the §32 test generation must suppress them (§32.2).
