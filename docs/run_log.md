@@ -1674,3 +1674,17 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   --expect 796b46996f01c239` re-derived the same ids (excluded set identical). Ids never printed; no answer, label or
   feature exists; two lines in docs/fresh_test_ids/e1_build_log.jsonl; access log 245 (unchanged). §32.1a draft filled
   (docs/registry_draft_2026-12-23_32.1a.md); STOP 2: the user commits §32.1a before any generation.
+- 2026-12-23 ~23:40 IST — §32 step 2 (CPU, HEAD 534ae97 = §32.1a committed): `ids --check --expect 796b46996f01c239` on the
+  committed seal files: match, excluded set identical; require_amendment PASS at HEAD. Step 4 CPU part: `test_questions`
+  wrote data/processed/triviaqa__mllm5k_e1/questions.jsonl (1,000 records by id from the rc files, no require_unsealed;
+  sha256 a53b179eb954469f…) and split.json (all 1,000 test, no label field) of __mllm5k_e1 and __mllm5kfull_e1. DRY check of
+  test_gen: amendment OK, src/configs clean, questions + split present, no generations yet, disk gate OK (47.9 GB free);
+  resolved settings = §32.2 / §20 (Mistral-7B-Instruct-v0.2, bf16, eager; T 0.6, top-k 50, top-p 0.9, max 32 new tokens,
+  first line / first sentence, fuzzy_match = fuzzy recall or ROUGE-L >= 0.5, seed 42; batch 64, forced CPU offload 8 GiB,
+  min_free_disk_gb 10). No job queued. Access log 245.
+- 2026-12-24 — §32 step 4 checked (job 53348, 23:39-23:44 IST, commit 534ae97, src/configs clean, fixed MIG slice, forced CPU
+  offload): 1,000 answers in 291 s (job 297.6 s; peak GPU allocated 9.14 GiB); n = 1000, empty answers = 1 (recounted from
+  ids and answers only); generated ids = sealed ids; generations sha256 = build-log record. Label-like lines in the job .out,
+  .err, PBS .o and the cache's generate.log: 0 (counted with grep -c, never printed). No label read. Access log 245.
+  Disk for step 5: /Data4 free 40.46 GB; Llama-2-13b-chat-hf 26.03 GB + Qwen2-7B-Instruct 15.24 GB = 41.28 GB -> ~81.7 GB
+  after their deletion, against the step-5 need of 73.9 GB (max(1.1 x 63.92, 63.92 + 10)). Nothing deleted yet.
