@@ -2898,3 +2898,34 @@ before scoring (32.5). The only number from the test read before scoring is n (a
 ### 32.7 Access statement (fixed now)
 Only the new triviaqa_e1 test is opened, once per method (3 openings). The id lists of earlier sealed tests are read for exclusion
 only (32.1). No earlier sealed test is opened or re-scored in §31 or §32.
+
+### 32.3a NOTE (recorded 2026-12-23 by the user's instruction, BEFORE any §32 step: no §32 ID file, answer, feature, model or score exists)
+
+1. **Correction of the §32.3 size estimates (procedure unchanged; the gate becomes stricter).** Measured on 2026-12-23 with the
+   extractor's own estimate (src/features/extract.py: stored tokens × 32 layers × (4,096 × 2 B + 10 × 5 B)), which reproduces the
+   estimates logged for cache/mistral-7b-instruct__mllm (25.34 GB, 1,500 full-sequence) and __mllm5kadd (16.11 GB, 3,800 answer-only)
+   exactly:
+   - **answer-only test features:** ≈ 4.3 GB per 1,000 answers (16.11 GB / 3,800; 6.52 GB / 1,500), **not 0.5 GB**. The pooled
+     states for SAPLMA add 0.52 GB (2 × 1,000 × 32 × 4,096 × 2 B). The 0.5 GB in §32.3 was the pooled states alone;
+   - **full-sequence training features of the 3,800:** 63.92 GB (242,354 stored tokens, from the kept generations), not ≈ 61 GB;
+   - **full-sequence test features:** ≈ 16.9 GB per 1,000 (25.34 GB / 1,500; 63.92 GB / 3,800), against 16 GB in §32.3.
+   In the §32.3 disk gate ("free space ≥ 1.1 × its estimate"), the estimate is from now on the larger of the §32.3 rate and the
+   estimate the extractor logs for that step. Nothing else in §32.3 changes.
+
+2. **Extraction margin.** Every §32 extraction runs with `features.min_free_disk_gb=10`, set by the user because /Data4 is shared and
+   filling fast. The extractor then refuses unless free space minus its estimate is at least 10 GB. Together with the 1.1 × gate, the
+   3,800 training records need at least 73.9 GB free when their step starts.
+
+3. **Staging and deletion of the full-sequence training records (approved in principle by the user on 2026-12-23).**
+   1. The 3,800 full-sequence training records are extracted (§32.3).
+   2. R-5k is trained (§32.4).
+   3. R-5k's checkpoints are frozen in docs/final_config_e1.md (§32.4).
+   4. The §32.6 cache-size measurement (du of the new training feature folder) is recorded in docs/run_log.md.
+   5. Only then may the 3,800 new full-sequence training records be deleted. A manifest (file, bytes, sha256) is first written to
+      docs/, as for the §31-A re-extraction. Their generations, index, split and logs are kept, so the records can be re-extracted.
+   6. The test features are extracted and checked (§32.3), and each method is scored once (§32.5).
+
+   No §32 step after step 2 reads these training records: scoring builds only validation and test loaders, and the 300 validation
+   records are those of the §20 FULL cache (cache/mistral-7b-instruct__mllm), which is not deleted. After step 5, the training
+   symlinks of the 5k R view point at nothing, so R-5k cannot be retrained without re-extraction. The deletion and its manifest are
+   logged in docs/run_log.md.
