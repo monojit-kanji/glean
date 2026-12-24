@@ -821,9 +821,9 @@ def freeze() -> Path:
          "", "Methods scored once each on triviaqa_e1 (§32.5): GLEAN-5k (`mllm_g5k`, existing), R-5k (`mllm_r5k`, new),",
          "SAPLMA-5k (`mllm_probes5k/plus_probes:saplma`, existing). All seeds 0-4; checkpoint per seed = best validation AUROC.",
          "", "**The R-5k validation results affect no decision (§32.1a).** A rerun was allowed only for a technical failure",
-         "(crash, NaN, OOM), with the reason logged; reruns: " + (", ".join(
+         "(crash, NaN, OOM), with the reason logged; reruns: " + ((", ".join(
              f"seed {r['seed']} ({r['reason']})" for r in map(json.loads, open(STEPS)) if r.get("step") == "r5k_rerun")
-             if STEPS.exists() else "") + ".",
+             if STEPS.exists() else "") or "none") + ".",
          "", "| file | sha256 |", "|---|---|"] + [f"| {p} | `{h}` |" for p, h in files.items()] + [
          "", f"Test ids: triviaqa_e1.json ids_sha256 `{rec['ids_sha256']}`.", "", f"UNSEAL triviaqa_e1 {rec['ids_sha256'][:16]}"]
     FINAL.write_text("\n".join(L) + "\n")

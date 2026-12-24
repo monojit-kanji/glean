@@ -1688,3 +1688,37 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   .err, PBS .o and the cache's generate.log: 0 (counted with grep -c, never printed). No label read. Access log 245.
   Disk for step 5: /Data4 free 40.46 GB; Llama-2-13b-chat-hf 26.03 GB + Qwen2-7B-Instruct 15.24 GB = 41.28 GB -> ~81.7 GB
   after their deletion, against the step-5 need of 73.9 GB (max(1.1 x 63.92, 63.92 + 10)). Nothing deleted yet.
+- 2026-12-24 — user's decision (§32.1a item 7), immediately before step 5: manifest docs/hf_manifest_2026-12-24.json written
+  (scripts/hf_manifest.py; every snapshot file and blob with path, bytes, sha256, revision; LFS blob contents = their names):
+  meta-llama/Llama-2-13b-chat-hf @ a2cb7a712bb6e5e736ca7f8cd98167f81a0b5bd8 (11 files, 26.03 GB) and Qwen/Qwen2-7B-Instruct @
+  f2826a00ceef68f0f2b946d945ecc0477ce4450c (11 files, 15.24 GB); both folders and their .locks entries deleted. Nothing else
+  deleted (Mistral-7B-Instruct-v0.2, Llama-2-7b-chat-hf, BLEURT-20 kept). /Data4 free 40.46 -> 81.73 GB. train_full_prep: the
+  3,800 §22 generations + split byte-copied into cache/mistral-7b-instruct__mllm5kaddfull/triviaqa. Step-5 gate (dry):
+  estimate 63.92 GB (extractor formula; rate 60.8), need 73.92 GB, free 81.73 GB -> passes.
+- 2026-12-24 — §32 step 5 checked (job 53367, 00:10-00:16 IST, commit d389d6f, src/configs clean, fixed MIG slice, forced CPU
+  offload 8 GiB): 3,800 full-sequence records in cache/mistral-7b-instruct__mllm5kaddfull/triviaqa (index n 3800, store_scope
+  all, no partial files); extraction 325 s (job step 328.4 s = 0.086 s per answer); du 63,935,594,496 B (extractor estimate
+  63.9 GB); peak GPU allocated 9.51 GiB. Extra check (CPU): last-token and answer-mean pooled states recomputed from the new
+  records equal the stored §22 pooled states of the same 3,800 answers bit for bit (max abs diff 0; structure ok;
+  outputs_e1/train_full_vs_s22_pooled.json). /Data4 free 18.6 GB after the step.
+- 2026-12-24 ~10:33 IST — §32 step 6 (CPU): 5k R view cache/mistral-7b-instruct__mllm5kfull/triviaqa built: train 5,000 (=
+  the __mllm5k train ids), val 300 (same order as __mllm5k), 5,300 symlinks (1,500 -> __mllm §20 full-sequence, 3,800 ->
+  __mllm5kaddfull), none dangling, store_scope all; validation records all from __mllm. R-5k guard (DRY): resolved config =
+  mllm_r's except cache_tag and run name. No job queued. Access log 245.
+- 2026-12-24 — §32 step 7 checked (job 53651, 10:34-11:42 IST, commit d389d6f, src/configs clean, fixed MIG slice
+  MIG-c747c071…): guard OK; R-5k (`mllm_r5k`, cache_tag mllm5kfull, otherwise = mllm_r) trained, seeds 0-4 all status ok,
+  no crash/NaN/OOM, **no rerun**. Per seed (best epoch, val AUROC, wall s, peak GPU allocated GiB): 0 (1, 0.8507, 798.0,
+  15.78), 1 (2, 0.8509, 854.4, 15.78), 2 (2, 0.8510, 853.9, 15.78), 3 (1, 0.8635, 787.3, 15.78), 4 (1, 0.8475, 789.1,
+  15.78); early stopping at epoch 11-12 (patience 10). eval_val (validation only, 23 s): val AUROC 0.8527 ± 0.0055 (seed
+  mean ± sd; 5-seed ensemble 0.8564), length-controlled 0.8279 ± 0.0051. For reference only (no comparison is drawn on
+  validation): GLEAN-5k 0.8536 ± 0.0028, SAPLMA-5k 0.8284 ± 0.0044, R at 1.2k (mllm_r) 0.8251 ± 0.0080. Saved config =
+  mllm_r's except cache_tag, run_name and an unused llama2-13b-chat preset block (configs/ preset list grew in 5bbcd4b,
+  after mllm_r; llm.preset is mistral-7b-instruct). Access log 245 at start and end. /Data4 free 18.6 GB (run dir 28 MB).
+- 2026-12-24 — STOP 4, rule logged (§32.1a item 5, user's decision 2026-12-23): **the R-5k validation results affect no
+  decision.** A rerun was allowed only for a technical failure (crash, NaN, OOM), reason logged in outputs_e1/steps.jsonl,
+  the seed's resources record and docs/final_config_e1.md; none happened. Before the freeze: one-line fix in
+  src/plus/e1.py freeze() (with no rerun it wrote "reruns: ."; now "reruns: none"); scripts/test_e1.py checks 1f, 1g, 4d
+  updated for the state after steps 1-7 (1f/1g exempt the e1 seal and e1 test files, which are never exclusion sources;
+  excluded set unchanged: 52,847 ids, 4c7423c8e38ff06a…; 4d now = nothing scored on e1 yet, no e1 test features, access
+  log 245); 74/74 (docs/e1_test_output_2026-12-24.txt). Freeze preview (outputs_e1/final_config_e1_PREVIEW.md, not the
+  freeze file): 29 files, UNSEAL triviaqa_e1 796b46996f01c239.

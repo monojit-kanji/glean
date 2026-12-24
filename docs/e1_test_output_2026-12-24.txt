@@ -1,0 +1,76 @@
+[PASS] 0 access log has 245 lines at start  (245)
+[PASS] 1a without src.plus.e1 the fresh set e1 is unknown (refused before any access-log write)
+[PASS] 1b registered in-process: seal key triviaqa_e1, final file docs/final_config_e1.md
+[PASS] 1c fresh_overrides: GLEAN-5k / SAPLMA-5k -> cache mllm5k_e1, R-5k -> mllm5kfull_e1  (cache_tag=mllm5k_e1 / cache_tag=mllm5kfull_e1)
+[PASS] 1d build_loaders / evaluate / fresh_linear never call load_questions
+[PASS] 1e evaluate --fresh and fresh_linear call require_unsealed exactly once each
+[PASS] 1f exclusion scan (real): sealed id lists verified against their sha256  (5 lists)
+[PASS] 1g exclusion scan: data/plus pools, processed pools, cache generations + splits all present  (88 sources, 52847 ids)
+[PASS] 1h the §20 sealed test and the 3,800 §22 questions are in the excluded set
+[PASS] 1i no E1 artefact is a source
+[PASS] 1i2 text exclusion is complete on the real data: every excluded id has its question text (rc files or a stored text)  ({"n_excluded": 52847, "with_rc_text": 52847, "with_stored_text_only": 0, "without_any_text": 0, "n_stored_texts": 52819})
+[PASS] 1j tokenizer estimate = the extractor's logged estimates (25.3 GB §20 full, 16.1 GB §22 answer-only)  (25.338 / 16.106)
+[PASS] 1k gate estimate = max(extractor, §32.3 rate)  (25.338 / 16.340)
+[PASS] 1l R-5k resolves to mllm_r's config except cache tag and run name
+[PASS] 1m any other difference is refused (train.lr)  (REFUSED (§32): config differs from mllm_r beyond ['cache_tag', 'train.run_name']: {'train.lr': (0.0001, 0.5)})
+[PASS] 1n GLEAN-5k scoring config = mllm_g5k's saved config except dataset.fresh_set
+[PASS] 1o R-5k scoring config = the R-5k training config except dataset.fresh_set
+[PASS] 1p compact validation records = compact_record(full)
+[PASS] 1q scoring-time path runs (GLEAN compact, R full)  (0.015 s / 0.053 s per answer on CPU)
+[PASS] 1r end-to-end path (LLM pass mocked) builds both graphs and runs both models
+[PASS] 1s end-to-end timing: ONE LLM load, the same placement for GLEAN-5k and R-5k, recorded once (and re-checked after)
+[PASS] 2a draw = make_fresh_pools.draw(candidates, n, seed 3301) on the de-duplicated, excluded candidates  (['q011', 'q015', 'q030', 'q034', 'q044'])
+[PASS] 2b deterministic; sorted; no excluded id or text; own artefacts not excluded
+[PASS] 2c normalised-text duplicate dropped (first by id kept): q005 kept, q900 dropped
+[PASS] 2c2 text exclusion: a question seen before under ANOTHER id cannot enter (q950 = text of sealed id q001; q951 = text stored under the foreign id foreign_1; q006 = text of processed id zzz)
+[PASS] 2d candidate count and source counts recorded
+[PASS] 2e fewer candidates than n -> refused, no fallback
+[PASS] 2f an edited id list (sha mismatch) stops the scan
+[PASS] 2g ids: seal json + ids.txt written; ids_sha256 = sha of the sorted ids; protocol.seal_record accepts it
+[PASS] 2h ids are never printed
+[PASS] 2i build log line written (no label / score field); nothing in the access log
+[PASS] 2j ids are drawn once: a second write is refused
+[PASS] 2k ids --check re-derives the same ids (own artefacts ignored)
+[PASS] 2l build_log refuses label / rate / score fields
+[PASS] 2m require_amendment: refused without §32.1a, with a wrong hash, with uncommitted seal files; passes when all committed  (REFUSED (§32): the §32.1a amendment is not committed at HEAD | REFUSED (§32): outputs_e1/_test_tmp/proj/docs/fresh_test_ids)
+[PASS] 2n the generator's label lines are the ones the filter matches
+[PASS] 2o label_silence: label lines dropped from the log file AND the job log; progress lines kept
+[PASS] 2p test_questions: the 1,000 (here 5) records by id, in id order, gold answers from the rc files; split all test, no label field
+[PASS] 2q test_questions: no access-log line
+[PASS] 2r test_gen: reports n and the empty-answer count only; label line suppressed; build log has no label field
+[PASS] 2s test_gen refuses once the answers are complete
+[PASS] 2t answers_summary works on records WITHOUT a label field (it never reads labels)
+[PASS] 2u disk gate: extraction needs max(1.1 x est, est + 10 GB); other steps 1.1 x est
+[PASS] 2v extract test_full copies the answers byte-identically, then extracts; test steps go to the build log
+[PASS] 2w no access-log line after generation and extraction
+[PASS] 2x check_compact: PASS when every tensor equals compact_record(full) (label ignored); one differing value -> STOP
+[PASS] 2y R view: train = §20 train + the 3,800 (FULL), val = §20 val; symlinks into the two FULL caches; store_scope all
+[PASS] 2z the view is built once
+[PASS] 2aa a compact (answer-only) training cache is refused for R
+[PASS] 2bb R-5k: a failed seed stops the job; its retry is refused without a reason, and with a non-technical reason
+[PASS] 2cc R-5k: rerun with 'oom: ...' runs, is logged with its reason; done seeds are never retrained
+[PASS] 2dd freeze: sha256 of every file, the no-decision statement, the rerun record, UNSEAL line last; frozen once
+[PASS] 2ee require_frozen: refused if not committed or if any frozen file changed
+[PASS] 2ff protocol (unchanged) with e1 registered: SEALED and NO log line before UNSEAL; one line per opening after
+[PASS] 2ff2 rehearsal: the three scoring calls of score_jobs, only the fresh-set name changed (e1rehearse), in order
+[PASS] 2ff3 rehearsal caches built as the test caches: compact records = compact_record(FULL), pooled rows copied, validation order
+[PASS] 2ff4 rehearsal: the real protocol opened the REHEARSAL seal (3 lines in its own log); the access log byte-identical; protocol.SEAL_DIR restored
+[PASS] 2ff5 rehearsal: nothing written to the e1 test caches or e1 outputs; AUROCs equal the stored validation results
+[PASS] 2ff6 a rehearsal mismatch (GLEAN-5k seed 0) FAILS and is logged
+[PASS] 2ff7 scoring is refused unless the LAST rehearsal PASSED on the frozen file  (REFUSED (§32): the scoring rehearsal (score --rehearse) has not PASSED on the fr)
+[PASS] 2gg score: checks pass only with check_compact PASS and 245 access lines; refused at 246  (REFUSED (§32): test build steps missing: ['test_po | REFUSED (§32): access_log.jsonl has 246 lines (wan)
+[PASS] 2hh score: GLEAN-5k, R-5k, SAPLMA-5k each once, in that order; access log 245 -> 248; a second scoring refused
+[PASS] 2ii score: any access-log count other than one per method STOPS before the next method
+[PASS] 3a AUROC rows = sklearn roc_auc_score
+[PASS] 3b primary: equal methods -> 'holds'; GLEAN much worse -> 'does not hold' (90% two-level lower end vs -0.015)  ([-0.004728205586168244, 0.0056488475190100305] / [-0.2066603860257221, -0.17413582783882767])
+[PASS] 3c two-level interval = brute-force loop (same question draws, independent seed draws)
+[PASS] 3d secondary comparisons and question-level intervals present; draws hashed; B stated
+[PASS] 3e the table refuses before all three methods are scored
+[PASS] 3f model manifest: revision, every snapshot file and blob with bytes and sha256 (LFS names verified)
+[PASS] 3g deletion removes exactly the listed model and its lock; Mistral stays; a model not on the user's list is refused
+[PASS] 4a run_e1.pbs: bash syntax, fixed GPU policy, job name tracklgd_*, TMPDIR in the project, never /tmp
+[PASS] 4b GPU stages only through src.plus.e1 / e1_eff (each guarded); score is its own stage
+[PASS] 4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 245 lines)
+[PASS] 4d nothing is scored on e1 yet: no e1 score output, no e1 test features, access log 245
+
+74/74 checks passed

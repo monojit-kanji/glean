@@ -108,11 +108,14 @@ check("1e evaluate --fresh and fresh_linear call require_unsealed exactly once e
 src_ids, src_texts = e1.exclusion_sources()
 seals = [k for k in src_ids if k.startswith("docs/fresh_test_ids/")]
 check("1f exclusion scan (real): sealed id lists verified against their sha256",
-      sorted(seals) == sorted(f"docs/fresh_test_ids/{p.name}" for p in SEALDIR.glob("triviaqa*.json")), f"{len(seals)} lists")
+      sorted(seals) == sorted(f"docs/fresh_test_ids/{p.name}" for p in SEALDIR.glob("triviaqa*.json") if p.name != e1.SEAL.name),
+      f"{len(seals)} lists")  # the e1 seal (step 1) is never a source (1i)
 check("1g exclusion scan: data/plus pools, processed pools, cache generations + splits all present",
       sum(k.startswith("data/plus/") for k in src_ids) == len(list((ROOT / "data/plus").glob("triviaqa*_ids.json")))
-      and sum(k.startswith("data/processed/") for k in src_ids) == len(list((ROOT / "data/processed").glob("triviaqa*/questions.jsonl")))
-      and sum(k.endswith("/generations") for k in src_ids) == len(list((ROOT / "cache").glob("*/triviaqa/generations.jsonl"))),
+      and sum(k.startswith("data/processed/") for k in src_ids) == len([p for p in (ROOT / "data/processed").glob("triviaqa*/questions.jsonl")
+                                                                         if not p.parent.name.endswith("_e1")])
+      and sum(k.endswith("/generations") for k in src_ids) == len([p for p in (ROOT / "cache").glob("*/triviaqa/generations.jsonl")
+                                                                   if not p.parent.parent.name.endswith("_e1")]),  # e1 test files (step 4) are never sources
       f"{len(src_ids)} sources, {len(set().union(*src_ids.values()))} ids")
 mm = json.loads((SEALDIR / "triviaqa_mllm.json").read_text())["ids"]
 p5 = json.loads((ROOT / "data/plus/triviaqa_mllm5k_ids.json").read_text())["blocks"]["add3800"]
@@ -752,9 +755,11 @@ check("4b GPU stages only through src.plus.e1 / e1_eff (each guarded); score is 
       all(s in pbs for s in ("test_gen)", "train_full)", "r5k)", "test_feats)", "efficiency)", "score)")))
 check("4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 245 lines)",
       snapshot(SEALDIR) == SNAP0 and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 245)
-check("4d no e1 seal or e1 output exists in the real project", not (SEALDIR / "triviaqa_e1.json").exists()
-      and not (SEALDIR / "e1_build_log.jsonl").exists() and not (ROOT / "docs/final_config_e1.md").exists()
-      and not list((ROOT / "cache").glob("*_e1")) and not (ROOT / "cache" / f"{e1.LLM}__{e1.ADD_F}").exists())
+# 4d was "no e1 seal or e1 output exists" at step 0; steps 1-7 create the seal, test generations and training records on purpose
+check("4d nothing is scored on e1 yet: no e1 score output, no e1 test features, access log 245",
+      not any(p.exists() for p in e1.score_outputs().values())
+      and not list((ROOT / "cache").glob(f"*__{e1.TEST_A}/triviaqa/features")) + list((ROOT / "cache").glob(f"*__{e1.TEST_F}/triviaqa/features"))
+      and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 245)
 
 n_ok = sum(ok for _, ok in RES)
 print(f"\n{n_ok}/{len(RES)} checks passed")
