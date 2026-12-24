@@ -1747,3 +1747,30 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   pattern: 0 (.out, .err, .o; counted, not printed). At the first LLM load the slice had only 7.5 GiB free (39.3 GiB at the
   second); placement is forced (8 GiB on GPU) so it is the same in both. Build log append-only (8 lines: test_full_copy, 2 per extraction, 2 for test_pooled, check_compact). Access log 245.
   /Data4 free 65.0 GB.
+- 2026-12-24 — §32 step 11 efficiency, job 53734 (13:14 IST, commit 0deb6ef, src/configs clean, fixed MIG slice):
+  **FAILED, technical: CUDA out of memory at the end-to-end LLM load** (load_llm, "39.50 GiB total, 48.94 MiB free"; this
+  process 7.69 GiB). Other processes on the slice at that moment: the OOM message lists 2352493 (23.75 GiB) and 2353071
+  (7.96 GiB), which with ours fill the 39.5 GiB slice (316584, a vLLM engine of 36.28 GiB, is on GPU 2's other slice,
+  MIG-110b5c2d…; the message lists the whole GPU). Both were gone by the check (ps: no such pids; owner unknown); the slice
+  then showed 47 MiB used. The test_feats job 53732 had also found only 7.5 GiB free on the slice at 13:06. No
+  outputs_e1/efficiency.json written (the "measured once" guard is not consumed); no step record; the scoring-time part had
+  run and its compact scratch folder was removed (finally); access log 245. No code changed (e1_eff.py is frozen).
+- 2026-12-24 — §32.1a item 8 scoring rehearsal, job 53736 (13:18-13:19 IST, commit 0deb6ef, src/configs clean, fixed MIG
+  slice): **PASS** on the frozen file (final_config_e1.md sha256 698be7ef35e3f4bb…, unchanged). 300 validation answers,
+  all three methods, every seed: AUROC rehearsal = stored (max |ΔAUROC| 0 for all 15), max |Δp| 0 (GLEAN-5k, R-5k) and
+  2.98e-07 (SAPLMA-5k; tolerance 5e-4). Rehearsal access log 3 lines (one per method); real access log 245 before and
+  after; e1 test caches and outputs byte-unchanged (e1_untouched true). Wall: GLEAN-5k 25.2 s, R-5k 41.4 s, SAPLMA-5k 7.7 s.
+  `score --dry` afterwards: every check passed, nothing opened (access_before 245).
+- 2026-12-24 — slice sharing: sampling the fixed slice MIG-c747c071… (GPU 2, GI 1) from the login node at 13:16-13:24 IST,
+  another account's job repeatedly starts processes on it (an ollama llama-server, 24.3 GiB, plus 0.2-8.1 GiB), with gaps
+  where the slice is empty (47 MiB). PBS does not reserve the slice; the GPU policy is unchanged (one fixed slice, no
+  override). Memory-light stages (rehearsal, scoring: peak ~1-2 GiB) fit beside it and their results do not depend on it.
+- 2026-12-24 — run_e1.pbs (user's decision): for STAGE=efficiency only, a background slice sampler (read-only nvidia-smi,
+  about every 8 s) writes logs/<tag>_slice.tsv (time, slice memory used/total, each process on the slice as
+  pid:MiB:self|other; other accounts not named) and a one-line summary to the .out at exit (trap; the stage's exit code is
+  kept). Tested on the login node under set -euo pipefail, success and failure paths. No change to src/ or configs/; no
+  frozen file changed.
+- 2026-12-24 — **order change (user's decision): if the slice stays busy, step 13 (scoring) runs before step 11
+  (efficiency)**, and efficiency runs afterwards when the slice is free, with the sampler record. The efficiency timing uses
+  the 300 validation answers only (§32.1a item 4) and no scoring check depends on it, so the order touches neither the test
+  nor any decision; scoring still happens exactly once per method after the rehearsal PASS.

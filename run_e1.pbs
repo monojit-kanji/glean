@@ -7,7 +7,8 @@
 #   STAGE=train_full   §32.3  full-sequence records of the 3,800 §22 training questions (gate: free >= max(1.1 x est, est + 10))
 #   STAGE=r5k          §32.4  R-5k: guard, 5 seeds, eval_val (validation only). RERUN_SEED / RERUN_REASON: technical failure only
 #   STAGE=test_feats   §32.3  test full-sequence, then answer-only + pooled states, then the compact check (CPU part)
-#   STAGE=efficiency   §32.6  on the 300 validation answers
+#   STAGE=efficiency   §32.6  on the 300 validation answers; a background sampler records the slice's memory and processes
+#                      about every 8 s (logs/<tag>_slice.tsv, summary in .out): was anything else on the slice during the timing?
 #   STAGE=rehearse     §32.1a after the freeze: the same scoring path on the 300 VALIDATION answers (no e1 file, no access-log
 #                      line; AUROCs must equal the stored validation results); must PASS before scoring
 #   STAGE=score        §32.5  GLEAN-5k, R-5k, SAPLMA-5k, each ONCE (the only access-log lines: 245 -> 248)
@@ -48,6 +49,37 @@ nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
 df -B1 --output=avail "$PROJECT_DIR" | tail -1 | awk '{printf "free on /Data4: %.2f GB\n", $1/1e9}'
 echo "access log lines at start: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"
 E=(python -m src.plus.e1)
+# Slice sampler (efficiency only, user 2026-12-24): PBS does not reserve the MIG slice; other jobs can share it. About every
+# 8 s (5 s sleep + ~3 s per nvidia-smi call):
+# time, slice memory used/total (MiB), and each process on the slice (GPU index + GPU instance of our MIG UUID) as
+# pid:MiB:self|other (other accounts are not named). Read-only nvidia-smi; it changes nothing on the GPU.
+slice_sampler() {
+  set +e +u; set +o pipefail                 # this background subshell only: a failed sample must not stop the sampler
+  local uuid="$CUDA_VISIBLE_DEVICES" out="$1" g d gi
+  g=$(nvidia-smi -L | awk -v u="$uuid" '/^GPU /{x=$2; sub(":","",x)} index($0,u){print x; exit}')
+  d=$(nvidia-smi -L | awk -v u="$uuid" 'index($0,u){x=$4; sub(":","",x); print x; exit}')
+  gi=$(nvidia-smi | sed -n '/MIG devices/,/Processes/p' | awk -F'|' -v g="$g" -v d="$d" \
+       '{split($2,a," ")} a[1]==g && a[4]==d {print a[2]; exit}')
+  printf '# slice %s = GPU %s, MIG device %s, GI %s; job %s\n# time\tused_MiB\ttotal_MiB\tprocesses(pid:MiB:owner)\n' \
+         "$uuid" "$g" "$d" "$gi" "${PBS_JOBID:-local}" > "$out"
+  while :; do
+    local smi; smi=$(nvidia-smi 2>/dev/null)
+    local mem; mem=$(sed -n '/MIG devices/,/Processes/p' <<<"$smi" | awk -F'|' -v g="$g" -v d="$d" \
+         '{split($2,a," ")} a[1]==g && a[4]==d {split($3,m," "); u=m[1]; t=m[3]; sub("MiB","",u); sub("MiB","",t); print u"\t"t; exit}')
+    local procs="" pid mib own
+    while read -r pid mib; do
+      [ -z "$pid" ] && continue
+      own=other; [ "$(ps -o user= -p "$pid" 2>/dev/null | tr -d ' ')" = "$USER" ] && own=self
+      procs+="${pid}:${mib}:${own} "
+    done < <(sed -n '/Processes:/,$p' <<<"$smi" | awk -v g="$g" -v gi="$gi" '$2==g && $3==gi {m=$(NF-1); sub("MiB","",m); print $5, m}')
+    printf '%s\t%s\t%s\n' "$(date +%T)" "${mem:-NA\tNA}" "${procs:-none}" >> "$out"
+    sleep 5
+  done
+}
+slice_summary() {
+  awk -F'\t' '!/^#/{n++; if ($4 ~ /:other/) {o++; split($4,p," "); for (i in p) {split(p[i],q,":"); if (q[3]=="other" && q[2]+0>mx) mx=q[2]+0}}}
+       END{printf "slice sampler: %d samples, %d with another account'"'"'s process on the slice, max other process %d MiB\n", n, o, mx}' "$1"
+}
 case "$STAGE" in
   test_gen)   "${E[@]}" test_gen ;;
   train_full) "${E[@]}" extract train_full ;;
@@ -59,7 +91,9 @@ case "$STAGE" in
               "${E[@]}" extract test_answer
               "${E[@]}" test_pooled
               "${E[@]}" check_compact ;;
-  efficiency) python -m src.plus.e1_eff run ;;
+  efficiency) SL="logs/${TAG}_slice.tsv"; slice_sampler "$SL" & SPID=$!
+              trap 'kill $SPID 2>/dev/null || true; wait $SPID 2>/dev/null || true; slice_summary "$SL" || true' EXIT
+              python -m src.plus.e1_eff run ;;
   rehearse)   "${E[@]}" score --rehearse ;;
   score)      "${E[@]}" score ;;
   *) echo "unknown STAGE $STAGE"; exit 2 ;;
