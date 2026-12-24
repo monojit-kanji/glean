@@ -1729,3 +1729,11 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
 - 2026-12-24 13:01 IST — §32.6 du_train (CPU): cache/mistral-7b-instruct__mllm5kaddfull/triviaqa/features 3,800 regular
   files, 63,935,594,496 B = 16.825 GB per 1,000 full-sequence answers (§20 __mllm: 25,344,827,392 B for 1,500 = 16.90;
   §32.3 rate 16). Step 9 manifest and deletion wait for the committed freeze and the user's confirmation (STOP 5).
+- 2026-12-24 13:02-13:05 IST — §32 step 9 (CPU, commit 4cc39f9, freeze committed; deletion approved by the user, as
+  registered in §32.3a): manifest docs/e1_train_full_manifest_2026-12-24.tsv/.json (58 s): 3,800 regular files,
+  63,927,642,632 B (apparent; du 63,935,594,496), rows sha256 ea91f9859a9fff58…, index.json e63d9a9179ed53db…,
+  generations bda191b9f72e8d2a…; file names = index.json files = folder listing (3,800). delete_train: the 3,800 .pt files
+  of cache/mistral-7b-instruct__mllm5kaddfull/triviaqa/features deleted (generations, index, split, extract.log kept);
+  nothing else deleted. /Data4 free 22.71 -> 86.64 GB. Check (CPU): the R view's val/test loaders (as src.evaluate builds
+  them) build, all 300 validation graphs load; the 3,800 dangling links are exactly the deleted records, all in train, none
+  in val. Access log 245.

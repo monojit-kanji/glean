@@ -1,0 +1,8 @@
+{
+ "folder": "cache/mistral-7b-instruct__mllm5kaddfull/triviaqa/features",
+ "n_files": 3800,
+ "bytes": 63927642632,
+ "rows_sha256": "ea91f9859a9fff5851e79606707c2c52e7995e2be0f4269df9d655e470942d62",
+ "index_json_sha256": "e63d9a9179ed53dbc95ee67530461f7905ebe6d4a8bec062634b654cfdc49c9a",
+ "generations_sha256": "bda191b9f72e8d2a3387a6ccbdf8a5c13785fe7e4f6b515337226a4cace0a655"
+}
