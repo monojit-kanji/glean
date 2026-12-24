@@ -1792,3 +1792,16 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   scorer's allocations stayed inside the 4 GiB reservation (reserved never grew). Rehearsal access log 3 lines; real access
   log 245 before and after; e1 untouched. `score --dry` afterwards: every check passed, nothing opened. Results identical
   to the first rehearsal (53736).
+- 2026-12-24 — **§32 step 13 scoring, job 53773** (14:19:19-14:21:25 IST, commit 3a5296a, src/configs clean, fixed MIG
+  slice; Exit_status 0, walltime 2 min 7 s): slice free before the scorer 16,080 MiB (>= 8,192); GPU reservation 4.00 GiB.
+  GLEAN-5k, R-5k, SAPLMA-5k scored once each, in that order; access log 245 -> **248** (one e1 line per method, all
+  job 53773); nothing else under docs/fresh_test_ids/ changed except the build log (4 lines appended). No crash, so §32.5a
+  was not used.
+- 2026-12-24 — §32 step 14: scripts/e1_table.py (sha256 = frozen 5cf48041…) -> docs/e1_results.md / .json (10 s).
+  **Primary: GLEAN-5k - R-5k = +0.0044 AUROC, 90% two-level interval [-0.0067, +0.0150]; lower end > -0.015, so
+  non-inferiority holds.** Test AUROC (seed mean ± SD, ddof 1): GLEAN-5k 0.8829 ± 0.0057, R-5k 0.8785 ± 0.0062, SAPLMA-5k
+  0.8444 ± 0.0054 (fresh_linear's log prints ± 0.0048, ddof 0; same values). n 1000, hallucination rate 0.329, 1 empty
+  answer; length-only AUROC 0.6636. Secondary (descriptive): GLEAN - SAPLMA +0.0385 [+0.0221, +0.0547], R - SAPLMA +0.0341
+  [+0.0197, +0.0496], GLEAN - R +0.0044 [-0.0092, +0.0170] (95% two-level). Checked independently (sklearn
+  roc_auc_score on the scorers' prediction files): per-seed AUROCs and Δ +0.004432 equal; same 1,000 ids and labels for all
+  methods. Efficiency (§32.6) still to run (order change, slice shared).

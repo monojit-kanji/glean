@@ -243,3 +243,6 @@
 {"time": "2026-11-30T16:10:11", "dataset": "svamp", "purpose": "linear-family cwse13b_eq28 test: ['cwse_probes_eq/plus_probes:saplma+linear_last+linear_mean']", "job": "46076.master", "fresh_set": "cwse13b_eq28"}
 {"time": "2026-11-30T17:06:21", "dataset": "svamp", "purpose": "TrackLGD cwse7r_eq28 test, run cwse7r_g_eq", "job": "46085.master", "fresh_set": "cwse7r_eq28"}
 {"time": "2026-11-30T17:06:46", "dataset": "svamp", "purpose": "linear-family cwse7r_eq28 test: ['cwse7r_probes_eq/plus_probes:saplma+linear_last+linear_mean']", "job": "46085.master", "fresh_set": "cwse7r_eq28"}
+{"time": "2026-12-24T14:19:27", "dataset": "triviaqa", "purpose": "TrackLGD e1 test, run mllm_g5k", "job": "53773.master", "fresh_set": "e1"}
+{"time": "2026-12-24T14:20:03", "dataset": "triviaqa", "purpose": "TrackLGD e1 test, run mllm_r5k", "job": "53773.master", "fresh_set": "e1"}
+{"time": "2026-12-24T14:21:13", "dataset": "triviaqa", "purpose": "linear-family e1 test: ['mllm_probes5k/plus_probes:saplma']", "job": "53773.master", "fresh_set": "e1"}
