@@ -1831,3 +1831,17 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   (KeyError: 'label') and passes on the new one. Checks 0, 4c, 4d updated to the state after scoring (access log 248, the
   last three lines the e1 lines of job 53773, every method's summary present, a second scoring refused). 74/74
   (docs/e1_test_output_2026-12-24.txt). Access log 248. To be listed in the manuscript's change log.
+- 2026-12-24 — **§32 step 11 efficiency, job 53812** (15:21:21-15:22:36 IST, commit 6b7ca79 = with the post-scoring
+  amendment, src/configs clean, fixed MIG slice; Exit_status 0, walltime 1 min 16 s; access log 248 at start and end):
+  outputs_e1/efficiency.json written (measured once; 66.9 s; peak allocated 13.68 GiB). 300 validation answers, seed 0,
+  10 warm-up answers; times per answer (median [IQR], s). Scoring (cached records -> graph -> model): batch 1 R-5k 0.0102
+  [0.0100, 0.0125], GLEAN-5k 0.0074 [0.0052, 0.0076]; batch 8 R-5k 0.0183 [0.0168, 0.0202], GLEAN-5k 0.0057 [0.0052,
+  0.0060]. End-to-end (batch 1, teacher-forced LLM pass + graph + model, no disk; ONE LLM load shared, all weights on the
+  GPU: "offload not needed: 24.2 GiB free >= 20", re-checked unchanged): R-5k 0.0730 [0.0713, 0.0754], GLEAN-5k 0.0721
+  [0.0700, 0.0748]. GLEAN compact validation records 1,389,367,296 B (removed afterwards). **Slice log**
+  (logs/e1_efficiency_53812.master_slice.tsv, 8 samples 15:21:34-15:22:35): another account's process (pid 2699383) was on
+  the slice in every sample with a constant 13,852 MiB; ours 0.5 -> 14.35 GiB. nvidia-smi gives no per-slice utilization
+  under MIG ([N/A]), so whether that process was computing during the timing is unknown; both methods were timed back to
+  back under the same condition, so the absolute times may be inflated and the R-vs-GLEAN comparison less so. To be
+  reported with the numbers. scripts/e1_table.py rerun (frozen sha 5cf48041…): only the `efficiency` key of
+  docs/e1_results.json changed (now includes `measured` = efficiency.json); every result and docs/e1_results.md unchanged.

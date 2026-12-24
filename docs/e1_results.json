@@ -134,6 +134,143 @@
  },
  "n_empty_answers": 1,
  "efficiency": {
+  "measured": {
+   "commit": "6b7ca79e22bbd8432df55f84952981f0f6d17e1d",
+   "hardware": {
+    "nvidia_smi_L": "GPU 0: NVIDIA H100 NVL (UUID: GPU-28bcc0ad-8e90-efc9-645e-b546abe3fefc)\n  MIG 3g.47gb     Device  0: (UUID: MIG-4d38d5cf-c802-5308-80b8-251f3cec7480)\n  MIG 3g.47gb     Device  1: (UUID: MIG-9b919b48-2562-5791-8778-080ddb153351)\nGPU 1: NVIDIA H100 NVL (UUID: GPU-6f505f9b-9b65-a96d-bd8c-8c8671f72cda)\n  MIG 3g.47gb     Device  0: (UUID: MIG-2f219700-5dc6-59eb-81ef-2bb9414d3ec0)\n  MIG 3g.47gb     Device  1: (UUID: MIG-569925cc-5048-5da0-9de5-70d720535aba)\nGPU 2: NVIDIA H100 PCIe (UUID: GPU-63af0eea-3926-506e-5128-9a7f8af88ea6)\n  MIG 3g.40gb     Device  0: (UUID: MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e)\n  MIG 3g.40gb     Device  1: (UUID: MIG-110b5c2d-162d-5ada-814c-2aef6f9812f1)\nGPU 3: NVIDIA H100 PCIe (UUID: GPU-a2ee61d0-205e-2913-d3f8-10c7e81b6304)\n  MIG 3g.40gb     Device  0: (UUID: MIG-5eef67d0-7e58-5016-8973-1bf2618f6d54)\n  MIG 3g.40gb     Device  1: (UUID: MIG-98a11fbb-7fcd-5fc9-b30f-f199445f5ddb)\nGPU 4: NVIDIA H100 NVL (UUID: GPU-f950c0e9-ae75-9970-ac82-b1a4bf5d4299)\n  MIG 1g.24gb     Device  0: (UUID: MIG-004fd09c-9a79-5488-bc35-54fb8de861f1)\n  MIG 1g.24gb     Device  1: (UUID: MIG-32c916d8-1eff-5d16-963e-c216a6b6ba8e)\n  MIG 1g.24gb     Device  2: (UUID: MIG-c7e12075-054a-5bc9-89e9-896eab5f7528)\n  MIG 1g.24gb     Device  3: (UUID: MIG-120f9b9b-0801-5682-9fd3-e1539b9823c6)\nGPU 5: NVIDIA H100 NVL (UUID: GPU-e1df975a-3c1b-ed1f-8803-08f5c22da8ae)\nGPU 6: NVIDIA H100 NVL (UUID: GPU-494e58c5-04f6-cd47-44b4-50803c2dfacb)\nGPU 7: NVIDIA H100 NVL (UUID: GPU-20df829c-b962-445a-1248-1e4e638cbc38)",
+    "nvidia_smi_query": "name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\nNVIDIA H100 NVL, 580.126.09, 56282 MiB, 95830 MiB, [N/A]\nNVIDIA H100 NVL, 580.126.09, 12156 MiB, 95830 MiB, [N/A]\nNVIDIA H100 PCIe, 580.126.09, 51102 MiB, 81559 MiB, [N/A]\nNVIDIA H100 PCIe, 580.126.09, 42444 MiB, 81559 MiB, [N/A]\nNVIDIA H100 NVL, 580.126.09, 40562 MiB, 95830 MiB, [N/A]\nNVIDIA H100 NVL, 580.126.09, 92009 MiB, 95830 MiB, 0 %\nNVIDIA H100 NVL, 580.126.09, 92204 MiB, 95830 MiB, 0 %\nNVIDIA H100 NVL, 580.126.09, 92179 MiB, 95830 MiB, 0 %",
+    "nvidia_smi_processes": "pid, used_gpu_memory [MiB]\n2418739, 35734 MiB\n1375067, 3284 MiB\n3220878, 500 MiB\n3222583, 500 MiB\n2234229, 10386 MiB\n2657727, 5720 MiB\n2745283, 248 MiB\n2356436, 8174 MiB\n2742043, 3878 MiB\n316584, 37146 MiB\n2699383, 13852 MiB\n379162, 40066 MiB\n2163536, 2274 MiB\n2144547, 2322 MiB\n2283238, 21424 MiB\n2450915, 15582 MiB\n2508731, 460 MiB\n2722433, 676 MiB\n3481877, 89350 MiB\n2700558, 1110 MiB\n2708573, 1524 MiB\n3481870, 92166 MiB\n3481873, 92166 MiB",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "transformers": "4.46.3",
+    "device": "NVIDIA H100 PCIe MIG 3g.40gb",
+    "cuda_visible_devices": "MIG-c747c071-8b61-5993-a5e0-33f4b566bd6e",
+    "host": "master",
+    "slice_free_gib_at_start": 25.72503662109375
+   },
+   "warmup_answers": 10,
+   "n_val": 300,
+   "scoring": [
+    {
+     "method": "R-5k",
+     "run": "mllm_r5k",
+     "seed": 0,
+     "batch_size": 1,
+     "records": "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__mllm/triviaqa/features",
+     "per_answer": {
+      "n": 300,
+      "median_s": 0.010205311700701714,
+      "iqr_s": [
+       0.009954772656783462,
+       0.012471076799556613
+      ],
+      "mean_s": 0.01220241724823912
+     }
+    },
+    {
+     "method": "GLEAN-5k",
+     "run": "mllm_g5k",
+     "seed": 0,
+     "batch_size": 1,
+     "records": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs_e1/_eff_val_compact",
+     "per_answer": {
+      "n": 300,
+      "median_s": 0.007433799095451832,
+      "iqr_s": [
+       0.005221071653068066,
+       0.007647434016689658
+      ],
+      "mean_s": 0.007155783558264375
+     }
+    },
+    {
+     "method": "R-5k",
+     "run": "mllm_r5k",
+     "seed": 0,
+     "batch_size": 8,
+     "records": "/Data4/da_25201811/M.Tech Project/TrackLGD/cache/mistral-7b-instruct__mllm/triviaqa/features",
+     "per_answer": {
+      "n": 38,
+      "median_s": 0.01833102700766176,
+      "iqr_s": [
+       0.016778751189121976,
+       0.02021062548737973
+      ],
+      "mean_s": 0.018706501118446652
+     }
+    },
+    {
+     "method": "GLEAN-5k",
+     "run": "mllm_g5k",
+     "seed": 0,
+     "batch_size": 8,
+     "records": "/Data4/da_25201811/M.Tech Project/TrackLGD/outputs_e1/_eff_val_compact",
+     "per_answer": {
+      "n": 38,
+      "median_s": 0.005730882869102061,
+      "iqr_s": [
+       0.0052248211577534676,
+       0.005995035433443263
+      ],
+      "mean_s": 0.005415320650698911
+     }
+    }
+   ],
+   "end_to_end": [
+    {
+     "method": "R-5k",
+     "run": "mllm_r5k",
+     "seed": 0,
+     "batch_size": 1,
+     "per_answer": {
+      "n": 300,
+      "median_s": 0.07296572625637054,
+      "iqr_s": [
+       0.07132135215215385,
+       0.07540476159192622
+      ],
+      "mean_s": 0.07265179090822736
+     }
+    },
+    {
+     "method": "GLEAN-5k",
+     "run": "mllm_g5k",
+     "seed": 0,
+     "batch_size": 1,
+     "per_answer": {
+      "n": 300,
+      "median_s": 0.07209228118881583,
+      "iqr_s": [
+       0.06996252154931426,
+       0.07484212215058506
+      ],
+      "mean_s": 0.07183603881858289
+     }
+    }
+   ],
+   "val_compact_du_bytes": 1389367296,
+   "end_to_end_llm": {
+    "placement": {
+     "how": "offload not needed: 24.2 GiB free >= 20; all weights on the GPU",
+     "offloaded_modules": [],
+     "n_offloaded": 0
+    },
+    "device_map": {
+     "": "cuda"
+    },
+    "overrides": [
+     "llm.preset=mistral-7b-instruct",
+     "llm.offload_gpu_gib=8"
+    ],
+    "shared_by": [
+     "R-5k",
+     "GLEAN-5k"
+    ],
+    "loads": 1
+   },
+   "peak_allocated_gib": 13.678309440612793,
+   "wall_s": 66.9
+  },
   "extract_train_full": {
    "n": 3800,
    "store_scope": "all",
