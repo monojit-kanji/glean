@@ -75,7 +75,11 @@ def patched(obj, **kw):
 
 SNAP0 = snapshot(SEALDIR)
 ACCESS0 = sum(1 for _ in open(SEALDIR / "access_log.jsonl"))
-check("0 access log has 245 lines at start", ACCESS0 == 245, str(ACCESS0))
+# since §32 scoring (job 53773, 2026-12-24) the real access log has 248 lines: 245 + one e1 line per method, all job 53773
+_al = [json.loads(l) for l in open(SEALDIR / "access_log.jsonl")]
+check("0 access log has 248 lines at start; the last 3 are the e1 lines of scoring job 53773",
+      ACCESS0 == 248 and [r.get("fresh_set") for r in _al[-3:]] == ["e1"] * 3 and {r.get("job") for r in _al[-3:]} == {"53773.master"}
+      and not any(r.get("fresh_set") == "e1" for r in _al[:-3]), str(ACCESS0))
 
 # =============================================================== part 1: real data, read-only
 # 1a: e1 is unknown to the shared code unless registered (a direct src.evaluate / fresh_linear call refuses before logging)
@@ -167,12 +171,23 @@ with patched(e1_eff, TMP=TMP / "eff_compact", WARM=1):
     check("1q scoring-time path runs (GLEAN compact, R full)", sg["per_answer"]["n"] == 2 and sr["per_answer"]["n"] == 3,
           f"{sg['per_answer']['median_s']:.3f} s / {sr['per_answer']['median_s']:.3f} s per answer on CPU")
     import src.features.extract as EX
-    fake_ff = lambda llm, tok, cfg, seq: [torch.load(e1.cdir(e1.BASE20) / "features" / f"{seq[0][0]['id']}.pt", map_location="cpu", weights_only=True)]
-    with patched(EX, forward_features=fake_ff, build_sequences=lambda tok, cfg, ex: [(ex[0], [], 0)]):
-        rows = [{"id": i, "question": "q", "answer": "a"} for i in vids]
-        eg = e1_eff.end_to_end("GLEAN-5k", e1.RUN_G, e1.G_OV, None, None, {}, rows, cpu)
-        er = e1_eff.end_to_end("R-5k", e1.REF_R, [f"llm.preset={e1.LLM}", "cache_tag=mllm"], None, None, {}, rows, cpu)
-    check("1r end-to-end path (LLM pass mocked) builds both graphs and runs both models", eg["per_answer"]["n"] == 3 and er["per_answer"]["n"] == 3)
+    def fake_ff(llm, tok, cfg, seq):   # reads e["label"] as the real forward_features does (job 53805: KeyError 'label')
+        int(seq[0][0]["label"])
+        return [torch.load(e1.cdir(e1.BASE20) / "features" / f"{seq[0][0]['id']}.pt", map_location="cpu", weights_only=True)]
+    # the rows exactly as e1_eff.run() builds them: its own `rows = [...]` expression, on the real §20 generations
+    import re as _re
+    from src.plus.mllm5k import _gens
+    _m = _re.search(r"^    rows = (\[.*? for i in ids\])$", inspect.getsource(e1_eff.run), _re.M | _re.S)
+    try:
+        rows = eval(_m.group(1), {"ids": vids, "gens": _gens(e1.cdir(e1.BASE20) / "generations.jsonl"), "int": int})
+        with patched(EX, forward_features=fake_ff, build_sequences=lambda tok, cfg, ex: [(ex[0], [], 0)]):
+            eg = e1_eff.end_to_end("GLEAN-5k", e1.RUN_G, e1.G_OV, None, None, {}, rows, cpu)
+            er = e1_eff.end_to_end("R-5k", e1.REF_R, [f"llm.preset={e1.LLM}", "cache_tag=mllm"], None, None, {}, rows, cpu)
+        ok_r, why_r = eg["per_answer"]["n"] == 3 and er["per_answer"]["n"] == 3, "rows from run()'s own expression"
+    except Exception as ex:  # noqa: BLE001
+        ok_r, why_r = False, f"{type(ex).__name__}: {ex}"
+    check("1r end-to-end path (LLM pass mocked, rows as run() builds them, label read) builds both graphs and runs both models",
+          ok_r, why_r)
 
 check("1s end-to-end timing: ONE LLM load, the same placement for GLEAN-5k and R-5k, recorded once (and re-checked after)",
       inspect.getsource(e1_eff.run).count("load_llm(") == 1 and '"shared_by": ["R-5k", "GLEAN-5k"]' in inspect.getsource(e1_eff.run)
@@ -753,12 +768,12 @@ check("4a run_e1.pbs: bash syntax, fixed GPU policy, job name tracklgd_*, TMPDIR
       and "#PBS -N tracklgd_e1" in pbs and 'TMPDIR="$PROJECT_DIR/outputs_e1/_tmp"' in pbs and all("/tmp" not in l.split("#")[0] for l in pbs.splitlines()))
 check("4b GPU stages only through src.plus.e1 / e1_eff (each guarded); score is its own stage",
       all(s in pbs for s in ("test_gen)", "train_full)", "r5k)", "test_feats)", "efficiency)", "score)")))
-check("4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 245 lines)",
-      snapshot(SEALDIR) == SNAP0 and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 245)
+check("4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 248 lines)",
+      snapshot(SEALDIR) == SNAP0 and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 248)
 # 4d was "no e1 seal or e1 output exists" at step 0; steps 1-7 create the seal, test generations and training records on purpose
-check("4d nothing is scored on e1 yet: no e1 score output or output folder, access log 245",   # test features exist since step 10
-      not any(p.exists() or p.parent.exists() for p in e1.score_outputs().values())
-      and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 245)
+check("4d e1 scored exactly once: every method's summary exists, access log 248, a second scoring is refused",   # since job 53773
+      all(p.exists() for p in e1.score_outputs().values()) and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 248
+      and refused(e1.score_checks)[0])
 
 n_ok = sum(ok for _, ok in RES)
 print(f"\n{n_ok}/{len(RES)} checks passed")

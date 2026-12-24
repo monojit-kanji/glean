@@ -1,4 +1,4 @@
-[PASS] 0 access log has 245 lines at start  (245)
+[PASS] 0 access log has 248 lines at start; the last 3 are the e1 lines of scoring job 53773  (248)
 [PASS] 1a without src.plus.e1 the fresh set e1 is unknown (refused before any access-log write)
 [PASS] 1b registered in-process: seal key triviaqa_e1, final file docs/final_config_e1.md
 [PASS] 1c fresh_overrides: GLEAN-5k / SAPLMA-5k -> cache mllm5k_e1, R-5k -> mllm5kfull_e1  (cache_tag=mllm5k_e1 / cache_tag=mllm5kfull_e1)
@@ -16,8 +16,8 @@
 [PASS] 1n GLEAN-5k scoring config = mllm_g5k's saved config except dataset.fresh_set
 [PASS] 1o R-5k scoring config = the R-5k training config except dataset.fresh_set
 [PASS] 1p compact validation records = compact_record(full)
-[PASS] 1q scoring-time path runs (GLEAN compact, R full)  (0.125 s / 0.037 s per answer on CPU)
-[PASS] 1r end-to-end path (LLM pass mocked) builds both graphs and runs both models
+[PASS] 1q scoring-time path runs (GLEAN compact, R full)  (0.015 s / 0.029 s per answer on CPU)
+[PASS] 1r end-to-end path (LLM pass mocked, rows as run() builds them, label read) builds both graphs and runs both models  (rows from run()'s own expression)
 [PASS] 1s end-to-end timing: ONE LLM load, the same placement for GLEAN-5k and R-5k, recorded once (and re-checked after)
 [PASS] 2a draw = make_fresh_pools.draw(candidates, n, seed 3301) on the de-duplicated, excluded candidates  (['q011', 'q015', 'q030', 'q034', 'q044'])
 [PASS] 2b deterministic; sorted; no excluded id or text; own artefacts not excluded
@@ -70,7 +70,7 @@
 [PASS] 3g deletion removes exactly the listed model and its lock; Mistral stays; a model not on the user's list is refused
 [PASS] 4a run_e1.pbs: bash syntax, fixed GPU policy, job name tracklgd_*, TMPDIR in the project, never /tmp
 [PASS] 4b GPU stages only through src.plus.e1 / e1_eff (each guarded); score is its own stage
-[PASS] 4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 245 lines)
-[PASS] 4d nothing is scored on e1 yet: no e1 score output or output folder, access log 245
+[PASS] 4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 248 lines)
+[PASS] 4d e1 scored exactly once: every method's summary exists, access log 248, a second scoring is refused
 
 74/74 checks passed

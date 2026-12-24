@@ -193,7 +193,8 @@ def run() -> dict:
                              "overrides": EFF_OV, "shared_by": ["R-5k", "GLEAN-5k"], "loads": 1}
     from src.plus.mllm5k import _gens
     gens = _gens(e1.cdir(e1.BASE20) / "generations.jsonl")
-    rows = [{"id": i, "question": gens[i]["question"], "answer": gens[i]["answer"], "context": gens[i].get("context")} for i in ids]
+    rows = [{"id": i, "question": gens[i]["question"], "answer": gens[i]["answer"], "context": gens[i].get("context"),
+             "label": int(gens[i]["label"])} for i in ids]
     res["end_to_end"] = [end_to_end(name, run_, ov, llm, tok, llm_cfg, rows, dev)
                          for name, run_, ov in (("R-5k", e1.RUN_R, e1.R_OV), ("GLEAN-5k", e1.RUN_G, e1.G_OV))]
     if {str(k): str(v) for k, v in (getattr(llm, "hf_device_map", None) or {}).items()} != res["end_to_end_llm"]["device_map"]:

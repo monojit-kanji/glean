@@ -1805,3 +1805,29 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   [+0.0197, +0.0496], GLEAN - R +0.0044 [-0.0092, +0.0170] (95% two-level). Checked independently (sklearn
   roc_auc_score on the scorers' prediction files): per-seed AUROCs and Δ +0.004432 equal; same 1,000 ids and labels for all
   methods. Efficiency (§32.6) still to run (order change, slice shared).
+- 2026-12-24 — §32 step 11 efficiency, job 53805 (15:06:41 IST, commit adceade, src/configs clean, fixed MIG slice;
+  Exit_status 1, walltime 30 s): **FAILED, code bug in src/plus/e1_eff.py** (KeyError 'label' in
+  src.features.extract.forward_features at the first end-to-end answer). The end-to-end rows built in e1_eff.run() carry id,
+  question, answer, context but not the label that forward_features copies into the record (its value plays no part in
+  the timing). Missed by scripts/test_e1.py because that test replaces forward_features with a stand-in that does not read
+  e["label"]. Before the failure: the scoring-time part ran (compact scratch folder removed); LLM loaded with all weights on
+  the GPU ("offload not needed: 26.9 GiB free >= 20", the registered offload-only-if-short rule). No efficiency.json, no
+  step record. Slice log (logs/e1_efficiency_53805.master_slice.tsv): 1 sample, 15:07:03, slice 11,602 MiB used: another
+  account's process 11,028 MiB, ours 1,776 MiB. Access log 248 (unchanged). e1_eff.py is listed in docs/final_config_e1.md;
+  no guard re-checks it after scoring (require_frozen is called only by manifest_train, delete_train, score and rehearse;
+  e1_eff.run and scripts/e1_table.py do not check it). Nothing changed; fix awaits the user's decision.
+- 2026-12-24 — **POST-SCORING AMENDMENT (user-approved), src/plus/e1_eff.py, validation-only.** What: the end-to-end rows in
+  e1_eff.run() now also carry `"label": int(gens[i]["label"])` (the §20 generation-time label of each of the 300
+  VALIDATION answers, from cache/mistral-7b-instruct__mllm/triviaqa/generations.jsonl); one line, nothing else changed.
+  Why: job 53805 failed with KeyError 'label' because src.features.extract.forward_features copies e["label"] into the
+  record; the label's value plays no part in any timing. Hash: frozen in docs/final_config_e1.md 6c9b7df458bd8e11
+  9fa0cadb617a97b10c1d854090381e0fd721ddf3a25cf5ba -> new 5872aa4d7a3ffe1bf93b6788593df033401a3c3a4f95dc2b0eb4689b0be0a388.
+  Scope: e1_eff.py reads only the 300 validation answers and the trained checkpoints; it never reads the e1 test caches,
+  the seal or the access log, and it was not part of scoring. All three methods were scored once (job 53773, access log
+  248) with the frozen code before this change, so the change **cannot affect any test result**. docs/final_config_e1.md
+  is left unchanged as the record of what scoring used; no guard re-checks e1_eff.py after scoring. Tests
+  (scripts/test_e1.py): the end-to-end check 1r now builds its rows with run()'s own `rows = [...]` expression on the real
+  §20 generations, and its forward_features stand-in reads e["label"] as the real one does; 1r fails on the old e1_eff.py
+  (KeyError: 'label') and passes on the new one. Checks 0, 4c, 4d updated to the state after scoring (access log 248, the
+  last three lines the e1 lines of job 53773, every method's summary present, a second scoring refused). 74/74
+  (docs/e1_test_output_2026-12-24.txt). Access log 248. To be listed in the manuscript's change log.
