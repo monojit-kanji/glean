@@ -1737,3 +1737,13 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   nothing else deleted. /Data4 free 22.71 -> 86.64 GB. Check (CPU): the R view's val/test loaders (as src.evaluate builds
   them) build, all 300 validation graphs load; the 3,800 dangling links are exactly the deleted records, all in train, none
   in val. Access log 245.
+- 2026-12-24 — §32 step 10 checked (job 53732, 13:05:57-13:10:36 IST, commit dad6339, src/configs clean, fixed MIG slice,
+  forced CPU offload 8 GiB): all four steps completed. test_full: 1,000 full-sequence records in __mllm5kfull_e1, du
+  16,785,035,264 B (est. 16.78), 132.6 s (0.133 s/answer), peak allocated 8.43 GiB. test_answer: 1,000 answer-only records in
+  __mllm5k_e1, du 4,337,065,984 B (est. 4.33), 112.3 s (0.112 s/answer), peak 8.43 GiB. test_pooled: pooled last/mean
+  (1000, 32, 4096) float16 as the 5k view, all finite, signals for 1,000, 11.4 s. check_compact: 1,000 checked, 0 differ,
+  PASS. Both caches: index n 1000, split all test, no partial files; ids (index, split, pooled) = sealed ids by hash (not
+  printed); generations of both caches byte-equal and = the test_gen sha; 1 empty answer. Log lines matching a label
+  pattern: 0 (.out, .err, .o; counted, not printed). At the first LLM load the slice had only 7.5 GiB free (39.3 GiB at the
+  second); placement is forced (8 GiB on GPU) so it is the same in both. Build log append-only (8 lines: test_full_copy, 2 per extraction, 2 for test_pooled, check_compact). Access log 245.
+  /Data4 free 65.0 GB.
