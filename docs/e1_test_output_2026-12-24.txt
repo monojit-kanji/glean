@@ -5,7 +5,7 @@
 [PASS] 1d build_loaders / evaluate / fresh_linear never call load_questions
 [PASS] 1e evaluate --fresh and fresh_linear call require_unsealed exactly once each
 [PASS] 1f exclusion scan (real): sealed id lists verified against their sha256  (5 lists)
-[PASS] 1g exclusion scan: data/plus pools, processed pools, cache generations + splits all present  (88 sources, 52847 ids)
+[PASS] 1g exclusion scan: data/plus pools, processed pools, cache generations + splits all present  (92 sources, 52847 ids)
 [PASS] 1h the §20 sealed test and the 3,800 §22 questions are in the excluded set
 [PASS] 1i no E1 artefact is a source
 [PASS] 1i2 text exclusion is complete on the real data: every excluded id has its question text (rc files or a stored text)  ({"n_excluded": 52847, "with_rc_text": 52847, "with_stored_text_only": 0, "without_any_text": 0, "n_stored_texts": 52819})
@@ -16,7 +16,7 @@
 [PASS] 1n GLEAN-5k scoring config = mllm_g5k's saved config except dataset.fresh_set
 [PASS] 1o R-5k scoring config = the R-5k training config except dataset.fresh_set
 [PASS] 1p compact validation records = compact_record(full)
-[PASS] 1q scoring-time path runs (GLEAN compact, R full)  (0.015 s / 0.053 s per answer on CPU)
+[PASS] 1q scoring-time path runs (GLEAN compact, R full)  (0.125 s / 0.037 s per answer on CPU)
 [PASS] 1r end-to-end path (LLM pass mocked) builds both graphs and runs both models
 [PASS] 1s end-to-end timing: ONE LLM load, the same placement for GLEAN-5k and R-5k, recorded once (and re-checked after)
 [PASS] 2a draw = make_fresh_pools.draw(candidates, n, seed 3301) on the de-duplicated, excluded candidates  (['q011', 'q015', 'q030', 'q034', 'q044'])
@@ -71,6 +71,6 @@
 [PASS] 4a run_e1.pbs: bash syntax, fixed GPU policy, job name tracklgd_*, TMPDIR in the project, never /tmp
 [PASS] 4b GPU stages only through src.plus.e1 / e1_eff (each guarded); score is its own stage
 [PASS] 4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 245 lines)
-[PASS] 4d nothing is scored on e1 yet: no e1 score output, no e1 test features, access log 245
+[PASS] 4d nothing is scored on e1 yet: no e1 score output or output folder, access log 245
 
 74/74 checks passed

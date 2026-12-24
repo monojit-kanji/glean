@@ -12,6 +12,7 @@
 #   STAGE=rehearse     §32.1a after the freeze: the same scoring path on the 300 VALIDATION answers (no e1 file, no access-log
 #                      line; AUROCs must equal the stored validation results); must PASS before scoring
 #   STAGE=score        §32.5  GLEAN-5k, R-5k, SAPLMA-5k, each ONCE (the only access-log lines: 245 -> 248)
+#                      rehearse + score: need >= 8 GiB free on the slice (else exit 3, nothing opened); 4 GiB reserved first
 #   qsub -v "STAGE=test_gen" run_e1.pbs
 #   DRY=1 STAGE=score bash run_e1.pbs          (CPU: checks only, nothing opened)
 # =============================================================================
@@ -80,6 +81,36 @@ slice_summary() {
   awk -F'\t' '!/^#/{n++; if ($4 ~ /:other/) {o++; split($4,p," "); for (i in p) {split(p[i],q,":"); if (q[3]=="other" && q[2]+0>mx) mx=q[2]+0}}}
        END{printf "slice sampler: %d samples, %d with another account'"'"'s process on the slice, max other process %d MiB\n", n, o, mx}' "$1"
 }
+# Scoring guards (score and rehearse stages only, user 2026-12-24; the slice is shared, see run_log.md). Nothing here opens
+# anything: (1) the slice must have >= 8 GiB free just before the scorer starts, else exit 3; (2) the scorer runs through a
+# wrapper that first allocates 4 GiB on the GPU and frees it, so PyTorch's caching allocator keeps it reserved for this
+# process (nothing in src/ calls empty_cache); it checks the reservation is kept, else stops before calling the scorer.
+# The wrapper then runs src.plus.e1 exactly as `python -m src.plus.e1` would (runpy, same argv); no frozen file changes.
+SCORE_MIN_FREE_MIB=8192
+slice_free_mib() {
+  local uuid="$CUDA_VISIBLE_DEVICES" g d
+  g=$(nvidia-smi -L | awk -v u="$uuid" '/^GPU /{x=$2; sub(":","",x)} index($0,u){print x; exit}') || true
+  d=$(nvidia-smi -L | awk -v u="$uuid" 'index($0,u){x=$4; sub(":","",x); print x; exit}') || true
+  [ -n "$g" ] && [ -n "$d" ] || return 0                 # slice not found: print nothing (the caller then refuses)
+  nvidia-smi | sed -n '/MIG devices/,/Processes/p' | awk -F'|' -v g="$g" -v d="$d" \
+    '{split($2,a," ")} a[1]==g && a[4]==d {split($3,m," "); u=m[1]; t=m[3]; sub("MiB","",u); sub("MiB","",t); print t-u; exit}' || true
+}
+require_slice_free() {
+  local f; f=$(slice_free_mib)
+  echo "slice free before the scorer: ${f:-unknown} MiB (need >= ${SCORE_MIN_FREE_MIB})"
+  if ! [[ "$f" =~ ^[0-9]+$ ]] || [ "$f" -lt "$SCORE_MIN_FREE_MIB" ]; then
+    echo "[e1] slice has < ${SCORE_MIN_FREE_MIB} MiB free (or unreadable): exit before the scorer; nothing opened"
+    echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"; exit 3
+  fi
+}
+RESERVE_PY='import runpy, sys, torch
+x = torch.empty(4 * 2**30, dtype=torch.uint8, device="cuda"); del x
+r = torch.cuda.memory_reserved() / 2**30
+print(f"[e1] GPU reservation: {r:.2f} GiB held by this process (4 GiB allocated, then freed into the cache)", flush=True)
+if r < 4:
+    raise SystemExit("[e1] the allocator did not keep the 4 GiB reservation: STOP before the scorer (nothing opened)")
+sys.argv = ["src.plus.e1"] + sys.argv[1:]
+runpy.run_module("src.plus.e1", run_name="__main__", alter_sys=True)'
 case "$STAGE" in
   test_gen)   "${E[@]}" test_gen ;;
   train_full) "${E[@]}" extract train_full ;;
@@ -94,8 +125,8 @@ case "$STAGE" in
   efficiency) SL="logs/${TAG}_slice.tsv"; slice_sampler "$SL" & SPID=$!
               trap 'kill $SPID 2>/dev/null || true; wait $SPID 2>/dev/null || true; slice_summary "$SL" || true' EXIT
               python -m src.plus.e1_eff run ;;
-  rehearse)   "${E[@]}" score --rehearse ;;
-  score)      "${E[@]}" score ;;
+  rehearse)   require_slice_free; python -c "$RESERVE_PY" score --rehearse ;;
+  score)      require_slice_free; python -c "$RESERVE_PY" score ;;
   *) echo "unknown STAGE $STAGE"; exit 2 ;;
 esac
 echo "access log lines at end: $(wc -l < docs/fresh_test_ids/access_log.jsonl)"

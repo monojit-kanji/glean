@@ -1774,3 +1774,13 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   (efficiency)**, and efficiency runs afterwards when the slice is free, with the sampler record. The efficiency timing uses
   the 300 validation answers only (§32.1a item 4) and no scoring check depends on it, so the order touches neither the test
   nor any decision; scoring still happens exactly once per method after the rehearsal PASS.
+- 2026-12-24 — run_e1.pbs, rehearse and score stages only (user's decision, before STOP 6): (1) require >= 8 GiB (8192 MiB)
+  free on the slice just before the scorer, else exit 3 with nothing opened (unreadable slice = refuse); (2) the scorer runs
+  through a wrapper (python -c) that allocates 4 GiB on the GPU, frees it into PyTorch's cache, checks memory_reserved >= 4
+  GiB (else stops before the scorer), then runs src.plus.e1 by runpy with the same argv as `python -m src.plus.e1`. No
+  change to src/, configs/ or any frozen file. Tested on the login node (CPU): free check passes at 40,401 MiB free,
+  refuses (exit 3) when short and when the slice is not found; wrapper hand-off runs `score --dry` (all checks pass,
+  nothing opened). The 4 GiB allocation itself is tested by the rehearsal rerun. scripts/test_e1.py 4d updated (test
+  features exist since step 10; now: no e1 score output or output folder, access log 245); 74/74. Access log 245.
+  Registry draft docs/registry_draft_2026-12-24_32.5a.md (technical failure during scoring); appending it to beat_plan.md
+  checked against the guards (simulated): require_amendment, require_frozen, score_checks all pass.

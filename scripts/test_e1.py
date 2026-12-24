@@ -756,9 +756,8 @@ check("4b GPU stages only through src.plus.e1 / e1_eff (each guarded); score is 
 check("4c every file under docs/fresh_test_ids/ is byte-identical to the start (access log still 245 lines)",
       snapshot(SEALDIR) == SNAP0 and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 245)
 # 4d was "no e1 seal or e1 output exists" at step 0; steps 1-7 create the seal, test generations and training records on purpose
-check("4d nothing is scored on e1 yet: no e1 score output, no e1 test features, access log 245",
-      not any(p.exists() for p in e1.score_outputs().values())
-      and not list((ROOT / "cache").glob(f"*__{e1.TEST_A}/triviaqa/features")) + list((ROOT / "cache").glob(f"*__{e1.TEST_F}/triviaqa/features"))
+check("4d nothing is scored on e1 yet: no e1 score output or output folder, access log 245",   # test features exist since step 10
+      not any(p.exists() or p.parent.exists() for p in e1.score_outputs().values())
       and sum(1 for _ in open(SEALDIR / "access_log.jsonl")) == 245)
 
 n_ok = sum(ok for _, ok in RES)
