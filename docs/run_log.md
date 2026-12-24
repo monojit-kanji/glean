@@ -1784,3 +1784,11 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   features exist since step 10; now: no e1 score output or output folder, access log 245); 74/74. Access log 245.
   Registry draft docs/registry_draft_2026-12-24_32.5a.md (technical failure during scoring); appending it to beat_plan.md
   checked against the guards (simulated): require_amendment, require_frozen, score_checks all pass.
+- 2026-12-24 — scoring rehearsal rerun with the run_e1.pbs guards, job 53772 (14:15:27-14:17:04 IST, commit 31cd980,
+  src/configs clean, fixed MIG slice; Exit_status 0, walltime 1 min 37 s): slice free before the scorer 40,401 MiB (>= 8,192);
+  "[e1] GPU reservation: 4.00 GiB held by this process". **PASS** on the frozen file (sha256 698be7ef35e3f4bb…, unchanged):
+  all 15 method x seed AUROCs equal the stored values (max |ΔAUROC| 0); max |Δp| 0 (GLEAN-5k, R-5k), 2.98e-07
+  (SAPLMA-5k). Peak allocated / reserved GiB: GLEAN-5k 0.390 / 4.014, R-5k 1.250 / 4.014, SAPLMA-5k 0.031 / 4.014, so the
+  scorer's allocations stayed inside the 4 GiB reservation (reserved never grew). Rehearsal access log 3 lines; real access
+  log 245 before and after; e1 untouched. `score --dry` afterwards: every check passed, nothing opened. Results identical
+  to the first rehearsal (53736).
