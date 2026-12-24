@@ -1722,3 +1722,10 @@ Validation results (mean ± std over 5 seeds; TruthfulQA: mean over folds ± std
   excluded set unchanged: 52,847 ids, 4c7423c8e38ff06a…; 4d now = nothing scored on e1 yet, no e1 test features, access
   log 245); 74/74 (docs/e1_test_output_2026-12-24.txt). Freeze preview (outputs_e1/final_config_e1_PREVIEW.md, not the
   freeze file): 29 files, UNSEAL triviaqa_e1 796b46996f01c239.
+- 2026-12-24 13:00 IST — §32 step 8 freeze (CPU, commit 520da2a, clean tree): docs/final_config_e1.md written (29 files:
+  R-5k and GLEAN-5k best.pt + config.json seeds 0-4, SAPLMA-5k models.pt / val_predictions / summary_val, R-5k
+  summary_val, e1.py, e1_eff.py, e1_table.py, the two seal files; reruns: none; UNSEAL triviaqa_e1 796b46996f01c239);
+  file sha256 698be7ef35e3f4bb…; identical to the STOP 4 preview except the header line. Access log 245.
+- 2026-12-24 13:01 IST — §32.6 du_train (CPU): cache/mistral-7b-instruct__mllm5kaddfull/triviaqa/features 3,800 regular
+  files, 63,935,594,496 B = 16.825 GB per 1,000 full-sequence answers (§20 __mllm: 25,344,827,392 B for 1,500 = 16.90;
+  §32.3 rate 16). Step 9 manifest and deletion wait for the committed freeze and the user's confirmation (STOP 5).
